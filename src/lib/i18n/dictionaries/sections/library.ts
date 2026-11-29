@@ -18,7 +18,7 @@ export default {
     { label: "markets indexed" },
     { label: "registries live today" },
     { label: "official sources verified" },
-    { label: "verified waiting to be claimed" },
+    { label: "estimated waiting to be claimed — see the method" },
   ],
   tickerLive: " — live",
   tickerInLab: " — in the lab",

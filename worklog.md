@@ -270,3 +270,8 @@ Stage Summary:
 **Registry rules (.tech, pre-submission research):** open/unrestricted TLD (Radix) — any individual or organization worldwide, no eligibility gate; retention: 1–10-year terms, ~36-day renewal grace, 30-day redemption (get.tech/legal); product rights: US federal works public domain (17 USC 105), registry data public, compiled DB ours (CC BY 4.0), code MIT.
 
 **QA:** tsc clean, next build EXIT 0 (96 pages); road geometry simulated OK; og-image verified (1200×630, non-blank).
+
+## 2026-11-29 (доводка) — хвосты $186B+ и LICENSE
+
+- Найдены последние два места со словом «verified» у $186B+: подпись карточки в словаре library («verified waiting to be claimed» → «estimated waiting to be claimed — see the method») и системный промпт AI-гида («${WORLD_VERIFIED_USD_B}B+ verified» → «estimated… point to /method»). Раньше AI-гид мог говорить пользователю «$186B+ verified» — теперь обязан говорить estimated и ссылаться на методологию.
+- LICENSE почищен до канонического MIT-текста (data-notice перенесён в README) — чтобы GitHub распознавал лицензию.
