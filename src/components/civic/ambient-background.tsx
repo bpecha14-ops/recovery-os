@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * AmbientBackground — the living backdrop, v5.2 "Locked-Camera Night".
+ * AmbientBackground — the living backdrop, v5.2.1 "Locked-Camera Night".
  *
  * A true deep-night Los Angeles (public/night-la-v2.jpg — the v1 frame
  * with its baked side bars cropped away) filling the WHOLE viewport,
@@ -16,18 +16,21 @@ import { useEffect, useRef } from "react";
  *
  *   canvas, only what a real night camera would record:
  *     – faint stars in the clean sky above the city glow
- *     – TRAFFIC: continuous head/tail-light streams flowing along
- *       three freeway curves placed where the photo's city band is
- *       (image-fraction geometry mapped through the exact CSS
- *       background cover transform, so the streaks sit ON the city)
+ *     – TRAFFIC: long, soft head/tail-light trails flowing along three
+ *       freeway curves placed DEEP in the photo's city band (image-
+ *       fraction geometry mapped through the exact CSS background
+ *       cover transform). v5.2.1: the bright per-car head dots are gone
+ *       — they read as fireflies mid-screen; each car is now a tapering
+ *       three-segment streak, and denser lanes merge into flowing
+ *       ribbons — the long-exposure video look.
  *     – airliners crossing the sky the way LAX approaches do: tiny,
  *       distant, a soft red beacon pulse and a double white strobe —
  *       no fuselage silhouette, no searchlight
  *
- * Removed in v5.2 after review: the flying "firefly" dots, the LAPD
- * helicopter searchlight, the satellite, the shooting star, the
- * aurora ribbons and the random skyline beacons — none of them read
- * as real over a real photograph.
+ * Removed after review: the flying "firefly" dots, the LAPD helicopter
+ * searchlight, the satellite, the shooting star, the aurora ribbons
+ * and the random skyline beacons — none of them read as real over a
+ * real photograph.
  *
  * Performance contract (unchanged): one canvas, DPR ≤ 1.75, rAF capped
  * at ~40fps, paused when hidden, one static frame under reduced
@@ -63,11 +66,12 @@ const IMG_W = 1621;
 const IMG_H = 1080;
 
 /** Freeway geometry, in photograph fractions. The city band of this
- *  frame runs from ~0.66 down; three roads at increasing depth. */
+ *  frame runs from ~0.66 down; three roads sit DEEP in the city so the
+ *  light reads as ground traffic, never as sparks floating mid-frame. */
 const ROADS: Array<Omit<River, "x0" | "y0" | "x1" | "y1" | "x2" | "y2" | "heads" | "tails">> = [
-  { fx0: -0.03, fy0: 0.7, fx1: 0.5, fy1: 0.672, fx2: 1.03, fy2: 0.702, scale: 0.75 },
-  { fx0: -0.03, fy0: 0.786, fx1: 0.45, fy1: 0.747, fx2: 1.03, fy2: 0.798, scale: 1.0 },
-  { fx0: -0.03, fy0: 0.892, fx1: 0.52, fy1: 0.866, fx2: 1.03, fy2: 0.915, scale: 1.28 },
+  { fx0: -0.03, fy0: 0.755, fx1: 0.5, fy1: 0.728, fx2: 1.03, fy2: 0.758, scale: 0.75 },
+  { fx0: -0.03, fy0: 0.845, fx1: 0.45, fy1: 0.81, fx2: 1.03, fy2: 0.858, scale: 1.0 },
+  { fx0: -0.03, fy0: 0.925, fx1: 0.52, fy1: 0.9, fx2: 1.03, fy2: 0.948, scale: 1.28 },
 ];
 
 export function AmbientBackground() {
@@ -93,8 +97,9 @@ export function AmbientBackground() {
     const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
     /** Photo fraction -> viewport pixel: the exact transform CSS
-     *  background-size: cover + background-position: center 50%
-     *  applies to the image, so canvas roads sit on the photo's city. */
+     *  background-size: cover + background-position: center 100%
+     *  (bottom anchor) applies to the image, so canvas roads sit on
+     *  the photo's city on every viewport. */
     let cover = { s: 1, ox: 0, oy: 0 };
     const mapPoint = (fx: number, fy: number) => ({
       x: cover.ox + fx * IMG_W * cover.s,
@@ -117,7 +122,9 @@ export function AmbientBackground() {
         }));
       rivers = ROADS.map((road) => {
         const mapped = [mapPoint(road.fx0, road.fy0), mapPoint(road.fx1, road.fy1), mapPoint(road.fx2, road.fy2)];
-        const n = small ? Math.round(10 * road.scale) : Math.round(15 * road.scale);
+        // Denser lanes: overlapping long trails merge into a flowing
+        // ribbon instead of countable moving dots.
+        const n = small ? Math.round(12 * road.scale) : Math.round(18 * road.scale);
         return {
           ...road,
           x0: mapped[0].x,
@@ -165,12 +172,14 @@ export function AmbientBackground() {
       };
     };
 
-    /* One traffic stream: dots flowing along a road curve. dir +1 =
-     * headlights (warm, moving right, drawn slightly above the center
-     * line), -1 = taillights (red, moving left, slightly below). */
+    /* One traffic stream: LONG, SOFT light trails flowing along a road
+     * curve — the long-exposure video read. No bright head dot (dots
+     * read as fireflies); each car is a tapering three-segment streak.
+     * dir +1 = headlights (warm, moving right, drawn slightly above the
+     * center line), -1 = taillights (red, moving left, below). */
     const drawStream = (r: River, cars: Car[], dir: 1 | -1) => {
       const dt = 1 / 40;
-      const lane = dir * 3.2 * r.scale;
+      const lane = dir * 3.0 * r.scale;
       const warm = dir === 1;
       for (const car of cars) {
         car.t += car.speed * dt * dir;
@@ -185,20 +194,26 @@ export function AmbientBackground() {
         const y = p.y + (-dx / len) * lane;
         const ux = dx / len;
         const uy = dy / len;
-        const streak = (9 + car.speed * 230) * r.scale;
-        ctx.lineWidth = 2.1 * r.scale;
+        const streak = (26 + car.speed * 320) * r.scale;
+        ctx.lineWidth = 1.8 * r.scale;
         ctx.lineCap = "round";
-        ctx.strokeStyle = warm ? "rgba(255, 236, 190, 0.28)" : "rgba(255, 116, 92, 0.28)";
+        // Tapered trail: bright near the car, fading toward the tail —
+        // three flat segments, zero gradient objects.
+        ctx.strokeStyle = warm ? "rgba(255, 240, 208, 0.40)" : "rgba(255, 124, 100, 0.40)";
         ctx.beginPath();
         ctx.moveTo(x, y);
+        ctx.lineTo(x - ux * streak * 0.35, y - uy * streak * 0.35);
+        ctx.stroke();
+        ctx.strokeStyle = warm ? "rgba(255, 232, 186, 0.24)" : "rgba(255, 108, 86, 0.24)";
+        ctx.beginPath();
+        ctx.moveTo(x - ux * streak * 0.35, y - uy * streak * 0.35);
+        ctx.lineTo(x - ux * streak * 0.7, y - uy * streak * 0.7);
+        ctx.stroke();
+        ctx.strokeStyle = warm ? "rgba(255, 224, 172, 0.13)" : "rgba(255, 100, 80, 0.13)";
+        ctx.beginPath();
+        ctx.moveTo(x - ux * streak * 0.7, y - uy * streak * 0.7);
         ctx.lineTo(x - ux * streak, y - uy * streak);
         ctx.stroke();
-        ctx.strokeStyle = warm ? "rgba(255, 244, 214, 0.55)" : "rgba(255, 132, 108, 0.55)";
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x - ux * streak * 0.45, y - uy * streak * 0.45);
-        ctx.stroke();
-        drawDot(x, y, 2.1 * r.scale, warm ? "rgba(255, 250, 236, 0.95)" : "rgba(255, 138, 116, 0.95)");
       }
     };
 

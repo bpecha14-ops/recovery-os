@@ -4,7 +4,7 @@ export default {
     headingA: "One engine, ",
     headingGold: "28 countries",
     headingB: ", built to scale worldwide.",
-    lead: "CivicClaim OS launched where official open data is densest — the US, Canada, Europe and Australia — and now covers 28 countries across seven regions, from the Middle East and Asia to Africa. The data schema, verification workflow and AI guide are multilingual from day one — adding the next country is a process, not a rewrite.",
+    lead: "CivicClaim OS covers 28 countries across seven regions — from the US, Canada, Europe and Australia to the Middle East, Asia and Africa. The AI guide answers in any language, and the interface ships in English with Russian in beta — adding a locale or a country is a process, not a rewrite.",
     marketsTitle: "Live coverage",
     sourcesTitle: "Open Data Engine sources",
     freeNote: "Free for people. Sustainable infrastructure for organizations. Sponsored growth for new countries and languages.",

@@ -249,3 +249,24 @@ Stage Summary:
 - Пользователь добавил A-запись @ -> 76.76.21.21 (подтверждено через 1.1.1.1 и 8.8.8.8).
 - Apex отдавался с сертификатом только для www (CN=www.civicclaim.tech) — hostname mismatch. Лечилось не ожиданием, а PATCH v9/projects/{p}/domains/civicclaim.tech (подталкивание записи): Vercel перевыпустил Let's Encrypt-сертификат, CN=civicclaim.tech.
 - End-to-end на новом домене: / = 200 (title «CivicClaim — …»); sitemap.xml = 85 URL на civicclaim.tech (включая /programs/…); robots.txt со Sitemap-строкой; night-la-v2.jpg = 200 (277KB — кадр без полос); www = 308 -> apex; civicclaim-os.vercel.app = 308 -> apex. Миграция домена завершена.
+
+## 2026-11-29 — v6: figures, meta, B2B page, open-source repo, traffic rework
+
+**Figures (user-marked, verified against sources):**
+- EITC take-up gap: was "1 in 4" (25%) — corrected to **1 in 5 (20%)** everywhere (hero CountUp 25→20, GLOBAL_STATS, programs-data ×2, AI prompt) per IRS EITC Central: "The IRS estimates that one in five eligible workers don't claim their earned EITC" (irs.gov, EITC facts to share).
+- US unclaimed property: now **$70B (estimate) + "about 1 in 7 Americans has money waiting"**, with NAUPA's official list count (1 in 10, ~33M people) kept visible alongside — both numbers, honestly attributed (media-reported estimate vs NAUPA's own count).
+- Hero stat2 "$186B+": "verified" → **"estimated"** + "Headline figures are estimates — see how they are built →" link to new /method#estimates section: how the cross-market sum is built (per-market official low-bounds, USD at collection date, conservative floor, recomputed on re-verification) + per-figure sourcing.
+
+**Meta/metadata:** layout description + og:description rewritten (28 countries, no stale claims); alternates.canonical="/"; og:url/locale/images; twitter card; og-image.png (1200×630, brand navy/gold, generated via scripts/make_og_image.py).
+
+**For organizations (/business rewritten):** six audience cards (banks/fintechs, employers/HR, benefits admins/insurers, legal aid/libraries, researchers/press, agencies), six API-surface items (registry with source+quote+date, deterministic rule packages, freshness/webhooks, search, bulk feeds CC BY 4.0, embeddable finder), explicit three-tier model (Sandbox free / Production by request / Self-serve data CC BY 4.0 — no price published, mechanics explicit), and AccessRequestForm (client-side, composes mailto to access@civicclaim.tech, nothing stored/sent by the site).
+
+**Open-source repo:** LICENSE added (MIT for code, data notice CC BY 4.0 for compiled registry); README fixed: live URL civicclaim.tech, honest languages section (English + Russian beta, was a false "20 languages" claim), license section aligned with footer licenseNote.
+
+**Contradictions removed:** how.ts "answers never leave it" → wizard stays in-browser, AI guide disclosed as sending the typed question; civic.ts "multilingual from day one" + four-region launch framing → accurate languages/coverage copy; README "20 languages" fixed.
+
+**Living page v5.2.1 (user review):** the moving bright dots ("огоньки") are GONE — traffic is now long, soft, tapering three-segment light trails (no head dots), lanes denser (12–18/dir) so they merge into flowing ribbons; roads moved deeper into the city band (fy 0.755/0.845/0.925 — geometry re-simulated on 4 viewports, all on-canvas). Camera still locked; planes still strobe-only in the sky.
+
+**Registry rules (.tech, pre-submission research):** open/unrestricted TLD (Radix) — any individual or organization worldwide, no eligibility gate; retention: 1–10-year terms, ~36-day renewal grace, 30-day redemption (get.tech/legal); product rights: US federal works public domain (17 USC 105), registry data public, compiled DB ours (CC BY 4.0), code MIT.
+
+**QA:** tsc clean, next build EXIT 0 (96 pages); road geometry simulated OK; og-image verified (1200×630, non-blank).

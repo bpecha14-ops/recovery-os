@@ -8,7 +8,7 @@ export default {
   steps: [
     {
       title: "Tell it who you are — roughly",
-      text: "Country, age band, life situation. No account, no documents, no names: the questionnaire runs in your browser and answers never leave it. The AI guide explains why each question matters as you go.",
+      text: "Country, age band, life situation. No account, no documents, no names: the questionnaire runs in your browser and its answers never leave it. The AI guide, if you open it, sends only the question you type to our AI provider — it explains why each question matters as you go.",
     },
     {
       title: "See matches with reasons",

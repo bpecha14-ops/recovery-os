@@ -1,5 +1,8 @@
 # RecoveryOS — The World Library
 
+Live at **https://civicclaim.tech** (that domain is the primary production
+URL; older deployment URLs 308-redirect to it).
+
 A global directory of official unclaimed-money databases: bank deposits,
 pensions, tax refunds, insurance payouts, court funds and investor balances.
 Enter a name, pick the countries you have lived, worked or banked in, and get
@@ -25,12 +28,11 @@ to a government-backed service, never to a paid middleman.
   lives behind a quiet AI-spark button in the bottom-right corner and answers
   questions about unclaimed money in any language (backend uses the ZAI SDK;
   the chat stores nothing).
-- **20 languages** — the whole UI is translated: English, Spanish, Portuguese,
-  French, German, Italian, Dutch, Polish, Ukrainian, Russian, Turkish, Arabic,
-  Hebrew, Hindi, Chinese, Japanese, Korean, Vietnamese, Indonesian and Thai.
-  The choice persists in `localStorage`, auto-detected from the browser on
-  first visit; Arabic and Hebrew flip the page to RTL. AI replies follow the
-  selected interface language.
+- **Languages** — the interface ships in English (source of truth) with a
+  machine-translated Russian beta (labeled as such in the footer; other
+  locales fall back to English per-key). The AI guide answers in any
+  language you type. The i18n layer is built so adding a locale is a
+  dictionary file, not a rewrite.
 
 ## Quick start
 
@@ -84,4 +86,8 @@ that drives the library UI, the search API and all headline statistics.
 
 ## License
 
-Proprietary — all rights reserved.
+- **Code** — MIT (see [LICENSE](./LICENSE)).
+- **Compiled registry & metadata** — CC BY 4.0: attribution to CivicClaim,
+  link to the source package. Quoted official texts remain under their
+  sources' terms; program rules belong to the responsible agencies.
+- **The civicclaim.tech name and brand** — not covered by either license.

@@ -27,18 +27,37 @@ export const metadata: Metadata = {
     template: "%s | CivicClaim",
   },
   description:
-    "Free and private. Every answer carries an official source, a verification date, and the next step. No source — no result.",
+    "Free navigator of official benefits, compensations, tax credits, refunds and unclaimed money across 28 countries. Every answer carries an official source and a last-checked date. No source — no result.",
   applicationName: "CivicClaim",
   metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/logo.svg",
   },
   openGraph: {
     title: "CivicClaim — find out what you're owed under official programs",
     description:
-      "Official benefits, compensations, tax credits, refunds and unclaimed money — with a source and verification date on every answer. Free forever for individuals.",
+      "Official benefits, compensations, tax credits, refunds and unclaimed money across 28 countries — with a source and a last-checked date on every answer. Free forever for individuals.",
+    url: "/",
     siteName: "CivicClaim",
     type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "CivicClaim — the free navigator of official unclaimed money, benefits and compensations across 28 countries",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CivicClaim — find out what you're owed under official programs",
+    description:
+      "Official benefits, compensations, tax credits, refunds and unclaimed money across 28 countries. Free forever for individuals.",
   },
 };
 

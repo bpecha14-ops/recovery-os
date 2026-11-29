@@ -16,7 +16,7 @@ export default {
     "every program record carries a source, a verification status and a last-checked date — records go stale, they get flagged and re-verified before they rank. Unclaimed US property alone: $70B. Lost Australian super: A$21.2B.",
   stat1: "unclaimed property held by US states (NAUPA estimate)",
   stat2:
-    "verified unclaimed money across the {markets} world markets we index",
+    "estimated unclaimed money across the {markets} world markets we index",
   stat3: "lost superannuation held for ~7.5M Australians (ATO)",
   stat4: "% of eligible workers who never claim the EITC",
   ticker: [

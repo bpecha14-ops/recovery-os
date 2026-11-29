@@ -183,7 +183,7 @@ export const DATA_SOURCES: DataSource[] = [
 /** Headline stats for hero/coverage (all cross-checked Nov 2026). */
 export const GLOBAL_STATS = [
   { value: "$70B", label: "unclaimed property held by US states (NAUPA)" },
-  { value: "1 in 4", label: "eligible workers who never claim the EITC (IRS)" },
+  { value: "1 in 5", label: "eligible workers who never claim the EITC (IRS)" },
   { value: "A$21.2B", label: "lost superannuation in Australia (ATO)" },
   { value: "KSh 137B", label: "unclaimed financial assets in Kenya (UFAA)" },
 ];

@@ -11,7 +11,7 @@ import { FRESHNESS_DAYS } from "@/lib/rights-packages";
 export const metadata: Metadata = {
   title: "Method — how we verify",
   description:
-    "What verified means, the freshness model, the package lifecycle, how amounts are labeled, how errors are handled, and the AI behaviours we test.",
+    "What verified means, how headline estimates like $186B+ are built, the freshness model, the package lifecycle, how amounts are labeled, how errors are handled, and the AI behaviours we test.",
 };
 
 const LIFECYCLE = [
@@ -79,6 +79,62 @@ export default function MethodPage() {
           keeps that promise.
         </p>
       </header>
+
+      {/* Headline estimates — the $186B+ figure and every stat under it */}
+      <section id="estimates" className="mt-12 scroll-mt-24">
+        <h2 className="text-xl font-bold text-zinc-50">
+          Headline figures are estimates — here is how they are built
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          The cross-market total (the{" "}
+          <span className="text-zinc-200">&ldquo;$186B+&rdquo;</span> on the
+          home page) is an <span className="text-zinc-200">estimate</span>,
+          not an audited figure, and the word &ldquo;estimated&rdquo; is
+          deliberately attached to it. It is computed as the sum, across the
+          markets we index, of each market&apos;s official low-bound figure
+          for unclaimed balances (state treasuries, pension registries,
+          dormant accounts, matured bonds), converted to US dollars on the
+          date the figure was collected. Within one market the categories do
+          not overlap; across markets the coverage and vintage differ, so
+          the sum is a conservative floor of what is documented — not a
+          ceiling, and not money owed to any individual. The number is
+          recomputed whenever a market&apos;s figure is re-verified.
+        </p>
+        <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-400">
+          <li>
+            <span className="text-zinc-200">$70B US unclaimed property</span>{" "}
+            — estimate widely reported for the state programs collectively
+            (the NAUPA programs). About{" "}
+            <span className="text-zinc-200">1 in 7 Americans</span> has money
+            waiting; NAUPA&apos;s own official count of people on the lists
+            is <span className="text-zinc-200">1 in 10</span> (nearly 33
+            million people) — we show the wider estimate and keep the
+            official count visible, because &ldquo;has money waiting&rdquo;
+            and &ldquo;is on a list today&rdquo; are different claims.
+          </li>
+          <li>
+            <span className="text-zinc-200">EITC: 1 in 5</span> — the IRS
+            itself estimates that one in five eligible workers does not
+            claim the Earned Income Tax Credit (IRS EITC Central, &ldquo;EITC
+            facts to share&rdquo;), leaving billions unclaimed each year.
+          </li>
+          <li>
+            <span className="text-zinc-200">A$21.2B lost superannuation</span>{" "}
+            — the Australian Taxation Office figure for accounts the ATO
+            holds or has flagged as lost.
+          </li>
+        </ul>
+        <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+          Every market-level figure, its source URL and its last-checked
+          date are listed on the{" "}
+          <Link href="/data" className="text-cf-cyan underline decoration-dotted underline-offset-4">
+            open data page
+          </Link>
+          . If you find a figure that disagrees with the official page, the
+          &ldquo;Report an error&rdquo; button on every program page gets it
+          re-checked.
+        </p>
+      </section>
 
       {/* What verified means */}
       <section id="verified" className="mt-12 scroll-mt-24">

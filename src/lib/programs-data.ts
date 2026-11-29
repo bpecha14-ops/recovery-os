@@ -204,7 +204,7 @@ export const PROGRAMS: Program[] = [
     category: "tax-credit",
     name: "Earned Income Tax Credit (EITC)",
     summary:
-      "Refundable federal tax credit for workers with low to moderate income. About 1 in 4 eligible workers never claims it.",
+      "Refundable federal tax credit for workers with low to moderate income. The IRS estimates about 1 in 5 eligible workers never claims it.",
     agency: "Internal Revenue Service",
     sourceUrl: "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
     applyUrl: "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
@@ -223,7 +223,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
     },
     verification: { status: "verified", lastChecked: D("2026-11-12") },
-    updatedNote: "Take-up gap (1 in 4) cross-checked with IRS statistics, Nov 2026.",
+    updatedNote: "Take-up gap (IRS estimate: 1 in 5) cross-checked with IRS EITC Central, Nov 2026.",
   },
   {
     id: "us-aca-ptc",
@@ -434,7 +434,7 @@ export const PROGRAMS: Program[] = [
     category: "unclaimed",
     name: "State Unclaimed Property",
     summary:
-      "Forgotten bank accounts, deposits, refunds, wages and securities held by state treasuries — about $70B total; roughly 1 in 10 Americans is on a list.",
+      "Forgotten bank accounts, deposits, refunds, wages and securities held by state treasuries — about $70B total; roughly 1 in 7 Americans has money waiting (NAUPA's official count of list entries: 1 in 10).",
     agency: "State treasurers via NAUPA",
     sourceUrl: "https://unclaimed.org/",
     applyUrl: "https://www.missingmoney.com/",

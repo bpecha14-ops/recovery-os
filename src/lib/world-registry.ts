@@ -79,7 +79,7 @@ export const WORLD_COUNTRIES: CountryEntry[] = [
     total: "$100–150B held by states",
     totalUSDB: 100,
     summary:
-      "The deepest unclaimed-money system on Earth: 50 state programs plus federal channels for bonds, pensions, tax refunds, bank failures and court funds. 1 in 10 Americans is on a list.",
+      "The deepest unclaimed-money system on Earth: 50 state programs plus federal channels for bonds, pensions, tax refunds, bank failures and court funds. About 1 in 7 Americans has money waiting (NAUPA's official count of list entries: 1 in 10).",
     sources: [
       {
         id: "us-states",

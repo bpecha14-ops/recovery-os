@@ -177,7 +177,7 @@ export function Hero() {
                 }`}
               >
                 <CountUp
-                  to={i === 0 ? 70 : i === 1 ? WORLD_VERIFIED_USD_B : i === 2 ? 21.2 : 25}
+                  to={i === 0 ? 70 : i === 1 ? WORLD_VERIFIED_USD_B : i === 2 ? 21.2 : 20}
                   format={STAT_FORMATS[i]}
                   delay={0.2 + i * 0.1}
                   ssrValue
@@ -190,6 +190,16 @@ export function Hero() {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Estimates, honestly labeled: how the headline numbers are built */}
+        <div className="mt-3 text-right">
+          <Link
+            href="/method#estimates"
+            className="font-mono text-[11px] text-zinc-500 underline decoration-dotted underline-offset-4 transition-colors hover:text-cf-cyan"
+          >
+            Headline figures are estimates — see how they are built →
+          </Link>
         </div>
 
         {/* Channel ticker — the stream, literally */}

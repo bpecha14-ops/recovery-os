@@ -60,7 +60,7 @@ export default {
     "Interest accrues ≈ $650M/month on pending refunds",
     "Drawback: up to 99% of duties reclaimable",
     "Class action claim rates: usually under 10%",
-    "1 in 10 Americans is on an unclaimed-money list",
+    "1 in 7 Americans has unclaimed money waiting",
     "Pork fund $117M — deadline tracked",
     "Turkey funds $71.5M+ — deadline tracked",
   ],

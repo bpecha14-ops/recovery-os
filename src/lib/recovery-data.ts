@@ -252,7 +252,7 @@ export const PEOPLE_CHANNELS: LibraryItem[] = [
     id: "unclaimed-states",
     title: "State unclaimed property",
     stat: "$100–150B",
-    statLabel: "held by US states — 1 in 10 Americans is on a list",
+    statLabel: "held by US states — about 1 in 7 Americans has money waiting",
     description:
       "Old bank accounts, uncashed paychecks, forgotten deposits, utility credits. States hold them until claimed — most states have no deadline, but the money earns nothing for you.",
     action: "Search your names, free",
