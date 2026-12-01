@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Impact",
   description:
     "Honest by design: a labeled pre-launch state and a public feed of errors we found and fixed, rendered from the changelog.",
+  alternates: { canonical: "/impact" },
 };
 
 export default function ImpactPage() {

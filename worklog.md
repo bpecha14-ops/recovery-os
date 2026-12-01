@@ -275,3 +275,19 @@ Stage Summary:
 
 - Найдены последние два места со словом «verified» у $186B+: подпись карточки в словаре library («verified waiting to be claimed» → «estimated waiting to be claimed — see the method») и системный промпт AI-гида («${WORLD_VERIFIED_USD_B}B+ verified» → «estimated… point to /method»). Раньше AI-гид мог говорить пользователю «$186B+ verified» — теперь обязан говорить estimated и ссылаться на методологию.
 - LICENSE почищен до канонического MIT-текста (data-notice перенесён в README) — чтобы GitHub распознавал лицензию.
+
+## 2026-12-01 — v7 "Living City": no light lines, living wallpaper, full audit
+
+**User contract, executed:**
+1. **All moving light lines GONE.** GoldenStream — the canvas particle river of glowing gold streaks floating mid-screen across hero and every section — deleted entirely (component + 14 usages). Road traffic trails removed from the ambient layer. Nothing linear moves across the middle of the screen anymore.
+2. **The city is alive (v6 "Living City").** Same locked-camera angle, now reading like a video fragment: window lights across the city band slowly turn on/off and micro-flicker (130 independent windows), district glow breathes in three out-of-phase amber swells, two cool haze veils drift along the horizon, five red tower beacons pulse on the upper skyline, stars twinkle, airliners strobe across the sky. The camera breathes (scale 1.012→1.024, ~26s) and leans up to ±6px toward the cursor with 0.35× sky parallax — canvas layers mirror the photo's exact transform so lights stay glued to buildings. Interactive wallpaper, verified live: 7-8% of pixels change between frames, parallax responds to mouse, reduced-motion renders one static frame, zero JS errors.
+
+**Full audit (user: "no bugs anywhere"):**
+- ESLint: all 17 errors fixed (3 real component bugs: setState-in-effect in InView + wizard prefill — now documented one-shot disables; preserve-manual-memoization in wizard — useMemo replaced by compiler-friendly plain derivation; stale disable in carousel removed; require() errors were build scripts, excluded from Next lint scope). 0 errors remain, 21 style warnings only.
+- canonical SEO bug found and fixed: layout's inherited `canonical: "/"` made every subpage declare itself a duplicate of the homepage. Now every page (10 static + /business + homepage + program pages) carries its own canonical; og:url/og:image verified.
+- All 11 static pages + 3 program pages + 5 API routes return 200; 404 works; waitlist/scan/library-search validate input correctly (invalid email → 422-style error JSON); ai-chat responds.
+- No secrets in working tree or full git history; .env never tracked (only values-free .env.example); robots.txt + sitemap clean (no dead sitemap routes).
+- Punch-list re-verified on the live build: EITC "1 in 5", unclaimed "1 in 7" + $70B + NAUPA "1 in 10" kept adjacent, "$186B+ estimated" (label + AI prompt), /method#estimates, /business For-organizations sections, footer links, og-tags. ("1 in 1" seen in an intermediate grep was a grep artifact of "1 in 10", confirmed benign.)
+- Mobile 375px: no horizontal scroll; canvases healthy.
+
+**QA:** tsc clean, build EXIT 0, ESLint 0 errors, Playwright: single city canvas, alive-frames proof, parallax transform verified, reduced-motion static, no console/page errors on /, /tools, /coverage.

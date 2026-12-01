@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Privacy",
   description:
     "No accounts, no tracking cookies, answers computed in the browser. Exactly what is collected and what is not.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

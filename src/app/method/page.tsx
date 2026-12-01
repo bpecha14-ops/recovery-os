@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Method — how we verify",
   description:
     "What verified means, how headline estimates like $186B+ are built, the freshness model, the package lifecycle, how amounts are labeled, how errors are handled, and the AI behaviours we test.",
+  alternates: { canonical: "/method" },
 };
 
 const LIFECYCLE = [

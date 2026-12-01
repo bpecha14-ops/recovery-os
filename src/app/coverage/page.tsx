@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: "Coverage",
   description:
     "What we cover, honestly: a live country × domain matrix computed from the open data files, plus the explicit list of what is not covered yet.",
+  alternates: { canonical: "/coverage" },
 };
 
 const DOMAINS: Domain[] = ["benefits", "pensions", "housing"];

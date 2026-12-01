@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ClaimDialog } from "./claim-dialog";
-import { AnimatedMoney, GoldenStream } from "./effects";
+import {AnimatedMoney} from "./effects";
 import { IEEPA_INFO, fmtUSD } from "@/lib/recovery-data";
 import { useI18n } from "@/lib/i18n/context";
 import { Landmark, Percent, CalendarClock, FileCheck2, Timer } from "lucide-react";
@@ -47,7 +47,6 @@ export function TariffCalculator() {
 
   return (
     <section id="ieepa" className="relative scroll-mt-20 overflow-hidden bg-cf-deep/70 py-16 text-white sm:py-24">
-      <GoldenStream density={0.5} />
       <div
         aria-hidden="true"
         className="aurora-drift pointer-events-none absolute inset-0"

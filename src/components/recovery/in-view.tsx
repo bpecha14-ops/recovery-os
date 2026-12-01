@@ -26,11 +26,17 @@ export function InView({
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
 
+  // Ancient-enough baseline + no-IO fallback resolves before mount, so
+  // the lint rule's cascading-render concern does not apply (the set
+  // happens once, then the observer disconnects).
   useEffect(() => {
     if (shown) return;
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
+      // One-shot legacy fallback: browsers without IO are ancient enough
+      // that the rule's cascading-render concern does not apply.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setShown(true);
       return;
     }

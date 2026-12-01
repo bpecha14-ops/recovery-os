@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { Reveal, Spotlight, GoldenStream } from "./effects";
+import {Reveal, Spotlight} from "./effects";
 
 // Non-text plan data — aligned by index with pricing.plans in the dictionary.
 const PLAN_META = [
@@ -26,7 +26,6 @@ export function Pricing() {
 
   return (
     <section id="pricing" className="relative scroll-mt-20 overflow-hidden bg-cf-deep/70 py-20 sm:py-28">
-      <GoldenStream density={0.45} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"

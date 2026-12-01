@@ -43,7 +43,7 @@ import {
   type SourceType,
 } from "@/lib/world-registry";
 import { useI18n } from "@/lib/i18n/context";
-import { Reveal, Spotlight, CountUp, LiveClock, Marquee, TypeCycle, GoldenStream } from "./effects";
+import {Reveal, Spotlight, CountUp, LiveClock, Marquee, TypeCycle} from "./effects";
 
 const TYPE_ICONS: Record<SourceType, typeof Landmark> = {
   state: Building2,
@@ -174,7 +174,6 @@ export function Library() {
             "radial-gradient(50% 36% at 88% 8%, rgba(251,191,36,0.08) 0%, transparent 62%)",
         }}
       />
-      <GoldenStream density={0.55} />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="max-w-3xl">
           <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-amber-400/90">

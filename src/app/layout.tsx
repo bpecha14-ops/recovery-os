@@ -30,9 +30,6 @@ export const metadata: Metadata = {
     "Free navigator of official benefits, compensations, tax credits, refunds and unclaimed money across 28 countries. Every answer carries an official source and a last-checked date. No source — no result.",
   applicationName: "CivicClaim",
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: "/logo.svg",
   },

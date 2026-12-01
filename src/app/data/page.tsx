@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Open data",
   description:
     "Download every rights package as JSON or CSV, read the schema, the per-source license table and the read-only API. No key required for individuals.",
+  alternates: { canonical: "/data" },
 };
 
 const REPO_URL = "https://github.com/bpecha14-ops/recovery-os";

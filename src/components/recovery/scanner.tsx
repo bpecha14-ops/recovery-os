@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { ClaimDialog } from "./claim-dialog";
-import { Reveal, CountUp, GoldenStream } from "./effects";
+import {Reveal, CountUp} from "./effects";
 import {
   parsePurchases,
   runScan,
@@ -119,7 +119,6 @@ export function Scanner() {
 
   return (
     <section id="scanner" className="relative scroll-mt-20 overflow-hidden bg-cf-deep/70 py-20 sm:py-28">
-      <GoldenStream density={0.45} />
       <div
         aria-hidden="true"
         className="aurora-drift pointer-events-none absolute inset-0"

@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useI18n } from "@/lib/i18n/context";
-import { Reveal, Spotlight, GoldenStream } from "./effects";
+import {Reveal, Spotlight} from "./effects";
 import { Check, HandHeart, LineChart } from "lucide-react";
 
 // Non-text plan data — aligned by index with civic.sponsor.layers in the dictionary.
@@ -24,7 +24,6 @@ export function Sponsorship() {
 
   return (
     <section id="sponsor" className="relative scroll-mt-20 overflow-hidden bg-cf-deep/70 py-20 sm:py-28">
-      <GoldenStream density={0.45} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"

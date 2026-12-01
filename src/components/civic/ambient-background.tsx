@@ -3,102 +3,127 @@
 import { useEffect, useRef } from "react";
 
 /**
- * AmbientBackground — the living backdrop, v5.2.1 "Locked-Camera Night".
+ * AmbientBackground — the living backdrop, v6 "Living City".
  *
- * A true deep-night Los Angeles (public/night-la-v2.jpg — the v1 frame
- * with its baked side bars cropped away) filling the WHOLE viewport,
- * and the camera is locked: no ken-burns, no scroll parallax — the
- * frame sits still like footage from a tripod-mounted cinema camera,
- * and everything INSIDE the frame moves.
+ * A deep-night Los Angeles photograph (public/night-la-v2.jpg) filling
+ * the whole viewport, reading like a fragment of paused-live video:
+ * the city itself is ALIVE, and the camera is almost — almost — still.
  *
- * The living layer is anchored to the photograph instead of floating
- * over it:
+ * What moves, and nothing else (user contract: NO moving light lines
+ * across the middle of the screen — no particle rivers, no traffic
+ * trails, no streaks; those were removed for good in v6):
  *
- *   canvas, only what a real night camera would record:
- *     – faint stars in the clean sky above the city glow
- *     – TRAFFIC: long, soft head/tail-light trails flowing along three
- *       freeway curves placed DEEP in the photo's city band (image-
- *       fraction geometry mapped through the exact CSS background
- *       cover transform). v5.2.1: the bright per-car head dots are gone
- *       — they read as fireflies mid-screen; each car is now a tapering
- *       three-segment streak, and denser lanes merge into flowing
- *       ribbons — the long-exposure video look.
- *     – airliners crossing the sky the way LAX approaches do: tiny,
- *       distant, a soft red beacon pulse and a double white strobe —
- *       no fuselage silhouette, no searchlight
+ *   canvas, city layer (parallax 1:1 with the photo):
+ *     – WINDOW TWINKLE: a field of tiny warm/cool window lights across
+ *       the city band that slowly turn on, dim and re-light, the way a
+ *       real skyline does over minutes — compressed to seconds
+ *     – CITY GLOW BREATHING: wide soft amber halos over the districts
+ *       that swell and fade out of phase, like heat haze over lights
+ *     – DRIFTING HAZE: two very soft cool veils sliding along the
+ *       horizon at a few pixels per second
+ *     – TOWER BEACONS: slow red aircraft-warning pulses pinned to the
+ *       upper skyline
  *
- * Removed after review: the flying "firefly" dots, the LAPD helicopter
- * searchlight, the satellite, the shooting star, the aurora ribbons
- * and the random skyline beacons — none of them read as real over a
- * real photograph.
+ *   canvas, sky layer (0.35× parallax — reads as farther away):
+ *     – faint stars, twinkling above the city glow
+ *     – airliners the way LAX approaches look: tiny, distant, a soft
+ *       red beacon pulse and a double white strobe
  *
- * Performance contract (unchanged): one canvas, DPR ≤ 1.75, rAF capped
- * at ~40fps, paused when hidden, one static frame under reduced
- * motion; everything is transform/opacity or single-pass canvas draws
- * (zero per-frame gradient objects).
+ *   the camera:
+ *     – BREATHE: the photo scales 1.012 → 1.024 on a ~26s ease, the
+ *       almost-imperceptible drift of locked-off footage
+ *     – PARALLAX: on pointer-fine devices the photo (and its glued
+ *       city layer) lean up to ±6px toward the cursor, eased — the
+ *       "interactive wallpaper" feel
+ *
+ * Performance contract: one canvas, DPR ≤ 1.75, rAF capped at ~40fps,
+ * paused when the tab hides, one static frame under reduced motion;
+ * every glow is a pre-rendered sprite blit (zero per-frame gradient
+ * objects), windows are fillRect — the whole frame stays far under
+ * budget even on mid-tier laptops.
  */
 
 type Star = { x: number; y: number; r: number; phase: number; speed: number };
-type Car = { t: number; speed: number };
-type River = {
-  /** Control points as fractions of the PHOTOGRAPH, not the viewport. */
-  fx0: number;
-  fy0: number;
-  fx1: number;
-  fy1: number;
-  fx2: number;
-  fy2: number;
-  /** Mapped viewport control points, recomputed on resize. */
-  x0: number;
-  y0: number;
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  heads: Car[]; // moving right — headlights, warm white
-  tails: Car[]; // moving left — taillights, red
-  scale: number; // depth: nearer roads draw larger, flow faster
+type Win = {
+  x: number;
+  y: number;
+  s: number;
+  phase: number;
+  /** Micro-flicker speed (rad/s). */
+  speed: number;
+  /** Slow occupancy speed (rad/s) — how often the window re-lights. */
+  occSpeed: number;
+  base: number;
+  warm: boolean;
 };
+type Beacon = { x: number; y: number; phase: number };
+type Haze = { x: number; y: number; r: number; vx: number; alpha: number };
 type Plane = { x: number; y: number; vx: number; phase: number; life: number; max: number };
 
 /** The cropped photograph's pixel size — keeps the cover mapping exact. */
 const IMG_W = 1621;
 const IMG_H = 1080;
 
-/** Freeway geometry, in photograph fractions. The city band of this
- *  frame runs from ~0.66 down; three roads sit DEEP in the city so the
- *  light reads as ground traffic, never as sparks floating mid-frame. */
-const ROADS: Array<Omit<River, "x0" | "y0" | "x1" | "y1" | "x2" | "y2" | "heads" | "tails">> = [
-  { fx0: -0.03, fy0: 0.755, fx1: 0.5, fy1: 0.728, fx2: 1.03, fy2: 0.758, scale: 0.75 },
-  { fx0: -0.03, fy0: 0.845, fx1: 0.45, fy1: 0.81, fx2: 1.03, fy2: 0.858, scale: 1.0 },
-  { fx0: -0.03, fy0: 0.925, fx1: 0.52, fy1: 0.9, fx2: 1.03, fy2: 0.948, scale: 1.28 },
+/** City band of the photograph (fractions): skyline tops to the frame
+ *  bottom. Window lights are seeded inside; beacons pin to the top. */
+const CITY_TOP = 0.655;
+const CITY_BOT = 0.965;
+
+/** Beacon pins, in photograph fractions — upper skyline positions. */
+const BEACONS: Array<[number, number]> = [
+  [0.13, 0.662],
+  [0.3, 0.638],
+  [0.52, 0.657],
+  [0.71, 0.646],
+  [0.88, 0.664],
 ];
+
+/** Soft radial glow sprite, pre-rendered once per color. */
+const makeGlowSprite = (r: number, g: number, b: number) => {
+  const s = document.createElement("canvas");
+  s.width = 256;
+  s.height = 256;
+  const ctx = s.getContext("2d");
+  if (!ctx) return s;
+  const grad = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`);
+  grad.addColorStop(0.4, `rgba(${r}, ${g}, ${b}, 0.38)`);
+  grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 256);
+  return s;
+};
 
 export function AmbientBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const photo = photoRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
     let raf = 0;
     let w = 0;
     let h = 0;
     let stars: Star[] = [];
-    let rivers: River[] = [];
+    let windows: Win[] = [];
+    let beacons: Beacon[] = [];
+    let haze: Haze[] = [];
     let planeA: Plane | null = null;
     let planeB: Plane | null = null;
-    let nextA = 5;
-    let nextB = 31;
+    let nextA = 6;
+    let nextB = 34;
 
     const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
     /** Photo fraction -> viewport pixel: the exact transform CSS
      *  background-size: cover + background-position: center 100%
-     *  (bottom anchor) applies to the image, so canvas roads sit on
+     *  (bottom anchor) applies to the image, so canvas lights sit on
      *  the photo's city on every viewport. */
     let cover = { s: 1, ox: 0, oy: 0 };
     const mapPoint = (fx: number, fy: number) => ({
@@ -106,37 +131,53 @@ export function AmbientBackground() {
       y: cover.oy + fy * IMG_H * cover.s,
     });
 
+    // Pre-rendered glow sprites (amber city breath, cool haze).
+    const cityGlow = makeGlowSprite(255, 176, 88);
+    const hazeGlow = makeGlowSprite(148, 178, 214);
+
+    /** District glow centers: three out-of-phase breaths over the
+     *  city band, reseeded on resize. */
+    let breaths: Array<{ x: number; y: number; r: number; phase: number; speed: number }> = [];
+
     const seed = () => {
       const small = w < 768;
       stars = Array.from({ length: small ? 14 : 30 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h * 0.3,
         r: rand(0.5, 1.5),
-        phase: Math.random() * Math.PI * 2,
+        phase: rand(0, Math.PI * 2),
         speed: rand(0.4, 1.4),
       }));
-      const laneCars = (scale: number, n: number): Car[] =>
-        Array.from({ length: n }, () => ({
-          t: Math.random(),
-          speed: rand(0.8, 1.25) * (0.028 + 0.03 * scale),
-        }));
-      rivers = ROADS.map((road) => {
-        const mapped = [mapPoint(road.fx0, road.fy0), mapPoint(road.fx1, road.fy1), mapPoint(road.fx2, road.fy2)];
-        // Denser lanes: overlapping long trails merge into a flowing
-        // ribbon instead of countable moving dots.
-        const n = small ? Math.round(12 * road.scale) : Math.round(18 * road.scale);
+      // Window lights across the city band. Each window is
+      // independent: slow occupancy (on/off over tens of seconds)
+      // plus a micro-flicker while lit.
+      const count = small ? 70 : 130;
+      windows = Array.from({ length: count }, () => {
+        const p = mapPoint(rand(0.02, 0.98), rand(CITY_TOP + 0.01, CITY_BOT));
         return {
-          ...road,
-          x0: mapped[0].x,
-          y0: mapped[0].y,
-          x1: mapped[1].x,
-          y1: mapped[1].y,
-          x2: mapped[2].x,
-          y2: mapped[2].y,
-          heads: laneCars(road.scale, n),
-          tails: laneCars(road.scale, n),
+          x: p.x,
+          y: p.y,
+          s: rand(1, 2.3) * Math.max(0.8, cover.s),
+          phase: rand(0, Math.PI * 2),
+          speed: rand(0.5, 1.6),
+          occSpeed: rand(0.05, 0.16),
+          base: rand(0.28, 0.72),
+          warm: Math.random() < 0.68,
         };
       });
+      beacons = BEACONS.map(([fx, fy]) => {
+        const p = mapPoint(fx, fy);
+        return { x: p.x, y: p.y, phase: rand(0, Math.PI * 2) };
+      });
+      breaths = [
+        { x: w * 0.24, y: h * 0.8, r: w * 0.34, phase: 0, speed: 0.12 },
+        { x: w * 0.55, y: h * 0.84, r: w * 0.38, phase: 2.1, speed: 0.09 },
+        { x: w * 0.8, y: h * 0.79, r: w * 0.32, phase: 4.2, speed: 0.14 },
+      ];
+      haze = [
+        { x: w * 0.2, y: h * 0.68, r: w * 0.3, vx: 5, alpha: 0.05 },
+        { x: w * 0.7, y: h * 0.63, r: w * 0.36, vx: -3.5, alpha: 0.045 },
+      ];
     };
 
     const resize = () => {
@@ -149,7 +190,7 @@ export function AmbientBackground() {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // CSS anchor is center 100% (bottom): on wide screens cover
-      // crops the SKY, never the city band the roads run through.
+      // crops the SKY, never the city band.
       const s = Math.max(w / IMG_W, h / IMG_H);
       cover = { s, ox: (w - IMG_W * s) / 2, oy: h - IMG_H * s };
       seed();
@@ -163,80 +204,19 @@ export function AmbientBackground() {
       ctx.fill();
     };
 
-    /* Quadratic bezier point, for the roads. */
-    const qPoint = (r: River, t: number) => {
-      const u = 1 - t;
-      return {
-        x: u * u * r.x0 + 2 * u * t * r.x1 + t * t * r.x2,
-        y: u * u * r.y0 + 2 * u * t * r.y1 + t * t * r.y2,
-      };
+    /* Pointer parallax target/current (px). City layer leans the full
+     * amount; the sky leans 0.35× — reads as distance. */
+    const target = { x: 0, y: 0 };
+    const cur = { x: 0, y: 0 };
+    const MAX_LEAN = 6;
+    const onMove = (e: PointerEvent) => {
+      target.x = (e.clientX / w - 0.5) * 2 * MAX_LEAN;
+      target.y = (e.clientY / h - 0.5) * 2 * MAX_LEAN;
     };
 
-    /* One traffic stream: LONG, SOFT light trails flowing along a road
-     * curve — the long-exposure video read. No bright head dot (dots
-     * read as fireflies); each car is a tapering three-segment streak.
-     * dir +1 = headlights (warm, moving right, drawn slightly above the
-     * center line), -1 = taillights (red, moving left, below). */
-    const drawStream = (r: River, cars: Car[], dir: 1 | -1) => {
-      const dt = 1 / 40;
-      const lane = dir * 3.0 * r.scale;
-      const warm = dir === 1;
-      for (const car of cars) {
-        car.t += car.speed * dt * dir;
-        if (car.t > 1) car.t -= 1;
-        if (car.t < 0) car.t += 1;
-        const p = qPoint(r, car.t);
-        const p2 = qPoint(r, Math.min(1, car.t + 0.012));
-        const dx = (p2.x - p.x) * dir;
-        const dy = (p2.y - p.y) * dir;
-        const len = Math.hypot(dx, dy) || 1;
-        const x = p.x + (dy / len) * lane;
-        const y = p.y + (-dx / len) * lane;
-        const ux = dx / len;
-        const uy = dy / len;
-        const streak = (26 + car.speed * 320) * r.scale;
-        ctx.lineWidth = 1.8 * r.scale;
-        ctx.lineCap = "round";
-        // Tapered trail: bright near the car, fading toward the tail —
-        // three flat segments, zero gradient objects.
-        ctx.strokeStyle = warm ? "rgba(255, 240, 208, 0.40)" : "rgba(255, 124, 100, 0.40)";
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x - ux * streak * 0.35, y - uy * streak * 0.35);
-        ctx.stroke();
-        ctx.strokeStyle = warm ? "rgba(255, 232, 186, 0.24)" : "rgba(255, 108, 86, 0.24)";
-        ctx.beginPath();
-        ctx.moveTo(x - ux * streak * 0.35, y - uy * streak * 0.35);
-        ctx.lineTo(x - ux * streak * 0.7, y - uy * streak * 0.7);
-        ctx.stroke();
-        ctx.strokeStyle = warm ? "rgba(255, 224, 172, 0.13)" : "rgba(255, 100, 80, 0.13)";
-        ctx.beginPath();
-        ctx.moveTo(x - ux * streak * 0.7, y - uy * streak * 0.7);
-        ctx.lineTo(x - ux * streak, y - uy * streak);
-        ctx.stroke();
-      }
-    };
-
-    /* An airliner, far away: a slow point of lights crossing the sky —
-     * steady faint red beacon + double white strobe every ~1.4s. */
-    const drawPlane = (p: Plane, t: number) => {
-      const dt = 1 / 40;
-      p.life += dt;
-      p.x += p.vx * dt;
-      // Red anti-collision beacon: soft 1Hz pulse.
-      const beat = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI + p.phase);
-      drawDot(p.x, p.y, 1.0, `rgba(255, 76, 56, ${(0.35 + 0.45 * beat).toFixed(3)})`);
-      // White strobe: double flash once per 1.4s.
-      const cyc = (t / 1.4 + p.phase) % 1;
-      if (cyc < 0.035 || (cyc > 0.085 && cyc < 0.12)) {
-        drawDot(p.x, p.y, 2.0, "rgba(244, 250, 255, 0.95)");
-        drawDot(p.x, p.y, 4.5, "rgba(220, 236, 255, 0.28)");
-      } else {
-        drawDot(p.x, p.y, 0.8, "rgba(228, 238, 250, 0.30)");
-      }
-    };
-
-    const spawnPlane = (t: number): Plane => {
+    /* Airliner: tiny distant dot crossing the sky — a soft red beacon
+     * pulse plus a double white strobe, no fuselage. */
+    const spawnPlane = (): Plane => {
       const fromLeft = Math.random() < 0.5;
       const vx = (fromLeft ? 1 : -1) * rand(26, 48);
       return {
@@ -249,44 +229,122 @@ export function AmbientBackground() {
       };
     };
 
+    const drawPlane = (p: Plane, t: number, dt: number) => {
+      p.x += p.vx * dt;
+      p.life += dt;
+      const cyc = (t / 1.4 + p.phase) % 1;
+      if (cyc < 0.035 || (cyc > 0.085 && cyc < 0.12)) {
+        drawDot(p.x, p.y, 2.0, "rgba(244, 250, 255, 0.95)");
+        drawDot(p.x, p.y, 4.5, "rgba(220, 236, 255, 0.28)");
+      } else {
+        drawDot(p.x, p.y, 0.8, "rgba(228, 238, 250, 0.30)");
+      }
+    };
+
     const draw = (t: number) => {
       ctx.clearRect(0, 0, w, h);
 
-      // Stars — faint twinkle in the dark sky above the glow.
+      /* Camera: breathe (a ~26s ease between 1.012 and 1.024) + eased
+       * parallax lean. The photo and the canvas city layer share the
+       * SAME transform (translate + scale around the viewport center),
+       * so window lights stay glued to the buildings as the camera
+       * breathes and leans. */
+      const breathe = 1.012 + 0.012 * (0.5 + 0.5 * Math.sin(t * 0.24));
+      if (photo) {
+        photo.style.transform = `translate3d(${cur.x.toFixed(2)}px, ${cur.y.toFixed(2)}px, 0) scale(${breathe.toFixed(4)})`;
+      }
+      const applyCam = (par: number) => {
+        // Mirror of the photo's transform for the canvas: translate by
+        // par×lean, then scale by `breathe` about the viewport center.
+        ctx.translate(w / 2 + cur.x * par, h / 2 + cur.y * par);
+        ctx.scale(breathe, breathe);
+        ctx.translate(-w / 2, -h / 2);
+      };
+
+      /* ---- sky layer (0.35× parallax: farther away) ---- */
+      ctx.save();
+      applyCam(0.35);
       for (const s of stars) {
         const a = 0.18 + 0.4 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
         drawDot(s.x, s.y, s.r, `rgba(226, 232, 240, ${a.toFixed(3)})`);
       }
+      ctx.restore();
 
-      // Traffic — the freeways breathe with real flow.
-      for (const r of rivers) {
-        drawStream(r, r.heads, 1);
-        drawStream(r, r.tails, -1);
+      /* ---- city layer (1:1 with the photo) ---- */
+      ctx.save();
+      applyCam(1);
+
+      // District glow breathing — additive, out of phase.
+      ctx.globalCompositeOperation = "screen";
+      for (const b of breaths) {
+        const a = 0.05 + 0.04 * (0.5 + 0.5 * Math.sin(t * b.speed + b.phase));
+        ctx.globalAlpha = a;
+        ctx.drawImage(cityGlow, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
       }
 
-      // Airliners — up to two in the stack at a time.
-      if (!planeA && t > nextA) planeA = spawnPlane(t);
+      // Drifting haze — two soft cool veils sliding along the horizon.
+      const dt = 1 / 40;
+      for (const hz of haze) {
+        hz.x += hz.vx * dt;
+        if (hz.vx > 0 && hz.x - hz.r > w) hz.x = -hz.r;
+        if (hz.vx < 0 && hz.x + hz.r < 0) hz.x = w + hz.r;
+        ctx.globalAlpha = hz.alpha;
+        ctx.drawImage(hazeGlow, hz.x - hz.r, hz.y - hz.r, hz.r * 2, hz.r * 2);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+
+      // Window twinkle: slow occupancy (windows re-light over tens of
+      // seconds) × micro-flicker while lit. fillRect = cheapest blit.
+      for (const win of windows) {
+        const occ = 0.5 + 0.5 * Math.sin(t * win.occSpeed + win.phase);
+        const smooth = occ * occ * (3 - 2 * occ);
+        const flick = 0.85 + 0.15 * Math.sin(t * win.speed + win.phase * 3);
+        const a = win.base * (0.12 + 0.88 * smooth) * flick;
+        ctx.fillStyle = win.warm
+          ? `rgba(255, 216, 170, ${a.toFixed(3)})`
+          : `rgba(186, 222, 255, ${(a * 0.9).toFixed(3)})`;
+        ctx.fillRect(win.x, win.y, win.s, win.s);
+      }
+
+      // Tower beacons: slow red aircraft-warning pulses.
+      for (const bc of beacons) {
+        const p = 0.5 + 0.5 * Math.sin(t * 0.9 + bc.phase);
+        const flash = p * p * p * p;
+        drawDot(bc.x, bc.y, 1.5, `rgba(255, 76, 60, ${(0.18 + 0.75 * flash).toFixed(3)})`);
+        drawDot(bc.x, bc.y, 5, `rgba(255, 60, 45, ${(0.1 * flash).toFixed(3)})`);
+      }
+      ctx.restore();
+
+      /* ---- airliners (sky layer) ---- */
+      ctx.save();
+      applyCam(0.35);
+      if (!planeA) planeA = spawnPlane();
       if (planeA) {
-        drawPlane(planeA, t);
+        drawPlane(planeA, t, dt);
         if (planeA.life >= planeA.max || planeA.x < -30 || planeA.x > w + 30) {
           planeA = null;
           nextA = t + rand(14, 30);
         }
       }
-      if (!planeB && t > nextB) planeB = spawnPlane(t);
+      if (!planeB && t > nextB) planeB = spawnPlane();
       if (planeB) {
-        drawPlane(planeB, t);
+        drawPlane(planeB, t, dt);
         if (planeB.life >= planeB.max || planeB.x < -30 || planeB.x > w + 30) {
           planeB = null;
           nextB = t + rand(22, 48);
         }
       }
+      ctx.restore();
     };
 
     let last = 0;
     const loop = (now: number) => {
       const t = now / 1000;
-      // Cap at ~40fps — background motion never needs more.
+      // Ease the parallax lean every frame (cheap), cap draws at
+      // ~40fps — background motion never needs more.
+      cur.x += (target.x - cur.x) * 0.045;
+      cur.y += (target.y - cur.y) * 0.045;
       if (now - last >= 24) {
         last = now;
         draw(t);
@@ -301,6 +359,9 @@ export function AmbientBackground() {
       resizeTimer = window.setTimeout(resize, 180);
     };
     window.addEventListener("resize", onResize);
+    if (finePointer && !reduced) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+    }
 
     if (!reduced) {
       raf = requestAnimationFrame(loop);
@@ -316,25 +377,30 @@ export function AmbientBackground() {
         cancelAnimationFrame(raf);
         window.clearTimeout(resizeTimer);
         window.removeEventListener("resize", onResize);
+        window.removeEventListener("pointermove", onMove);
         document.removeEventListener("visibilitychange", onVisibility);
       };
     }
-    // Reduced motion: static frame only, no loop at all.
+    // Reduced motion: static frame only, no loop, no parallax — but
+    // still set the photo's breathed base so edges stay even.
+    if (photo) photo.style.transform = "scale(1.012)";
     return () => {
       window.clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("pointermove", onMove);
     };
   }, []);
 
   return (
     <div className="city-root" aria-hidden="true">
-      {/* L1 — the night panorama, edge to edge, camera locked. */}
-      <div className="city-photo" />
+      {/* L1 — the night panorama, edge to edge; JS breathes the camera. */}
+      <div ref={photoRef} className="city-photo" />
       {/* L2 — the navy readability veil: dims the photo for text while
           the living layer above stays bright, like lights through haze. */}
       <div className="city-scrim" />
       <div className="city-vignette" />
-      {/* L3 — living layer ABOVE the veil: stars, traffic, airliners. */}
+      {/* L3 — living layer ABOVE the veil: stars, window twinkle, city
+          glow, haze, beacons, airliners. */}
       <canvas ref={canvasRef} className="city-living" />
       {/* L4 — film grain: tactile finish. */}
       <div className="city-grain" />

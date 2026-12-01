@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "An open layer of verified rights: the mission, why it's free for individuals, the three growth phases and how to reach us.",
+  alternates: { canonical: "/about" },
 };
 
 const PHASES = [

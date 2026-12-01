@@ -16,7 +16,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { Reveal, CountUp, GoldenStream } from "./effects";
+import {Reveal, CountUp} from "./effects";
 
 // Stable ids and values submitted to the API — display labels come from the dictionary.
 const CHANNEL_IDS = ["settlements", "ieepa", "drawback", "freight"];
@@ -83,7 +83,6 @@ export function Waitlist() {
 
   return (
     <section id="waitlist" className="relative scroll-mt-20 overflow-hidden bg-cf-deep/70 py-20 sm:py-28">
-      <GoldenStream density={0.55} />
       <div
         aria-hidden="true"
         className="aurora-drift pointer-events-none absolute inset-0"

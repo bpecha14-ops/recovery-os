@@ -7,7 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useI18n } from "@/lib/i18n/context";
-import { Reveal, GoldenStream } from "./effects";
+import {Reveal} from "./effects";
 
 export function Faq() {
   const { t, tArr } = useI18n();
@@ -15,7 +15,6 @@ export function Faq() {
 
   return (
     <section id="faq" className="relative scroll-mt-20 overflow-hidden bg-cf-deep/70 py-20 sm:py-28">
-      <GoldenStream density={0.35} />
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Reveal className="text-center">
           <p className="flex items-center justify-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-amber-400/90">

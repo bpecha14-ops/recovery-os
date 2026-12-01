@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Coins } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { Marquee, LiveClock, GoldenStream } from "./effects";
+import {Marquee, LiveClock} from "./effects";
 
 // Cross-page anchors: citizen forms live on /tools, the business layer
 // narrative (channels, sponsorship) on /business, the engine on /.
@@ -82,7 +82,6 @@ export function Footer() {
   const channelLabels = tArr<string>("footer.channelsNav");
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-amber-400/[0.10] bg-cf-deep/70 text-zinc-400">
-      <GoldenStream density={0.4} />
       <div aria-hidden="true" className="hairline-gold" />
 
       {/* World registry ticker — the library never sleeps */}

@@ -9,7 +9,7 @@ import { useSyncExternalStore } from "react";
  * `window.matchMedia("(prefers-reduced-motion: reduce)")` synchronously
  * during the hydration render. With "reduce" enabled on the visitor's
  * device the client tree is then structurally different from the SSR HTML
- * (canvas vs. gradient div in GoldenStream, extra AnimatePresence fibers
+ * (extra AnimatePresence fibers
  * in TypeCycle, span vs. motion.span in AnimatedMoney). That shifts every
  * React `useId` tree hash, and hydration fails with a wall of Radix
  * id/aria-controls mismatches.

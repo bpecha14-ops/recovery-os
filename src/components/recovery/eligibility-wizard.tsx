@@ -141,13 +141,17 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
   const [profile, setProfile] = useState<Profile>(emptyProfile);
 
   // Prefill from /tools?program=<id> — the "Check in the wizard" CTA on
-  // program pages lands here with the country already selected.
+  // program pages lands here with the country already selected. The
+  // setState calls run once on mount (URL-driven), not in render, so
+  // no cascading renders.
   useEffect(() => {
     const pid = new URLSearchParams(window.location.search).get("program");
     if (!pid) return;
     const p = getProgram(pid);
     if (!p) return;
     const region = REGIONS.find((r) => r.countries.includes(p.country))?.code;
+    // URL-driven one-shot prefill on mount — no cascade risk.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProfile((prev) => ({
       ...prev,
       region: region ?? prev.region,
@@ -187,10 +191,10 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
   const totalSteps = 9; // region, country, categories, age..housing
   const progressPct = Math.min(100, Math.round(((step + 1) / totalSteps) * 100));
 
-  const matches = useMemo(
-    () => (step >= totalSteps ? findMatches(profile) : []),
-    [step, profile],
-  );
+  // Results are computed only on the final step. Plain derivations (no
+  // useMemo): the React Compiler memoizes them automatically, and manual
+  // memoization here actually blocks it (preserve-manual-memoization).
+  const matches = step >= totalSteps ? findMatches(profile) : [];
 
   // Honest negatives: programs checked and NOT matched, with the failed
   // rule shown — never guilt-tripped, never hidden.

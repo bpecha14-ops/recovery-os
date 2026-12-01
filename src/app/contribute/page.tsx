@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Contribute",
   description:
     "Add your country or domain: report an error, suggest a program, or become a named verifier. The authoring flow needs no programmer.",
+  alternates: { canonical: "/contribute" },
 };
 
 const REPO_URL = "https://github.com/bpecha14-ops/recovery-os";

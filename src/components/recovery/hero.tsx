@@ -7,7 +7,7 @@ import { ArrowRight, ShieldCheck, Trash2, Scale, Sparkles } from "lucide-react";
 import { IEEPA_INFO } from "@/lib/recovery-data";
 import { WORLD_COUNTRIES, WORLD_VERIFIED_USD_B } from "@/lib/world-registry";
 import { useI18n } from "@/lib/i18n/context";
-import { CountUp, GoldenStream, Marquee } from "./effects";
+import { CountUp, Marquee } from "./effects";
 
 const STAT_KEYS = ["hero.stat1", "hero.stat2", "hero.stat3", "hero.stat4"];
 
@@ -35,7 +35,6 @@ export function Hero() {
         }}
       />
       <div aria-hidden="true" className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_38%,black,transparent)]" />
-      <GoldenStream />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-zinc-950 to-transparent"

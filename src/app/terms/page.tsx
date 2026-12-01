@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Terms",
   description:
     "Information about rights, not legal advice. No attorney-client relationship, no warranty of outcomes, content licensing.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

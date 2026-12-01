@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowLeft, Users, Building2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { GoldenStream } from "./effects";
+import {} from "./effects";
 
 const CITIZEN_JUMPS = [
   { key: "search", anchor: "search" },
@@ -37,7 +37,6 @@ export function ToolsHero() {
         }}
       />
       <div aria-hidden="true" className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_38%,black,transparent)]" />
-      <GoldenStream density={0.55} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-zinc-950 to-transparent"
