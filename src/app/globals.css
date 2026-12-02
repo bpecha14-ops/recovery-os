@@ -172,6 +172,14 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Decorative absolutes (hero-glow's aurora drift, the cursor-fx
+     halos at the screen edge) can paint a few px past the viewport on
+     narrow screens; that must never become a horizontal scrollbar.
+     `clip` (not `hidden`) — no scroll container is created. */
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     @apply bg-cf-deep text-zinc-100 antialiased;
     font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -323,20 +331,19 @@
 }
 
 /* ---------------------------------------------------------------------------
- * AMBIENT BACKGROUND v5.2 — "Locked-Camera Night".
+ * AMBIENT BACKGROUND v8 — "Night Footage".
  * A true night Los Angeles photograph (public/night-la-v2.jpg — the v1
  * frame with its baked side bars cropped off) filling the whole page.
- * The camera is LOCKED — no ken-burns, no scroll parallax — like
- * footage from a tripod-mounted cinema camera; only what is inside
- * the frame moves, on the living canvas: faint stars, TRAFFIC (light
- * streams flowing along three roads anchored to the photo's city band
- * through the exact cover transform) and distant airliners (red
- * beacon + double white strobe, no searchlight, no fuselage). The
- * flying-dot/firefly layer, the LAPD helicopter and the aurora were
- * removed after review — they read as fake over a real photo. The
- * readability veil is LIGHT: the city stays visible edge to edge. If
- * the photo is ever replaced, ship it under a NEW filename (cache
- * rule) and keep IMG_W/IMG_H in the TSX in sync.
+ * The camera reads like locked-off footage that is ALIVE: it breathes
+ * (slow scale ease), leans toward the cursor, pans a little with page
+ * scroll, and the exposure drifts ±2.5% like a real sensor. On the
+ * living canvas: twinkling windows, TRAFFIC as short light POINTS on
+ * three freeway curves (never streaks/lines — user contract), city
+ * glow breathing, drifting haze, billboard color washes, red tower
+ * beacons, a rare helicopter with a sweeping searchlight, distant
+ * airliners. The film grain tile is re-positioned every ~90ms. If the
+ * photo is ever replaced, ship it under a NEW filename (cache rule)
+ * and keep IMG_W/IMG_H in the TSX in sync.
  * ------------------------------------------------------------------------- */
 .city-root {
   position: fixed;
@@ -787,7 +794,14 @@
 /* Hero glow — a wide breathing halo behind the headline. */
 .hero-glow {
   position: absolute;
-  inset-inline: 0;
+  /* left:0/right:0 — NOT inset-inline — plus pointer-events:none and
+     being inside the section: inset-inline stretched to the section's
+     padded box, whose 1px rounding pushed it past the viewport on
+     375px screens and inflated scrollWidth (horizontal scroll bug).
+     A clamped width can never overflow. */
+  left: 0;
+  right: 0;
+  max-width: 100vw;
   top: -32%;
   height: 82%;
   background: radial-gradient(
@@ -971,7 +985,9 @@
   .pulse-dot {
     animation: none;
   }
-  .aurora-drift,
+  /* .hero-glow is the real class animated by aurora-drift (a previous
+     selector named ".aurora-drift" matched nothing — dead rule). */
+  .hero-glow,
   .animate-glow {
     animation: none;
   }

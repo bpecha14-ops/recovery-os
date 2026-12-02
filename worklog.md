@@ -291,3 +291,22 @@ Stage Summary:
 - Mobile 375px: no horizontal scroll; canvases healthy.
 
 **QA:** tsc clean, build EXIT 0, ESLint 0 errors, Playwright: single city canvas, alive-frames proof, parallax transform verified, reduced-motion static, no console/page errors on /, /tools, /coverage.
+
+## 2026-12-02 — v8 "Night Footage": real-footage backdrop + deep audit round 2
+
+**Backdrop upgrade (user: "living interactive wallpaper, like a real video clip"):**
+- TRAFFIC returns as light POINTS: warm head-lights and red tail-lights flowing along the three real freeway curves deep in the photo's city band (restored road geometry from v5, mapped through the exact cover transform). Points only — 1.5–2.5px dots with a one-frame halo, never streaks/lines (the no-light-lines contract holds; verified by a bright-pixel scan of mid-screen).
+- Camera: breathing (1.012→1.024, ~26s) + cursor parallax (±6px, 0.35× sky) + SCROLL PAN (±10px vertical) + EXPOSURE DRIFT (±2.5% brightness on a slow sine — the auto-exposure wobble of real footage).
+- Film grain now LIVES: the noise tile re-positions every ~90ms (steps, GPU layer, zero paint cost).
+- Rare helicopter (every 70–120s): dual strobe + sweeping white searchlight pool over the mid-city; all randomness fixed at spawn so the beam never jitters.
+- Billboard washes: two wide soft color glows cross-fading hue over ~90s.
+- Bug fixes found during self-review: planeA respawned instantly (missing gap check) — now a real 14–30s gap; dt is computed from real elapsed time (throttle-proof); heli searchlight used amber sprite + per-frame rand jitter — replaced with white sprite pair + spawn-fixed groundY.
+
+**Audit round 2 — bugs found & fixed:**
+- MOBILE HORIZONTAL SCROLL (real bug): `.hero-glow`'s aurora-drift transform and the cursor-fx halos painted a few px past the 375px viewport, inflating scrollWidth to 378–379. Fixed: hero-glow uses left/right + max-width:100vw, and `html, body { overflow-x: clip }` as the hard guarantee (clip, not hidden — no scroll container). Verified: scrollWidth == clientWidth on 375px.
+- DEAD reduced-motion selector: the CSS rule targeted `.aurora-drift`, but the animated class is `.hero-glow` — the halo kept animating for reduced-motion users. Selector fixed.
+- NO custom 404 / error pages (users got the bare Next.js fallback): added `src/app/not-found.tsx` (honest copy + three real destinations) and `src/app/error.tsx` (digest + retry + homepage). Verified: /definitely-not-a-page returns 404 with custom content.
+- Verified-clean (no action needed): all 19 external target=_blank links carry rel="noopener noreferrer"; html lang/dir sync via i18n context; per-key EN fallback in t()/tArr(); security headers complete in next.config; .env never tracked, no secrets in history; all CSS animations covered by the reduced-motion block; no dead routes/sitemap entries.
+- False alarm resolved: "reduced-motion not static" failed because of the accordion's ONE-SHOT close animation at load; after 6s settle the page is 0 changed px — truly static.
+
+**QA (scripts/v8_local_check.py, 16/16 PASS):** single canvas, camera breathing, exposure filter, living grain, scene alive 6.1%/frame-set, traffic moving in the road band, no bright lines mid-screen, scroll pans lens, cursor parallax, mobile no h-scroll + alive, reduced-motion static camera + static scene, 404 status + custom content, zero JS errors across /, /tools, /coverage, /business, /method, /data, /about.
