@@ -570,12 +570,12 @@ export function AiGuide() {
             {/* Ambient bloom behind the orb (own layer, cheap). */}
             <span
               aria-hidden="true"
-              className={`absolute -inset-2.5 rounded-full bg-teal-300/20 blur-lg transition-opacity duration-300 ${
+              className={`absolute -inset-2.5 rounded-full bg-amber-300/20 blur-lg transition-opacity duration-300 ${
                 tip ? "opacity-100 animate-glow" : "opacity-50 group-hover:opacity-90"
               }`}
             />
-            {/* ARIA — the holographic orb: core, gyroscope rings, spark.
-                Rings may poke outside the hit circle (no overflow clip). */}
+            {/* ARIA — the claim coin: struck gold, embossed check,
+                slow tumble. The haze may bloom past the hit circle. */}
             <span
               className={`relative block h-14 w-14 transition-transform duration-200 group-hover:scale-105 sm:h-16 sm:w-16 ${
                 tip ? "animate-glow" : ""
@@ -583,7 +583,7 @@ export function AiGuide() {
             >
               <HoloOrb mood={mood} />
             </span>
-            <span className="pointer-events-none absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-zinc-950 bg-teal-300 text-zinc-950">
+            <span className="pointer-events-none absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-zinc-950 bg-amber-300 text-zinc-950">
               <MessageCircle className="h-3 w-3" aria-hidden="true" />
             </span>
           </span>

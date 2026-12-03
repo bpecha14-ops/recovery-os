@@ -9,16 +9,29 @@ import { useEffect, useRef } from "react";
  *    with a bright core, blooming cyan over interactive elements.
  * 2. Card tilt: every .panel-black leans toward the cursor in 3D
  *    (perspective rotateX/rotateY, lerped, GPU-only) and carries a
- *    spotlight sheen that follows the pointer (CSS vars --mx/--my).
+ *    cursor-tracked spotlight sheen (CSS vars --mx/--my) plus a
+ *    specular gloss edge (the glass-card finish).
+ *
+ * v9 FIX — the "stuck stretch" bug: previously the rAF loop could go
+ * to sleep with the tilt still applied (glow parked => busy=false =>
+ * loop stopped before tilt eased back to 0), leaving the panel
+ * permanently scaled+rotated after the cursor left. The loop is now
+ * busy while EITHER the glow or the tilt is in flight, the tilt
+ * target is always re-zeroed on pointerout/leave, and an intersection
+ * + pagehide safety net force-releases any card that somehow lost its
+ * easing loop. The 1.012 hover scale was REMOVED (it read as the
+ * panel being "stretched", not depth); depth now comes purely from
+ * the perspective rotation and the gloss.
  *
  * Engineering notes:
  * - ONE delegated pointermove listener on window — no per-card handlers,
  *   works for any panel mounted later (route changes, lazy tabs) for free.
- * - Style writes are batched into a single rAF loop that stops the moment
+ * - Style writes are batched into a single rAF loop that stops when
  *   everything has settled; pointermove re-kicks it.
  * - Tilt composes with framer-motion's reveal transforms: the engine
- *   caches the panel's own transform on entry ("base") and always writes
- *   base + tilt, restoring base exactly when the tilt settles back to 0.
+ *   caches the panel's own transform on entry ("base") and always
+ *   writes base + tilt, restoring base exactly when the tilt settles
+ *   back to 0.
  * - Panels taller than 92% of the viewport are skipped (tilting a
  *   wall of table would look wrong, and layout reads would grow).
  * - Everything is disabled on touch pointers and prefers-reduced-motion.
@@ -72,6 +85,19 @@ export function InteractionFX() {
     let engaged = false;
     let needsSnap = false;
 
+    /** Release the hovered card: ease tilt back to 0 first (the rAF
+     *  loop finishes the job), so nothing is ever left mid-tilt.
+     *  v9.1: the card reference is KEPT until the ease finishes — the
+     *  previous code nulled `card` on pointer-out targets, which froze
+     *  the tilt mid-flight (the "stuck stretched panel" bug). */
+    const disengage = () => {
+      if (!card) return;
+      engaged = false;
+      trx = 0;
+      tryY = 0;
+      kick();
+    };
+
     const applyGlow = () => {
       const root = rootRef.current;
       const gold = goldRef.current as Halo;
@@ -115,13 +141,19 @@ export function InteractionFX() {
         if (!engaged && settled) {
           // Tilted back to flat — restore the panel's own transform exactly.
           card.style.transform = base;
+          card.classList.remove("is-tilting");
           card = null;
         } else {
+          card.classList.add("is-tilting");
+          // v9: no scale() — depth is perspective rotation + gloss, the
+          // scale read as "the panel is being stretched".
           card.style.transform =
-            `${base} perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)` +
-            (engaged ? " translateZ(0) scale(1.012)" : "");
-          if (!settled) busy = true;
+            `${base} perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
         }
+        // v9.1: as long as a card is held, the loop keeps running —
+        // whether easing toward the cursor or back to flat. This is the
+        // fix for panels left mid-tilt when the glow parked first.
+        busy = true;
       }
       if (busy) raf = requestAnimationFrame(tick);
     };
@@ -144,16 +176,11 @@ export function InteractionFX() {
 
       const el = target?.closest?.(TILT_SEL) as HTMLElement | null;
       if (el !== card) {
-        if (card) {
-          // Leaving the old panel: ease back to flat, then restore base.
-          engaged = false;
-          trx = 0;
-          tryY = 0;
-        }
+        if (card) disengage();
         if (el) {
           const rect = el.getBoundingClientRect();
           if (rect.height > window.innerHeight * 0.92) {
-            card = null; // too tall to tilt gracefully
+            // too tall to tilt gracefully — never take it
           } else {
             card = el;
             base = el.style.transform || "";
@@ -161,9 +188,10 @@ export function InteractionFX() {
             ry = 0;
             engaged = true;
           }
-        } else {
-          card = el; // null
         }
+        // v9.1: when moving OFF a panel (el null), `card` stays set but
+        // disengaged — the loop eases it back to flat and releases it.
+        // Nulling it here is what froze panels mid-tilt before.
       }
       if (card && engaged) {
         const rect = card.getBoundingClientRect();
@@ -175,6 +203,9 @@ export function InteractionFX() {
         trx = ny * TILT_MAX_X * 2;
         card.style.setProperty("--mx", `${((pointerX - rect.left) / rect.width) * 100}%`);
         card.style.setProperty("--my", `${((pointerY - rect.top) / rect.height) * 100}%`);
+        // The specular streak leans with the cursor (±10deg) — the glass
+        // catch light slides along the bevel as the card tilts.
+        card.style.setProperty("--lean", `${(-nx * 10).toFixed(1)}deg`);
       }
       kick();
     };
@@ -183,22 +214,35 @@ export function InteractionFX() {
       if (!e.relatedTarget) {
         pointerIn = false;
         interactive = false;
-        if (card) {
-          engaged = false;
-          trx = 0;
-          tryY = 0;
-        }
+        disengage();
         kick();
       }
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerout", onLeave, { passive: true });
+
+    // v9 SAFETY NET: if the loop ever dies with a card still tilted
+    // (tab switch mid-hover, element unmounted, edge-case race), the
+    // pagehide/visibility handler force-restores it.
+    const forceRelease = () => {
+      if (card) {
+        card.style.transform = base;
+        card.classList.remove("is-tilting");
+        card = null;
+      }
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) forceRelease();
+    });
+    window.addEventListener("pagehide", forceRelease);
+
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerout", onLeave);
-      if (card) card.style.transform = base;
+      window.removeEventListener("pagehide", forceRelease);
+      forceRelease();
     };
   }, []);
 

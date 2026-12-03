@@ -14,9 +14,10 @@ export interface ChatMessage {
   content: string;
 }
 
-/** The corner trigger: a clean gold “spark” glyph — the universal AI mark.
- *  ARIA (the golden coin) roams the page as the live guide; this button
- *  stays a quiet, abstract launcher for the same chat. */
+/** The corner trigger: THE CLAIM COIN — a struck gold coin with the
+ *  verified-claim check embossed on its face. Same mark as ARIA (the
+ *  roaming guide), so the corner launcher reads as "the same assistant,
+ *  at rest": the product in miniature — money, found and verified. */
 function AiGlyph({ className = "" }: { className?: string }) {
   const uid = useId().replace(/[^a-zA-Z0-9-]/g, "");
   const grad = `ai-glyph-${uid}`;
@@ -34,16 +35,31 @@ function AiGlyph({ className = "" }: { className?: string }) {
           <stop offset="100%" stopColor="#b45309" />
         </linearGradient>
       </defs>
-      {/* main four-point spark */}
+      {/* struck rim */}
+      <circle cx="24" cy="24" r="20" fill={`url(#${grad})`} />
+      <circle cx="24" cy="24" r="20" fill="none" stroke="#fef3c7" strokeWidth="1.6" opacity="0.8" />
+      <circle cx="24" cy="24" r="16.4" fill="none" stroke="#92610a" strokeWidth="1.2" opacity="0.55" />
+      {/* the face */}
+      <circle cx="24" cy="24" r="16.4" fill="#d9a441" />
+      <circle cx="24" cy="24" r="16.4" fill="none" stroke="#b4801f" strokeWidth="1.4" />
+      {/* embossed verified-claim check */}
       <path
-        d="M24 4 C25.7 14.3 33.7 22.3 44 24 C33.7 25.7 25.7 33.7 24 44 C22.3 33.7 14.3 25.7 4 24 C14.3 22.3 22.3 14.3 24 4 Z"
-        fill={`url(#${grad})`}
+        d="M15.5 24.8l5.4 5.4L32.5 18.6"
+        fill="none"
+        stroke="#3f2606"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.85"
       />
-      {/* companion spark */}
       <path
-        d="M37.5 7 C38.2 10.6 40.4 12.8 44 13.5 C40.4 14.2 38.2 16.4 37.5 20 C36.8 16.4 34.6 14.2 31 13.5 C34.6 12.8 36.8 10.6 37.5 7 Z"
-        fill="#fde68a"
-        opacity="0.92"
+        d="M15.5 23.6l5.4 5.4L32.5 17.4"
+        fill="none"
+        stroke="#fff8dc"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.6"
       />
     </svg>
   );

@@ -64,7 +64,7 @@ function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="text-balance text-4xl font-bold leading-[1.06] tracking-tight text-zinc-50 sm:text-6xl"
+            className="display-head text-balance text-4xl text-zinc-50 sm:text-6xl"
           >
             <span className="text-prism">{t("site.home.hero.title")}</span>
           </motion.h1>
@@ -137,10 +137,10 @@ function ExampleResult() {
     <section className="relative pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div {...fadeUp} className="mx-auto max-w-3xl">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.22em] text-cf-gold">
+          <p className="eyebrow-line justify-center text-center text-cf-gold">
             {t("site.home.example.eyebrow")}
           </p>
-          <h2 className="mt-3 text-center text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+          <h2 className="display-head mt-3 text-center text-2xl text-zinc-50 sm:text-3xl">
             {t("site.home.example.title")}
           </h2>
 
@@ -173,7 +173,7 @@ function ExampleResult() {
                 <dt className="text-xs uppercase tracking-wide text-zinc-500">
                   How much
                 </dt>
-                <dd className="mt-1 font-mono text-sm text-zinc-100">
+                <dd className="figures mt-1 text-sm text-zinc-100">
                   {flagship.amount}
                 </dd>
               </div>
@@ -222,7 +222,7 @@ function HowItWorks() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.h2
           {...fadeUp}
-          className="text-center text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl"
+          className="display-head text-center text-2xl text-zinc-50 sm:text-3xl"
         >
           {t("site.home.how.title")}
         </motion.h2>
@@ -262,7 +262,7 @@ function CoverageStrip() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div {...fadeUp} className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+            <h2 className="display-head text-2xl text-zinc-50 sm:text-3xl">
               {t("site.home.coverage.title")}
             </h2>
             <p className="mt-2 max-w-xl text-sm text-zinc-400">
@@ -331,7 +331,7 @@ function OpenDataBlock() {
     <section id="data" className="relative scroll-mt-24 py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div {...fadeUp} className="panel-black rounded-2xl p-8 text-center sm:p-12">
-          <h2 className="mx-auto max-w-2xl text-balance text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+          <h2 className="display-head mx-auto max-w-2xl text-balance text-2xl text-zinc-50 sm:text-3xl">
             {t("site.home.data.title")}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">
@@ -371,7 +371,7 @@ function CivicFaq() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <motion.h2
           {...fadeUp}
-          className="text-center text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl"
+          className="display-head text-center text-2xl text-zinc-50 sm:text-3xl"
         >
           {t("site.home.faq.title")}
         </motion.h2>

@@ -310,3 +310,20 @@ Stage Summary:
 - False alarm resolved: "reduced-motion not static" failed because of the accordion's ONE-SHOT close animation at load; after 6s settle the page is 0 changed px — truly static.
 
 **QA (scripts/v8_local_check.py, 16/16 PASS):** single canvas, camera breathing, exposure filter, living grain, scene alive 6.1%/frame-set, traffic moving in the road band, no bright lines mid-screen, scroll pans lens, cursor parallax, mobile no h-scroll + alive, reduced-motion static camera + static scene, 404 status + custom content, zero JS errors across /, /tools, /coverage, /business, /method, /data, /about.
+
+## 2026-12-03 — v9 "Depth & Glass": user-directed redesign round
+
+Five user orders, all delivered:
+
+1. **Traffic light-points REMOVED** (user: "убери эти сраные огоньки — впечатление штучности"). The two-way freeway dots are gone for good — user contract tightened to NO moving traffic at all. Verified: horizontal optical-flow shift in the city band = 0px at corr 0.902 (in-place window twinkle only, no directional motion).
+   Replacement depth: a 3-PLANE DOLLY — the sky plane moves at 0.35×, the city plane at 1.0×, the near-field haze at 1.35× when the camera leans/pans. Overlapping parallax planes make the flat photo read as a volume; the haze layer was promoted to the front plane (screen blend).
+
+2. **SNAP panel stretch FIXED** (user: "растягивает по сторонам при наведении"). Two root causes: (a) the tilt engine's scale(1.012) read as stretching — removed, depth now comes from perspective rotation + gloss only; (b) REAL BUG: when the cursor left a panel but stayed in-window, the rAF loop could park with the tilt still applied — the panel stayed rotated/scaled forever. Fix: `card` reference is kept until the ease-to-flat completes; the loop stays busy while any card is held; disengage() re-zeroes targets on panel change; visibilitychange/pagehide force-release. Verified: 768px → 768px on hover, transform fully released on leave.
+
+3. **All panels: 3D + gloss + aura** (user: "3Д + глянец, аура-подсветка, реагировать на курсор"). .panel-black is now a glass card: diagonal glass gradient, top catch-light inset, double shadow (contact + ambient), a gold rim aura (::before, hover-gated), a cursor-tracked warm spotlight (::after at --mx/--my, 340px), and a specular edge streak whose angle leans ±10deg with the cursor (--lean, written by the tilt engine). .well-black deepened (engraved look). All 74 panels site-wide.
+
+4. **Typography tightened** (user: "сделай текст красивее в стилистике"). New system: .display-head (Source Serif 4 display voice on the hero H1 + all 6 home section H2s), .eyebrow-line (engraved gold caps with hairline rules), .figures (tabular mono numerals for money), .lede (calm body register). Font already self-hosted — zero new payload.
+
+5. **AI avatar replaced** (user: "космическая тарелка не подходит!"). The gyroscope orb read as a UFO — off-brand. New body: THE CLAIM COIN — a struck gold coin with an embossed verified-claim check, slow 3D tumble, moving glint sweep, gold bloom; moods preserved (idle/curious/talk/drag/flee → tumble speed & glow). The corner chat trigger got the same coin glyph (was an abstract spark); guide accents recolored teal → amber to match.
+
+**QA (scripts/v9_local_check.py, 12/12 PASS):** SNAP width stable + tilt + release; aura ::before/::after gradients present; scene alive 112k px; no directional motion in the road band (optical flow 0px); coin avatar with check rendered; H1 serif; cursor parallax; mobile 375=375; reduced-motion 0 px; zero JS errors (the browser's own 404-resource log on /no-such-page whitelisted — it is the navigation status, not an app error; React #418 from the earlier run was a stale pre-rebuild bundle and is gone).
