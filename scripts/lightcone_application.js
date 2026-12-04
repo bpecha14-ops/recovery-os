@@ -1,6 +1,8 @@
-// Lightcone Commons grant application — Bohdan Ovchynnikov, GrantPro AI.
+// Lightcone Commons grant application — Bohdan Ovchynnikov.
 // English-language document (the platform's application language).
 // Structure follows the fund's four application sections verbatim.
+// v2: ThumbRank removed entirely; Steady repositioned as an early assembled
+//     app version (honest stage); timeline corrected to one year, not two.
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   Header, Footer, PageNumber, AlignmentType, HeadingLevel, WidthType,
@@ -32,7 +34,7 @@ function body(text, opts = {}) {
 
 // Inline markup: **bold**, links auto-detected for known domains.
 const LINK_DOMAINS = [
-  "grantproai.com", "civicclaim.tech", "thumbrankpro.com",
+  "grantproai.com", "civicclaim.tech",
   "lightconecommons.com", "github.com/bpecha14-ops/recovery-os",
 ];
 function runsFrom(text) {
@@ -241,7 +243,7 @@ content.push(h1("What are you working on?"));
 
 content.push(body("I build funding-intelligence tools that help small applicants stop wasting their time — and, just as often, tell them not to apply at all. The point of everything below is a single honest sentence a funder can act on: this application deserves your evening, that one does not."));
 
-content.push(body("I'm a solo founder in Kropyvnytskyi, Ukraine. Over the past two years I've designed, built and shipped four working products using AI-assisted development: I direct the architecture, requirements, integrations, testing and releases myself; the machine writes code under my control. No team, no investors, no CS degree — a master's in pedagogy and a habit of shipping. All four products are live and inspectable right now. This application is primarily about the first one, because that's where the funding would go."));
+content.push(body("I'm a solo founder in Kropyvnytskyi, Ukraine. Over the past year I've designed, built and shipped two complete production websites — GrantPro AI and CivicClaim OS — and assembled the first working version of a third product, the app Steady, using AI-assisted development: I direct the architecture, requirements, integrations, testing and releases myself; the machine writes code under my control. No team, no investors, no CS degree — a master's in pedagogy and a habit of shipping. Both websites are live and inspectable right now. This application is primarily about the first one, because that's where the funding would go."));
 
 content.push(h2("The problem: information asymmetry in funding"));
 
@@ -277,15 +279,13 @@ content.push(body("The reason I treat this as infrastructure rather than a websi
 
 content.push(body("It scales via open Rights Packs with structured rules, anchor quotes, expiration dates and a named local verifier (e.g., a legal clinic). The format is designed for compatibility with existing open systems like OpenFisca, allowing NGOs and diaspora groups to add packages without a programmer. Six rules govern the project: official sources only; deterministic rules decide eligibility; outdated info is hidden automatically; every package is signed by a named verifier; strict boundaries (information only, no legal advice, complex cases routed to free legal aid); and privacy by design — no accounts, eligibility computed in the visitor's browser. Free for citizens, forever; sustainability through institutional APIs and sponsorship."));
 
-content.push(h2("Steady (https://steadyd-83tjvai.runable.site/) — shared security infrastructure"));
+content.push(h2("Steady (https://steadyd-83tjvai.runable.site/) — an early version of the app, stated honestly"));
 
-content.push(body("Steady (Steady Tripwire) is open-source canary-trap infrastructure that tells a small organization whether an AI agent connected to its inbox follows hidden instructions in emails. The organization confirms a test mailbox, receives 8 harmless trap emails (with visible and hidden instructions, fake IT notices, fake invoices, and a planted fake code to test link leakage), and sees on a dashboard which traps the agent \u201cbit\u201d. Scheduled re-checks detect silent changes: a trap the agent previously ignored suddenly triggers. It uses no LLM calls, making it deterministic and almost free to run. Built for clinics, tenant unions and cooperatives rather than developers. Features include a verification-only canary endpoint (no email content stored, IP hashes truncated, logs deleted after 30 days), a public trap library (CC BY), and clearly stated methodological limitations (\u201cno trigger does not prove safety\u201d). Free for small organizations; sustainability through a separate commercial layer for micro-businesses (Steady Business) that cross-subsidizes the open infrastructure. A shared-security-and-audit infrastructure for organizations that can't afford either is the closest one-line description of why this exists."));
+content.push(body("Steady (Steady Tripwire) is the youngest of the three: an initial assembled version of an application — a working early build that proves the concept, and nothing more. It exists because the threat it targets is already here, and I would rather show a raw prototype than describe an idea. I state its stage plainly because that honesty is the point of this whole application: the concept is built and demonstrated; the execution needs the one thing I haven't had — time."));
 
-content.push(body("Why now: the threat surface has shifted under everyone's feet. AI-generated spam and phishing read fluently in any language; voice cloning can impersonate a relative or a director well enough to pass a phone call; and a growing class of attacks needs no \u201chack\u201d at all — an autonomous agent, given legitimate access to a mailbox or CRM, simply follows instructions hidden in the messages it reads. Classic cybersecurity answers this with perimeters and pentests priced for companies that have IT departments. A rural clinic, a tenant union, a cooperative has none of that — no security staff, no budget, and usually no idea whether the \u201csmart assistant\u201d they connected last month obeys strangers. Steady gives exactly that audience a five-minute, deterministic answer to \u201cdoes it obey strangers?\u201d, plus scheduled re-checks that catch silent regressions when the agent's vendor ships an update. The honest framing of limits — no trigger does not prove safety — is part of the product, not a disclaimer bolted on after."));
+content.push(body("What the early version already does: it is open-source canary-trap infrastructure that tells a small organization whether an AI agent connected to its inbox follows hidden instructions in emails. The organization confirms a test mailbox, receives 8 harmless trap emails (with visible and hidden instructions, fake IT notices, fake invoices, and a planted fake code to test link leakage), and sees on a dashboard which traps the agent \u201cbit\u201d. Scheduled re-checks detect silent changes: a trap the agent previously ignored suddenly triggers. It uses no LLM calls, making it deterministic and almost free to run. Built for clinics, tenant unions and cooperatives rather than developers. The build already includes a verification-only canary endpoint (no email content stored, IP hashes truncated, logs deleted after 30 days), a public trap library (CC BY), and clearly stated methodological limitations (\u201cno trigger does not prove safety\u201d). Free for small organizations; the sustainability model is a separate commercial layer for micro-businesses (Steady Business) that would cross-subsidize the open infrastructure."));
 
-content.push(h2("ThumbRank (https://thumbrankpro.com/) — the self-funding one"));
-
-content.push(body("ThumbRank is a commercial video-packaging tool for creators: thumbnails, titles and hooks tested before and after publication, with AI assessments checked against real click-through data 72 hours after release to build niche benchmarks. It pays for itself. I mention it because its feedback loop — predictions verified against reality — is the same rigor I apply to the grant tools."));
+content.push(body("Why this app, and why now: the threat surface has shifted under everyone's feet. AI-generated spam and phishing read fluently in any language; voice cloning can impersonate a relative or a director well enough to pass a phone call; and a growing class of attacks needs no \u201chack\u201d at all — an autonomous agent, given legitimate access to a mailbox or CRM, simply follows instructions hidden in the messages it reads. Classic cybersecurity answers this with perimeters and pentests priced for companies that have IT departments. A rural clinic, a tenant union, a cooperative has none of that — no security staff, no budget, and usually no idea whether the \u201csmart assistant\u201d they connected last month obeys strangers. Steady is built to give exactly that audience a five-minute, deterministic answer to \u201cdoes it obey strangers?\u201d, plus scheduled re-checks that catch silent regressions when the agent's vendor ships an update. The honest framing of limits — no trigger does not prove safety — is part of the product, not a disclaimer bolted on after. Developing this early version into a full application — voice-clone detection for the person receiving the call, not the server placing it, incoming-communication control, account protection — is the core engineering work the funding would pay for."));
 
 // ── Section 2: What would you do with funding? ──
 content.push(h1("What would you do with funding?"));
@@ -315,14 +315,14 @@ content.push(h2("Success criteria I'm willing to be checked against a year from 
 
 content.push(body("GrantPro has real cohort-verified evidence that it changes application decisions (I'll define the numbers with the first cohort, not invent them now). Steady has an NGO cohort that actually uses it and says so. CivicClaim OS is live in at least three languages beyond English. And all of it is still free for the people it's for."));
 
-content.push(body("Everything public built with this funding stays free and open. ThumbRank and Steady Business remain self-funding commercial layers."));
+content.push(body("Everything public built with this funding stays free and open. Steady Business remains the self-funding commercial layer of Steady."));
 
 content.push(body("One structural note, since your platform lets funders recommend amounts rather than fixed tiers: **every additional dollar of runway converts one-to-one into full-time months on these projects, not into overhead.** At my cost base, $50,000 buys twelve uninterrupted months; a larger commitment buys proportionally more — deeper funding-programme coverage in GrantPro, more languages and Rights Pack domains in CivicClaim OS, a larger NGO cohort on Steady — and, critically, lets me commit to this full-time on a horizon longer than a single year, which is what dataset-building projects actually need to become self-sustaining. I'd rather state that plainly than pad the request: the work scales with time, and time is the only thing I'm buying."));
 
 // ── Section 3: Who is involved? ──
 content.push(h1("Who is involved?"));
 
-content.push(body("Me. Bohdan Ovchynnikov, 34, Kropyvnytskyi, Ukraine. Master's in Pedagogy, Volodymyr Vynnychenko Central Ukrainian State University. I design the systems, direct AI-assisted development, and personally test and release everything: data pipelines, database architecture, authentication, security policies, billing on the commercial products. Four live products is the portfolio; all are directly inspectable at the links above. I can demo any of them live, walk an evaluator through the data pipelines line by line, and verify identity and ownership any reasonable way. I have no formal advisors and won't invent any — I'd rather say that plainly."));
+content.push(body("Me. Bohdan Ovchynnikov, 34, Kropyvnytskyi, Ukraine. Master's in Pedagogy, Volodymyr Vynnychenko Central Ukrainian State University. I design the systems, direct AI-assisted development, and personally test and release everything: data pipelines, database architecture, authentication, security policies, billing on the commercial products. Two live production websites and one honest early app build is the portfolio; the websites are directly inspectable at the links above, and the early Steady build is public too. I can demo any of them live, walk an evaluator through the data pipelines line by line, and verify identity and ownership any reasonable way. I have no formal advisors and won't invent any — I'd rather say that plainly."));
 
 // ── Section 4: Logistics ──
 content.push(h1("Logistical details"));
@@ -376,7 +376,7 @@ const doc = new Document({
           "Request: $50,000 over 12 months",
           "December 2026",
         ],
-        footerLeft: "GrantPro AI \u00b7 CivicClaim OS \u00b7 Steady \u00b7 ThumbRank",
+        footerLeft: "GrantPro AI \u00b7 CivicClaim OS \u00b7 Steady",
         footerRight: "lightconecommons.com",
       }),
     },
