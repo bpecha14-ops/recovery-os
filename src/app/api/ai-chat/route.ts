@@ -42,9 +42,33 @@ function rateLimited(ip: string): boolean {
 }
 
 // Reuse one SDK instance across requests (best practice).
+type ZaiInstance = ReturnType<typeof ZAI.create> extends Promise<infer T>
+  ? T
+  : never;
 const globalForZAI = globalThis as unknown as {
-  ARIAZai: Awaited<ReturnType<typeof ZAI.create>> | undefined;
+  ARIAZai: ZaiInstance | undefined;
 };
+
+/** Build the SDK client.
+ *
+ * ZAI.create() only reads a `.z-ai-config` FILE (cwd → home → /etc) —
+ * fine in the dev sandbox, absent on serverless runtimes (Vercel),
+ * which silently killed ARIA in production. Prefer env vars when the
+ * runtime provides them (ZAI_BASE_URL / ZAI_API_KEY): the constructor
+ * is private in the .d.ts, so an env-built instance is cast to the
+ * same instance type ZAI.create() resolves to.
+ */
+async function makeZAI(): Promise<ZaiInstance> {
+  const baseUrl = process.env.ZAI_BASE_URL;
+  const apiKey = process.env.ZAI_API_KEY;
+  if (baseUrl && apiKey) {
+    return new (ZAI as unknown as new (cfg: {
+      baseUrl: string;
+      apiKey: string;
+    }) => ZaiInstance)({ baseUrl, apiKey });
+  }
+  return ZAI.create();
+}
 
 /** Compact program catalog injected into the system prompt. */
 function buildCatalog(): string {
@@ -140,7 +164,7 @@ export async function POST(req: NextRequest) {
     const { messages, section, locale } = parsed.data;
 
     const zai =
-      globalForZAI.ARIAZai ?? (globalForZAI.ARIAZai = await ZAI.create());
+      globalForZAI.ARIAZai ?? (globalForZAI.ARIAZai = await makeZAI());
 
     let system =
       section && section.length > 0
