@@ -180,7 +180,7 @@ export async function POST(req: NextRequest) {
     if (!zai) {
       return NextResponse.json({
         reply:
-          "I'm offline for a moment (my language model isn't configured in this deployment). " +
+          "I can't reach my language model right now — sorry! " +
           "Meanwhile the deterministic tools work perfectly without me: run the anonymous eligibility check " +
           "(#eligibility), browse the programs catalog (#search), or open a country page under Coverage — " +
           "every program there is verified with an official source and a check date.",
