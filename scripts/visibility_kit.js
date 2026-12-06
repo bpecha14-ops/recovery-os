@@ -365,38 +365,38 @@ content.push(dataTable(
 content.push(body("The one honest caveat about timing: entity-building compounds slowly. A month of activity will show nothing in the audits; three months shows first citations; six months of consistency is where recommendations start appearing unprompted. This is why the cadence table is designed to be sustainable for one person rather than intense — the strategy fails only by stopping, not by going slow."));
 
 // ── 7. Directories & paid placements ──
-content.push(h1("7. Directories and Paid Placements — GrantPro AI"));
-content.push(body("Directory listings are the highest-leverage one-time actions available: permanent pages on high-authority domains, often dofollow backlinks, frequently cited by AI engines as third-party descriptions of a product — exactly the independent-corroboration signal the entity needs. This section is written for GrantPro AI (the commercial product with a budget); CivicClaim should take the free tier of the same list, and Steady joins the list when the app is ready."));
-content.push(body("Priority order below is by traffic and citation weight. \u201CFree tier\u201D means genuinely free submission; \u201Cpaid\u201D prices are the current public rates as of December 2026 — verify on the site before paying."));
-content.push(tableTitle("Table 6. Free and priority listings (start here — zero cost)"));
+content.push(h1("7. Directories and Paid Placements — CivicClaim"));
+content.push(body("One honest correction before the list: the famous cheap directories — Toolify, TheresAnAIForThat, Futurepedia — are catalogs of AI tools, and CivicClaim is not an AI tool. Its audience searches for \u201Cunclaimed money\u201D and \u201Clost pension\u201D, not for AI tools; a listing there buys the wrong audience and a category mismatch. Those platforms remain the right picks for GrantPro AI when its launch time comes. CivicClaim's platforms fall into four families: general startup directories (they take any web product, non-profit included), civic-tech networks (the professional home of exactly this kind of project), non-profit channels (free or near-free once a non-profit registration exists), and official-adjacent resource lists — the hardest listings to get, and the most valuable."));
+content.push(body("Priority order is by audience match first, authority second. \u201CFree tier\u201D means genuinely free submission; paid prices are the public rates as of December 2026 — verify on the site before paying."));
+content.push(tableTitle("Table 6. Free listings (start here — zero cost, highest audience match)"));
 content.push(dataTable(
   ["Platform", "Cost", "Notes"],
   [
-    ["Product Hunt", "Free", "The single most important launch. Schedule on a Tuesday–Thursday, prepare maker comments and a 60-second demo video in advance. Free forever; success depends on preparation, not budget."],
-    ["Futurepedia", "Free", "Among the highest-traffic AI-tool directories; free submission with review queue."],
-    ["Uneed", "Free queue (paid: $14.99 fast-track, $39.99 skip-line)", "Dofollow link; free queue auto-assigns a launch date 30 days to 5 months out. Fast-track is the cheapest legitimate acceleration on this list."],
-    ["SaaSHub", "Free", "Broad SaaS directory with dofollow links; feeds many AI answer engines' third-party descriptions."],
-    ["AlternativeTo", "Free", "Established alternatives-directory; strong domain authority, good for branded search."],
-    ["AI tool directories (TopAI.tools, AITools.fyi, Insidr AI, etc.)", "Free", "Two dozen AI-specific directories with free tiers; submit to all — permanent pages, each one a citation source."],
-    ["GitHub / open repositories", "Free", "Already exists for CivicClaim; for GrantPro, a public repo or open dataset of program metadata doubles as a credibility asset and gets cited by AI engines on its own."],
+    ["Civic Tech Field Guide (civictech.guide)", "Free", "The world's largest collection of civic-tech projects — the natural home for CivicClaim. Submit through the site's \u201CSubmit Project\u201D form; categorize under open data / citizen services. If the project ever appears there already, claim the listing."],
+    ["Product Hunt", "Free", "The biggest general launch stage; CivicClaim fits its Charity & Giving topic. Schedule Tue–Thu, prepare maker comments and a 60-second demo — a live unclaimed-money check reads perfectly on video."],
+    ["Awesome civic-tech lists on GitHub", "Free", "Curated lists (awesome-civic-tech, awesome-public-datasets and neighbors) accept pull requests. One merged PR = a permanent dofollow link from a high-authority repo, and these lists are exactly what AI engines crawl for tool recommendations in this space."],
+    ["Uneed", "Free queue", "Dofollow link; the queue auto-assigns a launch date 30 days to 5 months out — take the free date unless a campaign needs timing."],
+    ["SaaSHub", "Free", "Broad product directory with dofollow links; feeds the third-party descriptions AI answer engines quote."],
+    ["AlternativeTo", "Free", "List CivicClaim as an alternative to paid finders-fee recovery services — that comparison is the whole pitch."],
+    ["Legal-aid and NGO resource lists", "Free, by email", "LawHelp, national legal-aid resource pages, consumer-protection portals and pensioner associations keep \u201Cuseful tools\u201D lists. A short, honest email offering the CSV API costs nothing; one such link outranks any directory."],
   ],
-  [22, 18, 60],
+  [22, 13, 65],
 ));
 content.push(tableTitle("Table 7. Paid placements (for when funding lands)"));
 content.push(dataTable(
   ["Platform", "Price (Dec 2026)", "What you get", "Verdict"],
   [
-    ["Toolify.ai", "$99 one-time", "Permanent listing live within 48 hours, no queue; dofollow links from a DR-70+ domain with heavy AI-tool traffic; the directory AI answer engines frequently quote for tool lists.", "The first paid dollar to spend. One-time cost, permanent page, and its listings appear inside ChatGPT/Perplexity tool answers."],
-    ["TheresAnAIForThat (TAAFT)", "$49 basic / $437 newsletter feature", "The largest AI-tool directory; basic is a permanent listing, the newsletter feature reaches its subscriber base in a single blast.", "Take the $49 basic always. The $437 newsletter only with a launch or major feature to announce."],
-    ["Uneed fast-track", "$14.99 (skip-line $39.99)", "Moves your launch to the front of the queue; dofollow link retained.", "Cheap, legitimate acceleration — worth it if the free queue date lands badly."],
-    ["Submitator (bundle service)", "$29–79 per bundle", "Automated submission to 40–110 directories you pick from their list, with DR shown; delivers in 24–48 hours.", "Efficient way to clear the long tail of free directories in one pass. Manual submission to the top names yourself; use this for the rest."],
-    ["SubmitWell (manual service)", "from $35", "Manual submissions to 50–200+ AI directories with live-link proof.", "Alternative to Submitator if manual quality matters more than price."],
-    ["GetListed / list-my-site services", "$60–499 one-time", "The general directory-submission market; $1–5 per directory is the fair band.", "Only after the named platforms above are done; diminishing returns beyond the top 20."],
+    ["BetaList", "$39 one-time", "Permanent listing in the long-running early-startups directory; solid domain authority and a discovery-minded audience.", "The first paid dollar for CivicClaim — a launch-stage audience that matches the \u201Cnew project\u201D framing."],
+    ["Uneed fast-track", "$14.99 (skip-line $39.99)", "Moves the launch ahead of the free queue; dofollow link retained.", "Cheap, legitimate acceleration if the free queue date lands badly."],
+    ["Submitator (bundle service)", "$29–79 per bundle", "Automated submission to 40–110 startup/SaaS directories you pick, DR shown, delivered in 24–48 hours.", "Clears the long tail of general directories in one pass; do the top names manually yourself first."],
+    ["SubmitWell (manual service)", "from $35", "Manual submissions to 50–200+ directories with live-link proof.", "Alternative to Submitator if manual quality matters more than price."],
+    ["TechCrunch / press placement", "Free if newsworthy", "Not a paid channel — the data story (\u201Csolo founder maps $186B of unclaimed money across 28 countries\u201D) is genuinely pitchable to civic-tech and consumer-protection journalists.", "One well-crafted pitch email at a milestone; costs nothing but the writing."],
   ],
-  [17, 15, 44, 24],
+  [16, 15, 44, 25],
 ));
-content.push(body("A fair total for the full paid tier once funding lands: roughly $250–350 covers Toolify, TAAFT basic, Uneed fast-track and a 50-directory bundle — the entire one-time footprint that matters. Anything beyond that is better spent on the pilot cohorts in the grant budget than on more directory rows."));
-content.push(note("CivicClaim-specific note: for the non-profit project, paid placements are mostly unnecessary — the free tier plus the open-data CSV API (which NGOs and researchers link to on their own) generates organic citations of a kind no directory provides. Steady enters the same list at launch, with the honest \u201Cearly version\u201D framing from the grant application."));
+content.push(note("**The one channel bigger than every paid option combined: Google Ad Grants.** Verified non-profits get up to $10,000 per month of Google Search ads at no cost — for search phrases like \u201Cdoes the state owe me money\u201D, this would be transformative. The precondition is formal non-profit status in a country where Google offers the program, or fiscal sponsorship through an existing NGO. If the financing conversation ever gets serious, this is the argument for spending a little of it on registration rather than on ads."));
+content.push(body("A fair total for the entire paid footprint once funding lands: roughly $130–150 covers BetaList, Uneed fast-track and a 40–100 directory bundle — every one-time listing that matters for CivicClaim. The higher-value moves — the Civic Tech Field Guide entry, the GitHub awesome-lists, legal-aid resource links and the Ad Grants application — cost nothing but follow-up."));
+content.push(note("GrantPro AI keeps its own track when the time comes: Toolify ($99), TheresAnAIForThat ($49 basic) and the AI-directory bundles. Steady joins whichever track fits at launch, with the honest \u201Cearly version\u201D framing from the grant application."));
 
 // ── 8. Weekly checklist ──
 content.push(h1("8. The Weekly Checklist"));
