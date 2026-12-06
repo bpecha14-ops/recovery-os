@@ -62,6 +62,58 @@ export const viewport: Viewport = {
   themeColor: "#060B18",
 };
 
+// Structured data — the CivicClaim entity for search engines and AI answer
+// engines. Kept in sync with public/llms.txt; every number comes from the
+// open data layer (never invented here).
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "CivicClaim",
+      alternateName: "CivicClaim OS",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.svg`,
+      description:
+        "Free non-profit platform that helps people discover and claim money and benefits they are legally owed under official government programs — unclaimed property, lost pensions, tax credits, refunds and compensation funds — across 28 countries. Every answer carries an official source and a verification date.",
+      founder: {
+        "@type": "Person",
+        name: "Bohdan Ovchynnikov",
+        jobTitle: "Founder",
+      },
+      sameAs: ["https://github.com/bpecha14-ops/recovery-os"],
+      nonprofitStatus: "NonprofitType",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "CivicClaim",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en",
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${SITE_URL}/#webapp`,
+      name: "CivicClaim",
+      url: SITE_URL,
+      applicationCategory: "GovernmentApplication",
+      operatingSystem: "Any (web browser)",
+      browserRequirements: "Requires JavaScript",
+      description:
+        "Free navigator of official benefits, compensations, tax credits, refunds and unclaimed money across 28 countries. Anonymous eligibility check computed in your browser; every answer carries an official source and a last-checked date.",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        description: "Free forever for individuals",
+      },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -69,6 +121,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+      </head>
       <body className="min-h-screen antialiased">
         <I18nProvider>
           {/* Living backdrop — shared by every page (aria-hidden). */}
