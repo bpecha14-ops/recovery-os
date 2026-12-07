@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import ZAI from "z-ai-web-dev-sdk";
+import { logEvent } from "@/lib/analytics";
 import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { PROGRAMS, DATA_SOURCES, REGIONS } from "@/lib/programs-data";
 import { WORLD_COUNTRIES, WORLD_VERIFIED_USD_B } from "@/lib/world-registry";
@@ -166,6 +167,13 @@ export async function POST(req: NextRequest) {
     }
 
     const { messages, section, locale } = parsed.data;
+
+    // Aggregate usage counter — a message was sent (count only, no text).
+    void logEvent(req, {
+      kind: "event",
+      name: "chat_message",
+      meta: { context: section ?? undefined },
+    });
 
     let zai = globalForZAI.ARIAZai ?? null;
     if (!zai) {

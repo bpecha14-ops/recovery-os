@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
+import { logEvent } from "@/lib/analytics";
 
 const BodySchema = z.object({
   email: z.string().email().max(200),
@@ -22,6 +23,13 @@ export async function POST(req: NextRequest) {
     }
 
     const { email, company, volume, channels, source } = parsed.data;
+
+    // Aggregate conversion counter (no email, no company — count only).
+    void logEvent(req, {
+      kind: "event",
+      name: "waitlist_submit",
+      meta: { source: source ?? undefined },
+    });
 
     try {
       const db = await getDb();

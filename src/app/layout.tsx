@@ -20,6 +20,7 @@ import { SiteHeader } from "@/components/civic/site-header";
 import { SiteFooter } from "@/components/civic/site-footer";
 import { AiGuide } from "@/components/recovery/ai-guide";
 import { LazyAiAssistant } from "@/components/recovery/lazy-mounts";
+import { PageViewTracker } from "@/components/civic/page-view-tracker";
 
 export const metadata: Metadata = {
   title: {
@@ -138,6 +139,8 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <SiteFooter />
           </div>
+          {/* Cookieless aggregate pageview beacon (see /privacy). */}
+          <PageViewTracker />
           {/* Goldie — the constrained AI guide, available from any page. */}
           <AiGuide />
           <LazyAiAssistant />

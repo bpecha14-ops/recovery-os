@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useI18n } from "@/lib/i18n/context";
+import { track } from "@/lib/track";
 import { Loader2 } from "lucide-react";
 
 interface ClaimDialogProps {
@@ -31,6 +32,11 @@ export function ClaimDialog({ open, onOpenChange, context, source }: ClaimDialog
   const { t, tArr } = useI18n();
   const nextSteps = tArr<string>("claim.nextSteps");
   const { toast } = useToast();
+
+  // Count dialog opens (aggregate intent signal; no email stored here).
+  useEffect(() => {
+    if (open) track("claim_dialog_open", { meta: { source } });
+  }, [open, source]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

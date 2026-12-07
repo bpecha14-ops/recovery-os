@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PROGRAMS } from "@/lib/programs-data";
 import { DOMAIN_BY_CATEGORY, packageForProgram } from "@/lib/rights-packages";
+import { logEvent } from "@/lib/analytics";
 
 /**
  * Read-only open data API — the full program catalog as CSV.
@@ -30,8 +31,8 @@ const HEADERS = [
   "apply_url",
 ];
 
-export function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url);
   const country = searchParams.get("country");
 
   const rows = PROGRAMS.filter((p) => !country || p.country === country).map(
@@ -60,6 +61,17 @@ export function GET(request: NextRequest) {
   );
 
   const csv = [HEADERS.join(","), ...rows].join("\n");
+
+  // Aggregate download counter (no IP storage — see logEvent).
+  void logEvent(req, {
+    kind: "event",
+    name: "csv_download",
+    meta: {
+      country: country || "all",
+      rows: rows.length,
+    },
+  });
+
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",

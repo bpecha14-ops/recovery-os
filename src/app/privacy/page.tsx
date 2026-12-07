@@ -70,9 +70,15 @@ export default function PrivacyPage() {
             and aggregate-only: page views by route, referrer class and
             approximate country, with IP addresses truncated before
             storage. There is no cross-site tracking, no fingerprinting
-            and no session recording. You can inspect every outbound
-            request your browser makes with its developer tools — the site
-            makes none after page load except the AI chat you initiate.
+            and no session recording. The events counted are usage
+            counters only: a page was viewed, the catalog search was
+            used (query length — never the query text), the scanner
+            ran, the claim dialog was opened, a waitlist form was
+            submitted, a chat message was sent, the CSV was downloaded,
+            the interface language was changed. You can inspect every
+            outbound request your browser makes with its developer
+            tools — the site makes none after page load except the AI
+            chat you initiate and these anonymous counters.
           </p>
         </section>
 

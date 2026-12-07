@@ -32,6 +32,28 @@ model ScanRun {
   matchesFound Int
   createdAt    DateTime @default(now())
 }
+
+// Cookieless aggregate analytics — the exact contract promised on
+// /privacy: page views by route, referrer class and approximate
+// country, event counters (search, download, external click…), with
+// the IP truncated (first two octets) before storage. No cookies, no
+// identifiers, no cross-site tracking. `meta` carries only coarse
+// aggregate-safe fields (query length bucket, program count), never
+// user input.
+model PageEvent {
+  id        String   @id @default(cuid())
+  kind      String   // pageview | event
+  name      String   // route path for views, event name for events
+  route     String?  // route context for events
+  refClass  String?  // direct | search | ai | social | forum | site | other
+  country   String?  // approximate country from Accept-Language
+  device    String?  // mobile | desktop (from UA class)
+  meta      String?  // compact JSON, aggregate-safe values only
+  createdAt DateTime @default(now())
+
+  @@index([kind, name, createdAt])
+  @@index([createdAt])
+}
 // NOTE: the LibrarySearch/PeopleScan model was removed — the World Library
 // search is now privacy-first: names stay in the browser, and the API stores
 // nothing. Run `npx prisma db push` to sync the database.

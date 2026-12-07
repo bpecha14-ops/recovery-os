@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { LOCALES } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/context";
+import { track } from "@/lib/track";
 
 /**
  * Language switcher. Hidden while the site is English-only (deploy-slimmed);
@@ -40,7 +41,13 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         {LOCALES.map((l) => (
           <DropdownMenuItem
             key={l.code}
-            onClick={() => setLocale(l.code)}
+            onClick={() => {
+              setLocale(l.code);
+              // Aggregate: which languages are actually used (codes only).
+              if (l.code !== locale) {
+                track("lang_switch", { meta: { from: locale, to: l.code } });
+              }
+            }}
             aria-label={l.label}
             className="flex cursor-pointer items-center gap-2.5 text-sm text-zinc-300 focus:bg-amber-400/10 focus:text-amber-100"
           >

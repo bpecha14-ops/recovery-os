@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useI18n } from "@/lib/i18n/context";
+import { track } from "@/lib/track";
 import {
   CATEGORY_LABELS,
   Program,
@@ -46,6 +47,22 @@ export function GlobalSearch({
       return true;
     });
   }, [country, category, query]);
+
+  // Aggregate search telemetry: query LENGTH and result count only —
+  // what the visitor types never leaves the browser (see /privacy).
+  useEffect(() => {
+    if (country === "all" && category === "all" && !query.trim()) return;
+    const id = setTimeout(() => {
+      track("search_used", {
+        meta: {
+          qLen: query.trim().length,
+          filters: (country !== "all" ? 1 : 0) + (category !== "all" ? 1 : 0),
+          results: results.length,
+        },
+      });
+    }, 800); // debounce: one counter per finished interaction
+    return () => clearTimeout(id);
+  }, [country, category, query, results.length]);
 
   return (
     <section id="search" className="relative scroll-mt-20 bg-cf-deep/70 py-20 sm:py-28">

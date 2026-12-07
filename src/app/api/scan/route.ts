@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
+import { logEvent } from "@/lib/analytics";
 
 /**
  * Anonymous usage counter for the scanner.
@@ -30,6 +31,16 @@ export async function POST(req: NextRequest) {
     } catch (dbErr) {
       console.error("scan counter persist failed (non-fatal):", dbErr);
     }
+
+    // Aggregate analytics counter alongside the ScanRun row.
+    void logEvent(req, {
+      kind: "event",
+      name: "scan_started",
+      meta: {
+        rows: parsed.data.rowsParsed,
+        matches: parsed.data.matchesFound,
+      },
+    });
 
     return NextResponse.json({ ok: true });
   } catch (err) {
