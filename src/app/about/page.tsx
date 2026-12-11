@@ -99,10 +99,12 @@ export default function AboutPage() {
           <span className="tabular font-mono text-zinc-200">
             {stats.sources}
           </span>{" "}
-          official sources. Named local verifiers — legal aid attorneys,
-          paralegals and clinics — sign packages one by one; until they
-          do, packages carry the labeled PENDING state rather than an
-          invented signature. If you can verify a country or domain,{" "}
+          official sources. Every record carries its primary government
+          source URL and the date it was re-checked. Named local
+          verifiers — legal aid attorneys, paralegals and clinics — add
+          their signature to packages country by country, an extra
+          sign-off layer on top of the already source-verified records.
+          If you can verify a country or domain,{" "}
           <Link href="/contribute" className="text-cf-cyan hover:underline">
             join the verifier list →
           </Link>

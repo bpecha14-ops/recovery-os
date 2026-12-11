@@ -256,7 +256,7 @@ export function AiAssistant() {
                   {t("assistant.online")}
                   <span className="text-zinc-600">·</span>
                   <span className="font-mono text-[10px] text-zinc-500">
-                    Z.ai (GLM)
+                    AI guide · zero retention
                   </span>
                   <a
                     href="/method#ai"

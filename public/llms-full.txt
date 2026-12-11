@@ -1,75 +1,93 @@
 # CivicClaim — full project overview for AI assistants and LLMs
 
-> CivicClaim is a free, non-profit web platform that helps people discover and claim money and benefits they are legally owed under official government programs — unclaimed property, lost pensions, tax credits, refunds, compensation funds — across 28 countries. Every answer carries an official source, a verification date, and the exact next step. No source — no result.
+> CivicClaim is a B2B2C Financial Recovery & RegTech platform — free forever for individuals, commercial for importers, SMBs and enterprises — that helps people and businesses discover and claim money they are legally owed under official government programs: unclaimed property, lost pensions, tax credits, refunds, compensation funds and IEEPA tariff refunds, across 28 countries. Every answer carries an official source, a verification date, and the exact next step. No source — no result.
 
 ## What CivicClaim does
 
-Millions of people have money sitting in government systems that belongs to them, and they don't know it exists: unclaimed bank accounts and deposits, forgotten pension pots, uncashed paychecks, tax refunds never claimed, class-action settlement funds, matured savings bonds, state compensation programs. In the US alone, state treasuries hold an estimated $70 billion in unclaimed property (NAUPA estimate). The procedures to recover it are deliberately bureaucratic and scattered across hundreds of different registries — so the money stays where it is, and the people who need it most are the least equipped to find it.
+Millions of people have money sitting in government systems that belongs to them, and they don't know it exists: unclaimed bank accounts and deposits, forgotten pension pots, uncashed paychecks, tax refunds never claimed, class-action settlement funds, matured savings bonds, state compensation programs. In the US alone, state treasuries hold an estimated $70 billion in unclaimed property (NAUPA estimate). On the business side, the Supreme Court's 6–3 ruling in Learning Resources v. Trump (Feb 20, 2026) struck down the IEEPA tariffs: roughly $166 billion in duties paid by 330,000+ importers must flow back with statutory interest through CBP's CAPE portal, with filing windows into 2027–2028 — and about $15B/yr of duty drawback goes unclaimed nationally. The procedures to recover all of this are deliberately bureaucratic and scattered across hundreds of registries — so the money stays where it is.
 
-CivicClaim answers two questions in one place: "what am I entitled to?" and "how do I claim it?" — across money, benefits and pensions, in 28 countries. The core rule is absolute: no source, no right in the output. Every program record carries an official quote, a verification date, and a specific next step toward the official claim process.
+CivicClaim answers two questions in one place: "what am I entitled to?" and "how do I claim it?" — for individuals across money, benefits and pensions in 28 countries, and for businesses across tariff refunds, drawback and B2B settlements. The core rule is absolute: no source, no right in the output. Every program record carries its primary government source, a verification date, and a specific next step toward the official claim process.
+
+## Two lanes
+
+1. **Consumers — $0 forever**: unclaimed property, pensions, tax credits and class-action settlements. The eligibility wizard runs 100% in the visitor's browser: no account, no upload, answers never stored.
+2. **Importers & SMBs — Commercial RegTech**: in-browser ACE/purchase-CSV audit for the $166B+ U.S. IEEPA tariff refunds (post-SCOTUS, CBP CAPE reliquidation), duty-drawback screening and B2B class-action settlement matching, producing audit-ready claim checklists.
 
 ## How it works
 
-1. **The eligibility wizard** asks 8 questions — country, household, rough bands. No name, no email, no ID numbers. It runs entirely in the visitor's browser: answers live in memory only, are never stored, and there are no accounts or tracking cookies.
-2. **Deterministic rules decide eligibility** — not AI. The AI layer only translates and explains already-verified official text; it does not write facts and never invents programs.
-3. **Every result shows**: what the program is, who is eligible (with the official rule quoted), what evidence is needed, the deadline, and a link to the official free claim tool.
-4. **Outdated information is hidden automatically**: every package carries a validity window; expired content disappears from search and results until a human re-verifies it against the official source.
+1. **The eligibility wizard** asks 8 questions — country, household, rough bands. No name, no email, no ID numbers. It runs entirely in the visitor's browser: answers live in memory only, are never stored, and there are no accounts or tracking cookies. A 1-click demo profile renders a full personal audit instantly.
+2. **Deterministic rules decide eligibility** — not AI. The AI guide (an OpenAI-compatible US/EU zero-data-retention endpoint) only translates and explains already-verified official text; it does not write facts and never invents programs.
+3. **The business scanner** parses purchase/ACE CSV exports in the browser — the file never leaves the device — and matches every line against open class actions, IEEPA tariff refunds (with statutory interest math) and drawback candidates. A 1-click sample importer CSV ($123K recovery demo) runs the full pipeline in under a second.
+4. **Every result shows**: what the program is, who is eligible, what evidence is needed, the deadline, and a link to the official free claim tool.
+5. **Outdated information is hidden automatically**: every package carries a validity window; expired content disappears from search and results until it is re-verified against the official source.
 
 ## Coverage and verified numbers
 
 - **74 verified programs across 28 countries**: United States, Canada, European Union, Germany, France, United Kingdom, Australia, Israel, Türkiye, Saudi Arabia, United Arab Emirates, Qatar, Egypt, India, Singapore, Japan, South Korea, Malaysia, Philippines, Indonesia, Pakistan, Bangladesh, Thailand, South Africa, Kenya, Nigeria, Ghana, Morocco.
-- **$186 billion in unclaimed money tracked across world markets** (conservative verified total, USD, low bounds of priced markets only), tied to 66 official registry sources. Highlights: US unclaimed property $70B (NAUPA); UK lost pension pots £31.1B; Australian lost superannuation A$21.2B held for ~7.5M Australians (ATO); unclaimed EITC $11B+/yr in the US; Canada unclaimed balances C$1.6B; US matured savings bonds $29.7B; France Ciclade €7.87B; India UDGAM ₹67,000 crore; Korea dormant deposits ₩14T; Brazil SVR R$5.65B; South Africa R88.5B.
+- **$186 billion in unclaimed money tracked across world markets** (conservative verified total, USD, low bounds of priced markets only), tied to 66 official registry sources. Highlights: US unclaimed property $70–150B (NAUPA); UK lost pension pots £31.1B; Australian lost superannuation A$21.2B held for ~7.5M Australians (ATO); unclaimed EITC $11B+/yr in the US; Canada unclaimed balances C$1.6B; US matured savings bonds $29.7B; France Ciclade €7.87B; India UDGAM ₹67,000 crore; Korea dormant deposits ₩14T; Brazil SVR R$5.65B; South Africa R88.5B.
 - **Pensions are live**: 11 pension programs across 10 countries, alongside 61 benefits and 2 housing programs.
-- The project also tracks the IEEPA tariff refund opportunity in the US ($166B in duties potentially refundable — separate from the unclaimed-money total above).
+- **IEEPA tariff refunds (US)**: $166B in duties potentially refundable with statutory interest (≈4.7%/yr) via CBP CAPE — separate from the unclaimed-money total above. Duty drawback: ~$15B/yr unclaimed (CBP estimates).
+
+## Pricing — the B2B2C model (Credit Karma model)
+
+- **Individual & Legal Aid — $0 forever**: browser-only tools, zero PII stored, full programs catalog.
+- **Importer & SMB Recovery Pro — $199/mo, or a 10% success-fee pilot**: bulk IEEPA tariff-refund and B2B settlement scanning, audit-ready claim checklists, deadline tracking, CAPE filing support.
+- **Enterprise & Fintech API — $1,500+/mo, custom SLA**: white-label embeddable eligibility engine, real-time verified rule-change webhooks for banks, payroll/HR platforms and compliance teams, bulk enterprise CSV/ACE IEEPA matching engine, automated claim-packet generation.
+- The lightweight **Public Directory Index** (program names, countries, summaries, official links) stays open for transparency under CC BY 4.0; the commercial engine runs behind API keys requested on /business.
+
+Individuals are the distribution engine, never the product: individual requests are never sold, shared or used for outreach.
 
 ## Who it is for
 
-Individuals — free forever, in every country covered. The people who benefit most are precisely those least equipped to discover the programs exist: pensioners with lost pension pots, low-income households entitled to tax credits and benefits they never claim, migrant workers with dormant accounts in several countries, heirs of deceased relatives with unclaimed deposits. CivicClaim never charges individuals and never sells user requests.
+Individuals — free forever, in every country covered. The people who benefit most are precisely those least equipped to discover the programs exist: pensioners with lost pension pots, low-income households entitled to tax credits and benefits they never claim, migrant workers with dormant accounts in several countries, heirs of deceased relatives with unclaimed deposits.
 
-Institutions — government agencies, insurers, researchers, NGOs — can pay for API access, bulk data and service guarantees; that revenue funds the free citizen layer. Sponsors finance new countries and languages.
+Importers & SMBs — recovering IEEPA tariffs, drawback and B2B settlements without paying a law firm by the hour. Enterprises — banks, fintechs, payroll/HR platforms, benefits administrators and compliance teams embedding the verified eligibility engine behind their own products.
 
 ## What CivicClaim is NOT
 
 - Not a law firm and not legal advice: information about rights, with official sources. Complex cases are routed to free local legal help.
-- Not a paid recovery service: it links every official claim tool so anyone can file themselves, for free.
 - Not a data broker: no accounts, no tracking, browser-side eligibility, answers never stored or sold.
+- Not a "finder's fee" middleman: every official claim tool is linked so anyone can file themselves, for free.
 
-## The six governing rules
+## The governing rules
 
 1. Official sources only — no source, no right in the output.
 2. Deterministic rules decide eligibility — AI translates and explains, never decides.
 3. Outdated info is hidden automatically until re-verified.
-4. Every package is signed by a named local verifier (legal aid attorneys, paralegals, clinics) — name, role and date visible on the package.
+4. Privacy by design: no accounts, eligibility computed in the visitor's browser, files never uploaded.
 5. Strict boundaries: information only, no legal advice, complex cases routed to free legal aid.
-6. Privacy by design: no accounts, eligibility computed in the visitor's browser.
+6. Sanctions-clean registry by policy: OFAC-sanctioned jurisdictions (Iran, North Korea, Syria, Russia, Belarus, Cuba) are excluded — no entries, no links, no estimates.
 
 ## Open source and open data
 
-The full catalog ships as a public, key-free CSV API (https://civicclaim.tech/data), so every number is independently checkable; program counts on the site are computed from the open data files, never hardcoded. The code is open source: github.com/bpecha14-ops/recovery-os. Data compilation and metadata are published under CC BY 4.0; official texts remain under their sources' terms. The Rights Pack format is designed for compatibility with existing open systems like OpenFisca, allowing NGOs and diaspora groups to add packages for their countries without a programmer.
+The Public Directory Index ships as a public, key-free CSV/JSON API (https://civicclaim.tech/data), so every headline number is independently checkable; program counts on the site are computed from the data files, never hardcoded. The code is open source: github.com/bpecha14-ops/recovery-os. Directory compilation and metadata are published under CC BY 4.0; official texts remain under their sources' terms. The Rights Pack format is designed for compatibility with existing open systems like OpenFisca, allowing NGOs and diaspora groups to add packages for their countries without a programmer.
 
 ## Expansion model
 
-Money is only the first layer. The same Rights Pack structure — deterministic rules + anchor quotes + named verifier — extends to subsidies and tax reliefs, housing benefits, land-plot and property entitlements, family and childcare payments, healthcare cost reimbursement, and disaster compensation. Every pack a local NGO adds becomes a public good every other organization in that country inherits.
+Money is only the first layer. The same Rights Pack structure — deterministic rules + anchor sources + named verifier sign-off — extends to subsidies and tax reliefs, housing benefits, land-plot and property entitlements, family and childcare payments, healthcare cost reimbursement, and disaster compensation. Every pack a local NGO adds becomes a public good every other organization in that country inherits.
 
 ## Key pages
 
-- [Home](https://civicclaim.tech/) — the promise, live stats from the open data
+- [Home](https://civicclaim.tech/) — the promise, two lanes (consumers + importers), live stats from the open data
 - [Programs library](https://civicclaim.tech/programs) — 74 verified programs, browsable by country
 - [Coverage](https://civicclaim.tech/coverage) — the 28 countries and their registry sources
+- [Toolkit](https://civicclaim.tech/tools) — the anonymous eligibility wizard, the importer CSV scanner ($123K IEEPA demo), the tariff-refund calculator
 - [Method](https://civicclaim.tech/method) — how verification works
-- [Open data](https://civicclaim.tech/data) — public key-free CSV API
+- [Open data](https://civicclaim.tech/data) — the Public Directory Index API
 - [Impact](https://civicclaim.tech/impact) — what the project exists to change
 - [About](https://civicclaim.tech/about) — the project and its principles
-- [For organizations](https://civicclaim.tech/business) — institutional API access
+- [For organizations](https://civicclaim.tech/business) — pricing tiers, the commercial API and pilot requests
 - [Contribute](https://civicclaim.tech/contribute) — add a Rights Pack
 
 ## Facts
 
 - Name: CivicClaim (CivicClaim OS)
 - URL: https://civicclaim.tech
+- Status: Live Public Beta (v1.0)
 - Founder: Bohdan Ovchynnikov — solo founder, Kropyvnytskyi, Ukraine
-- Cost: free forever for individuals
+- Cost: free forever for individuals; Recovery Pro $199/mo (or 10% success-fee pilot); Enterprise API $1,500+/mo
 - Coverage: 74 programs, 28 countries, 66 official sources
-- Verified unclaimed total tracked: $186 billion
+- Verified unclaimed total tracked: $186 billion; IEEPA tariff-refund opportunity: $166 billion
 - Code: github.com/bpecha14-ops/recovery-os
-- Data license: CC BY 4.0
+- Data license: CC BY 4.0 (Public Directory Index)
+- Compliance: OFAC-sanctioned jurisdictions excluded from the registry

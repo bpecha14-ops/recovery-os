@@ -13,9 +13,15 @@
 //   IRD (NZ) · eGUMIS (Malaysia) · BTr (Philippines) · LPS (Indonesia) ·
 //   FSCA (South Africa) · UFAA (Kenya) · NDIC (Nigeria) · Bank of Ghana ·
 //   CBE (Egypt) · CBUAE · SAMA (Saudi) · CBB (Bahrain) · QCB (Qatar) ·
-//   KCC/Maqasa (Kuwait) · CBO (Oman) · CBI (Iraq) · CBI (Iran) · PMA
+//   KCC/Maqasa (Kuwait) · CBO (Oman) · CBI (Iraq) · PMA
 //   (Palestine) · JODIC (Jordan) · BDL (Lebanon) · CDG (Morocco) ·
 //   Banque d'Algérie · CMF/BCT (Tunisia) · TMSF (Türkiye)
+//
+// Sanctions policy: OFAC-sanctioned and similar high-risk jurisdictions
+// (Iran, North Korea, Syria, Russia, Belarus, Cuba, Crimea/DNR/LNR)
+// are deliberately excluded from this registry — no entries, no links,
+// no estimates. Keeping the registry sanctions-clean is a standing
+// rule for every future market addition.
 // ---------------------------------------------------------------------------
 
 export type Region = "americas" | "europe" | "asia-pacific" | "africa-me";
@@ -1239,29 +1245,6 @@ export const WORLD_COUNTRIES: CountryEntry[] = [
         access: "request",
         minutes: "~20 min",
         note: "Claims are filed with the bank holding the deposit under CBI instructions — identity documents and proof of connection to the account are required.",
-      },
-    ],
-  },
-  {
-    code: "IR",
-    name: "Iran",
-    flag: "🇮🇷",
-    region: "africa-me",
-    status: "researching",
-    total: "banks must settle dormant deposits",
-    summary:
-      "Parliament has obliged banks and credit institutions to settle dormant deposit accounts — reaching the holder first. No public central register exists yet; claims run directly with the bank.",
-    sources: [
-      {
-        id: "ir-cbi",
-        title: "Dormant deposit accounts",
-        operator: "Your banks — under Central Bank of Iran rules",
-        url: "https://www.cbi.ir",
-        amount: "varies",
-        type: "deposits",
-        access: "request",
-        minutes: "~20 min",
-        note: "Contact the bank holding the account — banks are mandated to resolve dormant deposits with their holders before any closure.",
       },
     ],
   },

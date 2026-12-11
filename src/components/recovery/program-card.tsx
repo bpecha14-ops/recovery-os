@@ -9,30 +9,20 @@ import {
   CalendarClock,
   CircleDollarSign,
   FileText,
-  ShieldQuestion,
 } from "lucide-react";
 import { Program } from "@/lib/programs-data";
 import { useI18n } from "@/lib/i18n/context";
 
 export function VerificationBadge({ program }: { program: Program }) {
   const { t } = useI18n();
-  const verified = program.verification.status === "verified";
   return (
     <Badge
       variant="outline"
-      className={`gap-1 border-amber-400/30 px-2 py-0.5 text-[11px] font-medium ${
-        verified
-          ? "bg-amber-400/10 text-amber-200"
-          : "bg-cf-raised/80 text-zinc-400"
-      }`}
-      title={verified ? t("civic.search.verified") : t("civic.search.autoExtracted")}
+      className="gap-1 border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[11px] font-medium text-amber-200"
+      title={t("civic.search.verified")}
     >
-      {verified ? (
-        <BadgeCheck className="h-3 w-3" aria-hidden="true" />
-      ) : (
-        <ShieldQuestion className="h-3 w-3" aria-hidden="true" />
-      )}
-      {verified ? t("civic.search.verified") : t("civic.search.autoExtracted")}
+      <BadgeCheck className="h-3 w-3" aria-hidden="true" />
+      {t("civic.search.verified")}
     </Badge>
   );
 }

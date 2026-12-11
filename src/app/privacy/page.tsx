@@ -52,14 +52,15 @@ export default function PrivacyPage() {
             The AI guide (Goldie)
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            The AI guide is powered by Z.ai (GLM), named here and in the
-            guide&apos;s drawer. When you type a message to Goldie, that
-            text is sent to the model provider to generate a reply — the
-            wizard never does this, only the chat. Conversations are not
-            stored after the reply is generated, are not used for
-            training, and the guide is constrained to explain
-            already-verified text. Any machine-translated content is
-            labeled as such in the interface.
+            When you type a message to Goldie, that text is sent to the
+            configured model provider (an OpenAI-compatible US/EU endpoint
+            with a zero-data-retention configuration) solely to generate a
+            reply — the wizard never does this, only the chat. We never
+            send your name, files or eligibility answers, because the chat
+            never has them. Conversations are not stored by CivicClaim
+            after the reply is generated, are not used for training, and
+            the guide is constrained to explain already-verified text. Any
+            machine-translated content is labeled as such in the interface.
           </p>
         </section>
 

@@ -2,15 +2,17 @@ import { NextResponse } from "next/server";
 import { FRESHNESS_DAYS } from "@/lib/rights-packages";
 
 /**
- * Read-only open data API — the JSON schema of the rights-package
+ * Public Directory Index API — the JSON schema of the directory-package
  * format (facts.json), documented from the actual TypeScript types.
+ * The full commercial fields (eligibility rules, steps, documents,
+ * amounts, claim packets) ship behind API keys — see /business.
  */
 
 export function GET() {
   return NextResponse.json(
     {
       $schema: "https://json-schema.org/draft/2020-12/schema",
-      title: "CivicClaim rights package (facts.json)",
+      title: "CivicClaim public directory package (facts.json)",
       type: "object",
       required: [
         "package_id",
@@ -44,7 +46,7 @@ export function GET() {
         verifier: {
           type: ["object", "null"],
           description:
-            "null = PENDING — a named local verifier (legal aid attorney, paralegal, clinic) must sign before the package counts as verified",
+            "named local verifier sign-off (legal aid attorney, paralegal, clinic) — an extra signature layer on top of the source-verified records",
           required: ["name", "role", "org", "verified_at"],
           properties: {
             name: { type: "string" },
@@ -63,15 +65,7 @@ export function GET() {
           type: "array",
           items: {
             type: "object",
-            required: [
-              "id",
-              "title",
-              "summary",
-              "source",
-              "eligibility",
-              "steps",
-              "updated_at",
-            ],
+            required: ["id", "title", "summary", "source", "updated_at"],
             properties: {
               id: { type: "string" },
               title: { type: "string" },
@@ -83,32 +77,14 @@ export function GET() {
                 required: ["url", "checked_at", "check"],
                 properties: {
                   url: { type: "string", format: "uri" },
-                  page_title: { type: "string" },
-                  quote: { type: ["string", "null"] },
                   checked_at: { type: "string", format: "date" },
                   check: {
                     type: "string",
-                    enum: ["verified", "auto-extracted"],
+                    enum: ["verified"],
                   },
-                  page_hash: { type: "string" },
                 },
               },
-              amount: {
-                type: "object",
-                properties: {
-                  display: { type: ["string", "null"] },
-                  value: { type: ["number", "null"] },
-                  currency: { type: ["string", "null"] },
-                  period: { type: ["string", "null"] },
-                  basis: { type: "string" },
-                },
-              },
-              eligibility: { type: "object" },
-              steps: { type: "array", items: { type: "string" } },
-              documents: { type: "array", items: { type: "string" } },
-              deadline: { type: "string" },
               apply_url: { type: "string", format: "uri" },
-              updated_note: { type: "string" },
               updated_at: { type: "string", format: "date" },
             },
           },

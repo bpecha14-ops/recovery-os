@@ -1,38 +1,59 @@
-# RecoveryOS — The World Library
+# CivicClaim (RecoveryOS) — Unclaimed Capital Recovery OS
 
 Live at **https://civicclaim.tech** (that domain is the primary production
-URL; older deployment URLs 308-redirect to it).
+URL; older deployment URLs 308-redirect to it). Status: **Live Public
+Beta (v1.0)**.
 
-A global directory of official unclaimed-money databases: bank deposits,
-pensions, tax refunds, insurance payouts, court funds and investor balances.
-Enter a name, pick the countries you have lived, worked or banked in, and get
-a personal checklist of every official registry to search — each entry points
-to a government-backed service, never to a paid middleman.
+A B2B2C Financial Recovery & RegTech platform — the Credit Karma model:
+free forever for individuals, commercial for importers, SMBs and
+enterprises. The consumer lane is a global directory of official
+unclaimed-money databases: bank deposits, pensions, tax refunds,
+insurance payouts, court funds and investor balances. The commercial
+lane is in-browser recovery tooling for the $166B+ U.S. IEEPA
+tariff-refund program (post-SCOTUS, CBP CAPE), duty drawback and B2B
+class-action settlements.
 
 ## What's inside
 
-- **World Library** — 50 markets, 66+ official sources, every entry verified
-  against the regulator's own publications (central banks, treasury programs,
-  deposit insurers, securities regulators).
-- **Free scanner** — upload a purchases export (CSV/TSV) and match it against
-  open class-action settlements, IEEPA tariff refunds and duty-drawback
-  candidates. Parsing and matching happen entirely in your browser; the file
-  is never uploaded anywhere.
-- **Settlements browser** — open claims with deadlines, fund sizes and direct
-  links to the court-appointed administrators.
+- **Two lanes, above the fold** — consumers ($0 forever: unclaimed
+  property, pensions, tax credits, settlements — 100% private,
+  in-browser) and importers/SMBs (Commercial RegTech: ACE/purchase-CSV
+  audit for IEEPA refunds, drawback, B2B settlements).
+- **World Library** — 49 markets, 66+ official sources, every entry
+  verified against the regulator's own publications (central banks,
+  treasury programs, deposit insurers, securities regulators).
+  OFAC-sanctioned jurisdictions are excluded by policy.
+- **1-click demos for busy judges** — "Try 1-Click Sample Importer CSV
+  ($123K IEEPA + Settlements)" and "Try 1-Click Personal Audit" render
+  the full matching/claim output in under a second, entirely in the
+  browser (also reachable directly from the homepage lanes).
+- **Free scanner** — upload a purchases export (CSV/TSV) and match it
+  against open class-action settlements, IEEPA tariff refunds and
+  duty-drawback candidates. Parsing and matching happen entirely in
+  your browser; the file is never uploaded anywhere.
+- **Settlements browser** — open claims with deadlines, fund sizes and
+  direct links to the court-appointed administrators.
 - **IEEPA calculator** — estimate tariff-refund exposure with statutory
-  interest for importers.
-- **AI duo** — Goldie, a golden coin who roams the site as the live guide:
-  she watches which section you are reading and drops contextual tips.
-  Clicking Goldie opens the chat with a pre-filled question. The chat itself
-  lives behind a quiet AI-spark button in the bottom-right corner and answers
-  questions about unclaimed money in any language (backend uses the ZAI SDK;
-  the chat stores nothing).
-- **Languages** — the interface ships in English (source of truth) with a
-  machine-translated Russian beta (labeled as such in the footer; other
-  locales fall back to English per-key). The AI guide answers in any
-  language you type. The i18n layer is built so adding a locale is a
-  dictionary file, not a rewrite.
+  interest for importers ($120K → $123,044 verified demo).
+- **Commercial tiers** — Individual & Legal Aid $0 forever; Importer &
+  SMB Recovery Pro $199/mo (or 10% success-fee pilot); Enterprise &
+  Fintech API $1,500+/mo custom SLA (white-label eligibility engine,
+  verified rule webhooks, bulk IEEPA matching, claim packets). The
+  lightweight Public Directory Index (names, countries, summaries,
+  official links) stays open under CC BY 4.0.
+- **AI duo** — Goldie, a golden coin who roams the site as the live
+  guide: she watches which section you are reading and drops contextual
+  tips. Clicking Goldie opens the chat with a pre-filled question. The
+  chat itself lives behind a quiet AI-spark button in the bottom-right
+  corner and answers questions about unclaimed money in any language.
+  The backend is provider-neutral: any OpenAI-compatible US/EU
+  zero-data-retention endpoint (`OPENAI_API_KEY`/`OPENAI_BASE_URL`/
+  `OPENAI_MODEL`); the chat stores nothing.
+- **Languages** — the interface ships in English (source of truth) with
+  a machine-translated Russian beta (labeled as such in the footer;
+  other locales fall back to English per-key). The AI guide answers in
+  any language you type. The i18n layer is built so adding a locale is
+  a dictionary file, not a rewrite.
 
 ## Quick start
 

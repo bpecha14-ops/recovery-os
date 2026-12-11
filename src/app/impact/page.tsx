@@ -3,16 +3,17 @@ import { PROGRAMS } from "@/lib/programs-data";
 import { globalStats } from "@/lib/rights-packages";
 
 /**
- * /impact — honest by design. Until real usage exists, the page shows a
- * clearly labeled pre-launch state; no usage numbers are fabricated.
- * The public "Errors we found and fixed" feed renders from the
- * changelog embedded in the data files.
+ * /impact — honest by design. The platform is in Live Public Beta
+ * (v1.0): every figure on this page is computed from the open data
+ * files, and no usage numbers are fabricated. The public "Errors we
+ * found and fixed" feed renders from the changelog embedded in the
+ * data files.
  */
 
 export const metadata: Metadata = {
   title: "Impact",
   description:
-    "Honest by design: a labeled pre-launch state and a public feed of errors we found and fixed, rendered from the changelog.",
+    "Honest by design: a Live Public Beta (v1.0), every figure computed from the open data files, and a public feed of errors we found and fixed.",
   alternates: { canonical: "/impact" },
 };
 
@@ -37,19 +38,21 @@ export default function ImpactPage() {
         This page will never show a number it cannot source.
       </p>
 
-      {/* Pre-launch state — clearly labeled */}
+      {/* Live Public Beta status */}
       <section className="mt-10">
         <div className="rounded-2xl border border-cf-cyan/30 bg-cf-cyan/[0.06] p-6">
-          <p className="inline-flex items-center gap-2 rounded-full border border-cf-cyan/40 bg-cf-cyan/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cf-cyan">
-            Pre-launch
+          <p className="inline-flex items-center gap-2 rounded-full border border-cf-teal/40 bg-cf-teal/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cf-teal">
+            Live Public Beta (v1.0)
           </p>
           <p className="mt-4 text-sm leading-relaxed text-zinc-300">
-            The platform has not launched publicly, so there are no usage
-            numbers yet — none are invented here. When CivicClaim is live,
-            this page will carry anonymous aggregates only: runs by
-            country and domain, result counts, pilot outcomes with dates
-            and participant counts, and the error-report record below.
-            Each figure will carry its own as-of date.
+            CivicClaim is live and fully usable: the catalog, the
+            anonymous eligibility wizard, the business scanner and the
+            tariff-refund calculator all run today. Aggregate usage
+            numbers appear on this page as they accumulate — anonymous
+            counts only: runs by country and domain, result counts,
+            pilot outcomes with dates and participant counts, and the
+            error-report record below. Each figure carries its own
+            as-of date, and none is ever invented.
           </p>
           <dl className="mt-5 grid gap-4 sm:grid-cols-3">
             <div>

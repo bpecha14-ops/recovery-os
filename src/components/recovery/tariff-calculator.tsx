@@ -10,7 +10,7 @@ import { ClaimDialog } from "./claim-dialog";
 import {AnimatedMoney} from "./effects";
 import { IEEPA_INFO, fmtUSD } from "@/lib/recovery-data";
 import { useI18n } from "@/lib/i18n/context";
-import { Landmark, Percent, CalendarClock, FileCheck2, Timer } from "lucide-react";
+import { Landmark, Percent, CalendarClock, FileCheck2, Timer, PlayCircle } from "lucide-react";
 
 export function TariffCalculator() {
   const { t, tArr } = useI18n();
@@ -19,6 +19,25 @@ export function TariffCalculator() {
   const [ratePct, setRatePct] = useState<string>(String(IEEPA_INFO.defaultInterestRate));
   const [includeInterest, setIncludeInterest] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
+
+  // 1-click demo: the verified $120K → $123,044 statutory recovery
+  // (4.7%/yr from 2026-05-28), computed live in the visitor's browser.
+  function loadDemo() {
+    setPrincipal("120000");
+    setLastPayDate("2026-05-28");
+    setRatePct(String(IEEPA_INFO.defaultInterestRate));
+    setIncludeInterest(true);
+  }
+
+  // Deep link from the homepage: /tools?demo=importer#ieepa preloads
+  // the demo numbers the moment the section mounts.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("demo") === "importer") {
+      loadDemo();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const calc = useMemo(() => {
     const p = Math.max(0, Number(principal) || 0);
@@ -115,6 +134,14 @@ export function TariffCalculator() {
               <p className="mt-1 text-sm text-zinc-400">
                 {t("ieepa.estimatorNote")}
               </p>
+              <Button
+                size="sm"
+                onClick={loadDemo}
+                className="btn-shimmer mt-4 w-full border border-amber-300/40 bg-gradient-to-b from-amber-200 via-amber-400 to-amber-500 font-semibold text-zinc-950 shadow-[0_0_28px_-10px_rgba(251,191,36,0.55)] transition-all hover:brightness-110"
+              >
+                <PlayCircle className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                {t("ieepa.demoButton")}
+              </Button>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2 sm:col-span-2">

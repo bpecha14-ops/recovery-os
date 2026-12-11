@@ -31,7 +31,7 @@ export default {
     hero: {
       title: "Find out what you're owed under official programs.",
       subtitle:
-        "Free and private. Every answer carries an official source, a verification date, and the next step. No source — no result.",
+        "Free and private for individuals — every answer carries an official source, a verification date, and the next step. Businesses recover more: IEEPA tariff refunds, duty drawback and open settlements. No source — no result.",
       ctaPrimary: "Check what I'm owed",
       ctaSecondary: "Browse programs",
       trust: [
@@ -39,6 +39,15 @@ export default {
         "Official source on every result",
         "Eligibility runs in your browser",
       ],
+      laneConsumerTitle: "For individuals — $0 forever",
+      laneConsumerBody:
+        "Unclaimed property, pensions, tax credits and class-action settlements. 100% private: the eligibility wizard runs in your browser, no account, nothing stored.",
+      laneConsumerCta: "Try 1-Click Personal Audit",
+      laneBusinessTitle: "For importers & businesses — Commercial RegTech",
+      laneBusinessBody:
+        "In-browser ACE / purchase-CSV audit for the $166B+ U.S. IEEPA tariff refunds (post-SCOTUS, CBP CAPE reliquidation), duty drawback and B2B class-action settlements. Audit-ready claim checklists.",
+      laneBusinessCta: "Try 1-Click Sample Importer CSV",
+      laneBusinessNote: "No file leaves your browser — matching is local.",
     },
     example: {
       eyebrow: "A real result",
@@ -47,7 +56,19 @@ export default {
       matchedRule: "Means-tested — low income household",
       deadline: "Deadline",
       seeBreakdown: "See full breakdown",
-      pending: "PENDING — hidden until verified",
+      commercial: {
+        eyebrow: "A commercial result",
+        title: "What a business recovery looks like",
+        verdict: "Refund due with statutory interest",
+        matchedRule: "IEEPA duties paid Feb–Jun 2025 — refundable under CAPE",
+        amount: "$123,044",
+        amountNote:
+          "$120,000 IEEPA duties + $3,044 statutory interest (≈4.7%/yr, since May 2026) — statutory calculation, live in your browser",
+        deadline: "Filing windows run into 2027–2028",
+        source: "CBP CAPE portal · U.S. Customs and Border Protection",
+        checkedNote: "Learning Resources v. Trump, U.S. Supreme Court, 6–3, Feb 20, 2026 · re-checked 2026-12-11",
+        seeCalc: "Open the refund calculator",
+      },
     },
     how: {
       title: "How it works",
@@ -107,7 +128,7 @@ export default {
         },
         {
           q: "How do you make money?",
-          a: "Institutions pay for API access, bulk data and service guarantees; sponsors finance new countries and languages. Individual requests are never sold.",
+          a: "Credit Karma model: individuals never pay. Businesses pay for recovery tooling ($199/mo Recovery Pro) and enterprises for the verified API with SLAs and webhooks ($1,500+/mo) — that funds the free citizen layer. Individual requests are never sold.",
         },
       ],
     },

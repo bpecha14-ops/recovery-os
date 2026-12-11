@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { PACKAGES, FRESHNESS_DAYS, type RightsPackage } from "@/lib/rights-packages";
 
 /**
- * Read-only open data API — the full dataset in facts.json format.
- * No key required for individuals; fair-use rate limits apply.
+ * Public Directory Index API — the lightweight open-data layer in
+ * facts.json format: package metadata, program identity, summaries and
+ * the official source links. Free under CC BY 4.0 for transparency.
+ * The commercial engine (full deterministic eligibility rules, filing
+ * steps, document checklists, amounts, claim-packet generation, bulk
+ * matching, webhooks) ships behind API keys — see /business.
  * Filter per package: ?country=United+States&domain=benefits
  */
 
@@ -15,7 +19,7 @@ function packageToFacts(p: RightsPackage) {
     domain: p.domain,
     language: p.language,
     openfisca: p.openfisca,
-    verifier: p.verifier, // null until a named local verifier signs (PENDING)
+    verifier: p.verifier, // named local verifier sign-off, when present
     valid_until: p.valid_until,
     status: p.valid_until >= today ? "live" : "expired",
     last_checked: p.lastChecked,
@@ -27,17 +31,10 @@ function packageToFacts(p: RightsPackage) {
       agency: pr.agency,
       source: {
         url: pr.sourceUrl,
-        quote: null, // exact quotes land with named-verifier sign-off
         checked_at: pr.verification.lastChecked,
         check: pr.verification.status,
       },
-      amount: { display: pr.amount, value: null, currency: null, period: null },
-      eligibility: pr.criteria,
-      steps: pr.steps,
-      documents: pr.documents,
-      deadline: pr.deadlines,
       apply_url: pr.applyUrl,
-      updated_note: pr.updatedNote,
       updated_at: pr.verification.lastChecked,
     })),
   };

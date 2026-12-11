@@ -12,13 +12,17 @@ import {
 import {
   ArrowRight,
   BadgeCheck,
+  Building2,
   Database,
   FileDown,
   GitBranch,
   Lock,
+  PlayCircle,
   ShieldCheck,
+  Sparkles,
   Trash2,
   Scale,
+  Users,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import { getProgram, coverageMatrix, programHref } from "@/lib/rights-packages";
@@ -38,11 +42,25 @@ const fadeUp = {
   transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
 };
 
+/* Region codes are NOT ISO country codes — "AS" (Asia) would render as
+ * the American Samoa flag 🇦🇸. Map each region to a real ISO country
+ * flag instead (or a globe for regions that are not a country). */
+const REGION_FLAG: Record<string, string> = {
+  US: "🇺🇸",
+  CA: "🇨🇦",
+  EU: "🇪🇺",
+  AU: "🇦🇺",
+  ME: "🌍",
+  AS: "🌏",
+  AF: "🌍",
+  americas: "🌎",
+  europe: "🇪🇺",
+  "asia-pacific": "🌏",
+  "africa-me": "🌍",
+};
+
 function regionFlag(code: string): string {
-  if (code.length !== 2) return "🌐";
-  return String.fromCodePoint(
-    ...[...code.toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65),
-  );
+  return REGION_FLAG[code] ?? "🌐";
 }
 
 /* ------------------------------------------------------------------ */
@@ -76,11 +94,64 @@ function Hero() {
           >
             {t("site.home.hero.subtitle")}
           </motion.p>
+
+          {/* Two lanes, above the fold: consumers ($0 forever) and
+              importers/SMBs (commercial recovery) — equal billing. */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.18 }}
+            className="mx-auto mt-9 grid max-w-4xl gap-4 text-left md:grid-cols-2"
+          >
+            <div className="panel-black rounded-2xl border border-cf-teal/25 p-5">
+              <p className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
+                <Users className="h-4 w-4 text-cf-teal" aria-hidden="true" />
+                {t("site.home.hero.laneConsumerTitle")}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                {t("site.home.hero.laneConsumerBody")}
+              </p>
+              <Button
+                asChild
+                size="sm"
+                className="mt-4 h-9 w-full border border-cf-teal/40 bg-cf-teal/10 px-4 text-sm font-medium text-cf-teal transition-colors hover:bg-cf-teal/20 hover:text-white"
+              >
+                <Link href="/tools?demo=personal#eligibility">
+                  <Sparkles className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                  {t("site.home.hero.laneConsumerCta")}
+                </Link>
+              </Button>
+            </div>
+            <div className="panel-black rounded-2xl border border-amber-400/30 p-5">
+              <p className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
+                <Building2 className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                {t("site.home.hero.laneBusinessTitle")}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                {t("site.home.hero.laneBusinessBody")}
+              </p>
+              <Button
+                asChild
+                size="sm"
+                className="btn-shimmer mt-4 h-9 w-full bg-gradient-to-b from-amber-300 to-amber-500 px-4 text-sm font-semibold text-cf-deep shadow-[0_6px_22px_-8px_rgba(217,164,65,0.6)] transition-all hover:from-amber-200 hover:to-amber-400"
+              >
+                <Link href="/tools?demo=importer#scanner">
+                  <PlayCircle className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                  {t("site.home.hero.laneBusinessCta")}
+                </Link>
+              </Button>
+              <p className="mt-2 flex items-center gap-1.5 text-[11px] text-zinc-500">
+                <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                {t("site.home.hero.laneBusinessNote")}
+              </p>
+            </div>
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.22 }}
-            className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+            className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
             <Button
               asChild
@@ -202,6 +273,71 @@ function ExampleResult() {
               </Link>
             </div>
           </div>
+
+          {/* Commercial lane — the business twin of the card above:
+              the verified IEEPA tariff-refund recovery, computed the
+              same way the live calculator does it. */}
+          <motion.div {...fadeUp} className="panel-black mt-4 rounded-2xl border border-amber-400/25 p-6 sm:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="eyebrow-line text-cf-gold">
+                  {t("site.home.example.commercial.eyebrow")}
+                </p>
+                <h3 className="mt-2 text-lg font-semibold text-zinc-50">
+                  IEEPA Tariff Refund Recovery
+                </h3>
+                <p className="mt-1 text-sm text-zinc-400">
+                  {t("site.home.example.commercial.source")}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-sm font-medium text-amber-300">
+                <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+                {t("site.home.example.commercial.verdict")}
+              </span>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs uppercase tracking-wide text-zinc-500">
+                  Statutory recovery estimate
+                </p>
+                <p className="figures mt-1 text-3xl font-bold text-gradient-gold sm:text-4xl">
+                  {t("site.home.example.commercial.amount")}
+                </p>
+                <p className="mt-2 max-w-md text-xs leading-relaxed text-zinc-400">
+                  {t("site.home.example.commercial.amountNote")}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-xs uppercase tracking-wide text-zinc-500">
+                  {t("site.home.example.deadline")}
+                </p>
+                <p className="mt-1 text-sm text-zinc-200">
+                  {t("site.home.example.commercial.deadline")}
+                </p>
+                <p className="mt-2 font-mono text-[11px] text-zinc-500">
+                  {t("site.home.example.commercial.checkedNote")}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cf-teal/30 bg-cf-teal/10 px-2.5 py-0.5 text-[11px] font-medium text-cf-teal">
+                <span className="h-1.5 w-1.5 rounded-full bg-cf-teal" aria-hidden="true" />
+                Primary Gov Source Verified
+              </span>
+              <Button
+                asChild
+                size="sm"
+                className="btn-shimmer h-9 bg-gradient-to-b from-amber-300 to-amber-500 px-4 text-sm font-semibold text-cf-deep shadow-[0_6px_22px_-8px_rgba(217,164,65,0.6)] transition-all hover:from-amber-200 hover:to-amber-400"
+              >
+                <Link href="/tools?demo=importer#ieepa">
+                  <PlayCircle className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                  {t("site.home.example.commercial.seeCalc")}
+                </Link>
+              </Button>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

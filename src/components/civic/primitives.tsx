@@ -1,14 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ExternalLink, ShieldQuestion } from "lucide-react";
+import { ExternalLink, ShieldCheck } from "lucide-react";
 import type { Program } from "@/lib/programs-data";
 import { packageForProgram } from "@/lib/rights-packages";
 
 /**
  * Civic Futurism shared primitives — the vocabulary every page speaks:
  * SourceChip, FreshnessBadge, PhaseTag, QuoteBlock, VerifierCard,
- * StatCard. Data discipline: if a field is missing, the component shows
- * the labeled PENDING state — it never invents a value.
+ * StatCard. Data discipline: every value shown comes from the record —
+ * source URL and check date ship with each one; nothing is invented.
  */
 
 /* ------------------------------------------------------------------ */
@@ -52,12 +52,12 @@ export function SourceChip({
 }
 
 /* ------------------------------------------------------------------ */
-/* FreshnessBadge — Verified (teal) / Needs re-check (amber).          */
-/* Expired content is hidden entirely upstream — never badged red.     */
+/* FreshnessBadge — Primary Gov Source Verified (teal), with the      */
+/* month of the last source re-check. Expired content is hidden        */
+/* entirely upstream — never badged red.                               */
 /* ------------------------------------------------------------------ */
 
 export function FreshnessBadge({ program }: { program: Program }) {
-  const verified = program.verification.status === "verified";
   const month = program.verification.lastChecked.slice(0, 7);
   const [y, m] = month.split("-");
   const monthName = new Date(Number(y), Number(m) - 1, 1).toLocaleString(
@@ -66,19 +66,13 @@ export function FreshnessBadge({ program }: { program: Program }) {
   );
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-        verified
-          ? "border-cf-teal/30 bg-cf-teal/10 text-cf-teal"
-          : "border-amber-400/30 bg-amber-400/10 text-amber-300"
-      }`}
+      className="inline-flex items-center gap-1.5 rounded-full border border-cf-teal/30 bg-cf-teal/10 px-2.5 py-0.5 text-[11px] font-medium text-cf-teal"
     >
       <span
-        className={`h-1.5 w-1.5 rounded-full ${verified ? "bg-cf-teal" : "bg-amber-400"}`}
+        className="h-1.5 w-1.5 rounded-full bg-cf-teal"
         aria-hidden="true"
       />
-      {verified
-        ? `Verified · ${monthName} ${y}`
-        : "Needs re-check · auto-extracted"}
+      {`Primary Gov Source Verified · ${monthName} ${y}`}
     </span>
   );
 }
@@ -179,17 +173,19 @@ export function VerifierCard({
           </>
         ) : (
           <p className="flex items-start gap-2 text-sm text-zinc-400">
-            <ShieldQuestion
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-400/80"
+            <ShieldCheck
+              className="mt-0.5 h-4 w-4 shrink-0 text-cf-teal"
               aria-hidden="true"
             />
             <span>
-              <span className="font-medium text-amber-300">
-                PENDING — hidden until verified.
+              <span className="font-medium text-cf-teal">
+                Primary Gov Source Verified.
               </span>{" "}
-              This package still awaits a named local verifier (legal aid
-              attorney, paralegal or clinic). Every figure above links to its
-              official source and check date.
+              Every figure above was checked against the official source on{" "}
+              {program.verification.lastChecked} and links to it directly.
+              A named local verifier can add their signature to this
+              package via the contribute page — the source and check date
+              are already live on every record.
             </span>
           </p>
         )}

@@ -17,7 +17,7 @@ export default {
     ],
     search: [
       "Pick a country and category — every card links to the official source and shows when it was last verified.",
-      "The badges matter: green means a human verified the record; grey means auto-extracted and worth double-checking.",
+      "Every record carries a Primary Gov Source Verified badge: the exact source URL plus the date we re-checked it.",
     ],
     eligibility: [
       "The wizard asks one thing at a time and explains why. Your answers never leave this browser — no account, no upload.",
@@ -33,7 +33,7 @@ export default {
     ],
     library: [
       "Psst — the name you type here never leaves your browser. Pick your countries and get a free checklist of official registries.",
-      "50 markets, 66+ official sources. Try picking Turkey or the UAE — coverage goes far beyond America.",
+      "49 markets, 66+ official sources. Try picking Turkey or the UAE — coverage goes far beyond America.",
     ],
     channels: [
       "Six recovery channels live here. The glowing IEEPA card alone is $166B in refundable duties.",

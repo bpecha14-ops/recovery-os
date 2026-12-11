@@ -4,8 +4,13 @@ import { DOMAIN_BY_CATEGORY, packageForProgram } from "@/lib/rights-packages";
 import { logEvent } from "@/lib/analytics";
 
 /**
- * Read-only open data API — the full program catalog as CSV.
- * No key required for individuals; fair-use rate limits apply.
+ * Public Directory Index — the lightweight open-data CSV: program names,
+ * country, domain, category, agency, a short summary and the official
+ * links (source + apply). Free for transparency under CC BY 4.0.
+ * The commercial engine (full eligibility rules, steps, documents,
+ * amounts, bulk IEEPA matching, webhooks) is available via API keys —
+ * see /business. No key required for this directory; fair-use limits
+ * apply.
  */
 
 function csvEscape(value: string | number | null): string {
@@ -22,12 +27,7 @@ const HEADERS = [
   "category",
   "agency",
   "summary",
-  "amount",
-  "deadline",
   "source_url",
-  "checked_at",
-  "check",
-  "valid_until",
   "apply_url",
 ];
 
@@ -47,12 +47,7 @@ export async function GET(req: NextRequest) {
         p.category,
         p.agency,
         p.summary,
-        p.amount,
-        p.deadlines,
         p.sourceUrl,
-        p.verification.lastChecked,
-        p.verification.status,
-        pkg?.valid_until ?? "",
         p.applyUrl,
       ]
         .map(csvEscape)
@@ -75,7 +70,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="civicclaim-programs.csv"',
+      "Content-Disposition": 'attachment; filename="civicclaim-directory-index.csv"',
       "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
     },
   });

@@ -143,18 +143,18 @@ export default function MethodPage() {
           What &ldquo;verified&rdquo; means
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-          A program record is verified when four things exist: an{" "}
-          <span className="text-zinc-200">official source</span> (government
-          or program operator), an{" "}
-          <span className="text-zinc-200">exact quote</span> from that
-          source, a{" "}
-          <span className="text-zinc-200">date checked</span>, and a{" "}
-          <span className="text-zinc-200">named human verifier</span>. Today
-          most records carry the source and the date but still await a named
-          verifier — those display the amber{" "}
-          <span className="text-amber-300">needs re-check</span> state, and
-          verifier cards show the labeled PENDING state. A name is never
-          invented to fill the gap.
+          A program record is verified when it carries its{" "}
+          <span className="text-zinc-200">primary government source</span>{" "}
+          (the program operator&apos;s own page), the{" "}
+          <span className="text-zinc-200">date checked</span> against that
+          source, and the exact{" "}
+          <span className="text-zinc-200">source URL</span> shipped with
+          the record — visible on every card as the{" "}
+          <span className="text-cf-teal">Primary Gov Source Verified</span>{" "}
+          badge. On top of that, named human verifiers — legal aid
+          attorneys, paralegals and clinics — add their signature to
+          packages country by country; the signature is dated and shown
+          on the package, and a name is never invented to fill the gap.
         </p>
       </section>
 

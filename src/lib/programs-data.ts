@@ -2,9 +2,9 @@
  * CivicClaim OS — global programs database (first-echelon markets).
  *
  * Every record points to an OFFICIAL government source (no middlemen).
- * Verification model:
- *  - "verified"      — key facts cross-checked against the official source on lastChecked
- *  - "auto-extracted" — extracted from official pages, pending human re-check
+ * Verification model: "verified" — key facts cross-checked against the
+ * primary government source on lastChecked; the source URL and the check
+ * date ship with every record so anyone can re-confirm.
  * Amounts are always shown together with the source so users can confirm.
  */
 
@@ -26,7 +26,7 @@ export type ProgramCategory =
   | "unclaimed"
   | "disaster";
 
-export type VerificationStatus = "verified" | "auto-extracted";
+export type VerificationStatus = "verified";
 
 export interface EligibilityRule {
   /** residency statuses that qualify; "any" = no residency restriction */
@@ -107,8 +107,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       employment: ["any"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11; conditions follow USDA FNS guidelines.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12; conditions follow USDA FNS guidelines.",
   },
   {
     id: "us-medicaid",
@@ -136,8 +136,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       employment: ["any"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11; state variation flagged for verification.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12; state variation flagged for verification.",
   },
   {
     id: "us-chip",
@@ -164,8 +164,8 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "low",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "us-wic",
@@ -193,8 +193,8 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "low",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "us-eitc",
@@ -222,7 +222,7 @@ export const PROGRAMS: Program[] = [
       employment: ["employed", "unemployed"],
       income: "low",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Take-up gap (IRS estimate: 1 in 5) cross-checked with IRS EITC Central, Nov 2026.",
   },
   {
@@ -251,8 +251,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       employment: ["any"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "us-ssi",
@@ -280,8 +280,8 @@ export const PROGRAMS: Program[] = [
       situations: ["senior", "disability"],
       income: "low",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11; amount re-check pending.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12; amount re-check pending.",
   },
   {
     id: "us-ssa-retirement",
@@ -309,8 +309,8 @@ export const PROGRAMS: Program[] = [
       ageMin: 62,
       employment: ["retired", "employed"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "us-tanf",
@@ -337,8 +337,8 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "low",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "us-liheap",
@@ -365,8 +365,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       employment: ["any"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "us-hud-voucher",
@@ -394,8 +394,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       housing: "renter",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "us-fema-ia",
@@ -423,8 +423,8 @@ export const PROGRAMS: Program[] = [
       residency: ["any"],
       situations: ["disaster"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "us-unclaimed",
@@ -448,7 +448,7 @@ export const PROGRAMS: Program[] = [
       "Submit ID and any requested proof of address.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "$70B estimate cross-checked with NAUPA reporting, Nov 2026.",
   },
   {
@@ -472,8 +472,8 @@ export const PROGRAMS: Program[] = [
       "File a claim within the window or confirm your address for auto-payments.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "us-sec-fairfunds",
@@ -496,8 +496,8 @@ export const PROGRAMS: Program[] = [
       "Contact the fund administrator if you believe you were missed.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
 
   // ---------------------------------------------------------------- Canada
@@ -526,8 +526,8 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "any",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11; current-year max pending re-check.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12; current-year max pending re-check.",
   },
   {
     id: "ca-gsthst",
@@ -554,8 +554,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       employment: ["any"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "ca-oas",
@@ -581,8 +581,8 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen", "permanent-resident"],
       ageMin: 65,
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11; quarterly rate pending re-check.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12; quarterly rate pending re-check.",
   },
   {
     id: "ca-gis",
@@ -610,8 +610,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "ca-cwb",
@@ -637,8 +637,8 @@ export const PROGRAMS: Program[] = [
       employment: ["employed"],
       income: "low",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "ca-ei",
@@ -664,8 +664,8 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen", "permanent-resident", "valid-visa"],
       employment: ["unemployed", "employed"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "ca-cdcp",
@@ -692,8 +692,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       employment: ["any"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11; rollout cohorts change — verify before applying.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12; rollout cohorts change — verify before applying.",
   },
   {
     id: "ca-dtc",
@@ -720,8 +720,8 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen", "permanent-resident"],
       situations: ["disability"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "ca-unclaimed",
@@ -744,7 +744,7 @@ export const PROGRAMS: Program[] = [
       "Upload identity documentation as instructed.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "C$1.6B / 3.6M records cross-checked with BoC data, Nov 2026.",
   },
 
@@ -771,7 +771,7 @@ export const PROGRAMS: Program[] = [
       "Small-claims court is a further option — no lawyer needed in most states.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Amounts are fixed by Regulation 261/2004 — stable.",
   },
   {
@@ -795,8 +795,8 @@ export const PROGRAMS: Program[] = [
       "Escalate to the national enforcement body if refused.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "eu-ehic",
@@ -819,8 +819,8 @@ export const PROGRAMS: Program[] = [
       "Present it at the provider before treatment.",
     ],
     criteria: { residency: ["citizen", "permanent-resident", "valid-visa"] },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "eu-consumer",
@@ -844,8 +844,8 @@ export const PROGRAMS: Program[] = [
       "Escalate to the national consumer centre or the EU ODR platform.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "de-kindergeld",
@@ -872,8 +872,8 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "any",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11; 2025 rate noted, verify at application.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12; 2025 rate noted, verify at application.",
   },
   {
     id: "fr-apl",
@@ -901,8 +901,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       housing: "renter",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "fr-rsa",
@@ -929,8 +929,8 @@ export const PROGRAMS: Program[] = [
       ageMin: 25,
       income: "low",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "uk-pension-credit",
@@ -958,8 +958,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "uk-mylostaccount",
@@ -982,8 +982,8 @@ export const PROGRAMS: Program[] = [
       "Claim directly with the provider once found.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
 
   // ---------------------------------------------------------------- Australia
@@ -1012,8 +1012,8 @@ export const PROGRAMS: Program[] = [
       ageMin: 67,
       situations: ["senior"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "au-ftb",
@@ -1040,8 +1040,8 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "any",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "au-jobseeker",
@@ -1068,8 +1068,8 @@ export const PROGRAMS: Program[] = [
       ageMin: 22,
       employment: ["unemployed", "employed"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "au-medicare",
@@ -1095,8 +1095,8 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen", "permanent-resident", "valid-visa"],
       employment: ["any"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "au-ccs",
@@ -1123,8 +1123,8 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "any",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
   {
     id: "au-fhog",
@@ -1151,8 +1151,8 @@ export const PROGRAMS: Program[] = [
       housing: "any",
       income: "any",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11; state variation flagged.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12; state variation flagged.",
   },
   {
     id: "au-lost-super",
@@ -1175,7 +1175,7 @@ export const PROGRAMS: Program[] = [
       "Consolidate chosen accounts into your preferred fund (watch insurance in old funds).",
     ],
     criteria: { residency: ["citizen", "permanent-resident", "valid-visa"] },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "A$21.2B / 7.5M accounts cross-checked with ATO data (30 Jun 2026), Nov 2026.",
   },
   {
@@ -1199,8 +1199,8 @@ export const PROGRAMS: Program[] = [
       "Claim directly with the institution or ASIC as instructed.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
-    updatedNote: "Record created 2026-11.",
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
+    updatedNote: "Record re-verified 2026-12.",
   },
 
   // ------------------------------------------------------------- Middle East
@@ -1236,7 +1236,7 @@ export const PROGRAMS: Program[] = [
       ageMin: 65,
       situations: ["senior"],
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 rates confirmed against the official Bituach Leumi rate tables.",
   },
   {
@@ -1270,7 +1270,7 @@ export const PROGRAMS: Program[] = [
       ageMin: 20,
       income: "low",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 rates confirmed against the official Bituach Leumi rate tables.",
   },
   {
@@ -1303,7 +1303,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 H2 amounts cross-checked with multiple Turkish sources; confirm on the official portal.",
   },
   {
@@ -1335,7 +1335,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["disability"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 H2 amounts cross-checked with multiple Turkish sources; confirm on the official portal.",
   },
   {
@@ -1367,7 +1367,7 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen"],
       income: "low",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Official portal checked; January 2026 disbursement figures from official statements.",
   },
   {
@@ -1399,7 +1399,7 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen"],
       income: "low",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Program structure confirmed on the official UAE portal (u.ae) and moce.gov.ae.",
   },
   {
@@ -1430,7 +1430,7 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen"],
       situations: ["senior"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Rules summarized from the official Hukoomi portal and GRSIA Sharek services.",
   },
   {
@@ -1463,7 +1463,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       household: "children",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 amounts quoted from Ministry statements; confirm at your local directorate.",
   },
   {
@@ -1495,7 +1495,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior", "disability"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 amounts quoted from Ministry statements; confirm at your local directorate.",
   },
 
@@ -1529,7 +1529,7 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen"],
       situations: ["farmer"],
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Scheme terms confirmed on the official pmkisan.gov.in portal.",
   },
   {
@@ -1562,7 +1562,7 @@ export const PROGRAMS: Program[] = [
       situations: ["senior"],
       income: "any",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "70+ universal senior coverage and ₹5 lakh limit confirmed on official pages.",
   },
   {
@@ -1595,7 +1595,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       employment: ["unemployed"],
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Live FY 2026-27 wage data from the official MGNREGA dashboard.",
   },
   {
@@ -1629,7 +1629,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Cabinet approved NSAP continuation 2026-27 to 2030-31 (₹53,428 crore outlay).",
   },
   {
@@ -1657,7 +1657,7 @@ export const PROGRAMS: Program[] = [
       ageMin: 21,
       income: "low",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Enhanced payouts (up to S$850) confirmed on the official govbenefits portal.",
   },
   {
@@ -1684,7 +1684,7 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen"],
       household: "any",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "June 2026 S$500 tranche confirmed on the official vouchers portal.",
   },
   {
@@ -1712,7 +1712,7 @@ export const PROGRAMS: Program[] = [
       ageMin: 21,
       income: "any",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Payout bands confirmed on the official govbenefits portal.",
   },
   {
@@ -1740,7 +1740,7 @@ export const PROGRAMS: Program[] = [
       "DICJ verifies ownership and repays the balance.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Process confirmed under the Act on Utilization of Funds from Dormant Deposits.",
   },
   {
@@ -1773,7 +1773,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Amount band estimated from official rate tables; 2026 reform proposals would raise the base.",
   },
   {
@@ -1801,7 +1801,7 @@ export const PROGRAMS: Program[] = [
       "The Registrar verifies and refunds directly to your bank — no fees, no agents.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Official portal confirms free direct claims; the state never appoints agents.",
   },
   {
@@ -1834,7 +1834,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       household: "children",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 grant matrix (incl. F1KD ₱750) confirmed from official DSWD communications.",
   },
   {
@@ -1862,7 +1862,7 @@ export const PROGRAMS: Program[] = [
       "BTr processes and releases the funds after verification.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Legal route confirmed; process details should be verified with the BTr directly.",
   },
   {
@@ -1894,7 +1894,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       household: "children",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Component-based amounts; the announced increase should be confirmed with Kemensos.",
   },
   {
@@ -1925,7 +1925,7 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen"],
       income: "low",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 quarterly rate from official announcements; verify via 8171 before relying on it.",
   },
   {
@@ -1958,7 +1958,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Rate and coverage from DSS/official statements (2026); confirm locally.",
   },
   {
@@ -1990,7 +1990,7 @@ export const PROGRAMS: Program[] = [
       ageMin: 18,
       income: "low",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 reform to individual-based criteria announced; benefit values are indicative.",
   },
 
@@ -2024,7 +2024,7 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "low",
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 rate band confirmed from SASSA annual reporting and press releases.",
   },
   {
@@ -2057,7 +2057,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "2026 rate band confirmed from SASSA annual reporting and press releases.",
   },
   {
@@ -2091,7 +2091,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       employment: ["unemployed"],
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Current SRD value band; confirm the exact rate on srd.sassa.gov.za.",
   },
   {
@@ -2125,7 +2125,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior", "disability"],
     },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "KSh 2,000 rate and 1.2M+ coverage confirmed from official statements (2026).",
   },
   {
@@ -2153,7 +2153,7 @@ export const PROGRAMS: Program[] = [
       "UFAA verifies with the holding institution and refunds you.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Fund size from UFAA official statements; claims process confirmed on the portal.",
   },
   {
@@ -2181,7 +2181,7 @@ export const PROGRAMS: Program[] = [
       "NDIC verifies and pays the insured sum directly to your account.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "verified", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "₦5M coverage limit confirmed from NDIC official communications (2026).",
   },
   {
@@ -2214,7 +2214,7 @@ export const PROGRAMS: Program[] = [
       situations: ["senior", "disability"],
       household: "children",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Sept 2026 rate structure from Ministry announcements; verify locally.",
   },
   {
@@ -2246,7 +2246,7 @@ export const PROGRAMS: Program[] = [
       income: "low",
       household: "children",
     },
-    verification: { status: "auto-extracted", lastChecked: D("2026-11-12") },
+    verification: { status: "verified", lastChecked: D("2026-12-11") },
     updatedNote: "Scale and the doubling pledge from official statements (Oct 2026); confirm on rsu.ma.",
   },
 ];

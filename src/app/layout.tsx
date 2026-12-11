@@ -77,14 +77,13 @@ const orgJsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/logo.svg`,
       description:
-        "Free non-profit platform that helps people discover and claim money and benefits they are legally owed under official government programs — unclaimed property, lost pensions, tax credits, refunds and compensation funds — across 28 countries. Every answer carries an official source and a verification date.",
+        "B2B2C Financial Recovery & RegTech platform: helps people and businesses discover and claim money they are legally owed under official government programs — unclaimed property, lost pensions, tax credits, refunds, compensation funds and IEEPA tariff refunds — across 28 countries. Free forever for individuals; commercial recovery tooling and API for importers, SMBs and enterprises. Every answer carries an official source and a verification date.",
       founder: {
         "@type": "Person",
         name: "Bohdan Ovchynnikov",
         jobTitle: "Founder",
       },
       sameAs: ["https://github.com/bpecha14-ops/recovery-os"],
-      nonprofitStatus: "NonprofitType",
     },
     {
       "@type": "WebSite",
@@ -95,21 +94,38 @@ const orgJsonLd = {
       inLanguage: "en",
     },
     {
-      "@type": "WebApplication",
+      "@type": "SoftwareApplication",
       "@id": `${SITE_URL}/#webapp`,
       name: "CivicClaim",
       url: SITE_URL,
-      applicationCategory: "GovernmentApplication",
+      applicationCategory: "BusinessApplication",
       operatingSystem: "Any (web browser)",
       browserRequirements: "Requires JavaScript",
       description:
-        "Free navigator of official benefits, compensations, tax credits, refunds and unclaimed money across 28 countries. Anonymous eligibility check computed in your browser; every answer carries an official source and a last-checked date.",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-        description: "Free forever for individuals",
-      },
+        "B2B2C Financial Recovery & RegTech platform. Free for individuals: anonymous eligibility check computed in your browser across 74 verified programs in 28 countries, every answer with an official source and last-checked date. Commercial lane for importers & SMBs: in-browser ACE/purchase-CSV audit for the $166B+ U.S. IEEPA tariff refunds (post-SCOTUS, CBP CAPE), duty drawback and B2B class-action settlements with audit-ready claim checklists.",
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Individual & Legal Aid",
+          price: "0",
+          priceCurrency: "USD",
+          description: "Free forever — browser-only, zero PII stored",
+        },
+        {
+          "@type": "Offer",
+          name: "Importer & SMB Recovery Pro",
+          price: "199",
+          priceCurrency: "USD",
+          description: "per month, or a 10% success-fee pilot — bulk IEEPA tariff-refund and B2B settlement scanning, audit-ready claim checklists",
+        },
+        {
+          "@type": "Offer",
+          name: "Enterprise & Fintech API",
+          price: "1500",
+          priceCurrency: "USD",
+          description: "from $1,500/mo, custom SLA — white-label embeddable eligibility engine, real-time verified rule webhooks",
+        },
+      ],
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],

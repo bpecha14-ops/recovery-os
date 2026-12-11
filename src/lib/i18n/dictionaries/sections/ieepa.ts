@@ -11,6 +11,7 @@ export default {
   servicesText: "We prepare entries, fix validation errors, generate CAPE-ready files and track every deadline. Filing stays with you or your licensed broker — no license games.",
   estimatorTitle: "Refund + interest estimator",
   estimatorNote: "Rule of thumb only — your entries determine the exact figure.",
+  demoButton: "Try 1-Click Demo: $120K duties → $123,044 recovery",
   principalLabel: "Total IEEPA duties paid (USD)",
   dateLabel: "Last tariff payment",
   rateLabel: "Interest rate (%/yr)",

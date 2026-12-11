@@ -19,6 +19,7 @@ export default {
     hint: "CSV or TSV, one purchase per line. QuickBooks, Stripe, Xero and most bank exports work as-is.",
   },
   loadSample: "No data handy? Load a realistic sample",
+  runSampleNow: "Try 1-Click Sample Importer CSV ($123K IEEPA + Settlements)",
   privacyNote: "We store aggregate scan stats only — never your rows.",
   preview: {
     usableRowsLabel: "usable rows",
@@ -41,6 +42,9 @@ export default {
     sampleLoadedTitle: "Sample data loaded",
     sampleLoadedBody:
       "14 rows from a fictional mid-size food distributor & importer.",
+    demoTitle: "Demo scan complete",
+    demoBody:
+      "Anonymized importer rows matched in your browser — IEEPA refunds, settlements and drawback, zero uploads.",
   },
   errors: {
     noUsableRows:

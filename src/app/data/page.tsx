@@ -5,15 +5,16 @@ import { PROGRAMS } from "@/lib/programs-data";
 import { FRESHNESS_DAYS, globalStats, PACKAGES } from "@/lib/rights-packages";
 
 /**
- * /data — open data: downloads, the schema, licenses and the read-only
- * API. The changelog is rendered from the history embedded in the data
- * files (updatedNote + lastChecked per program).
+ * /data — the Public Directory Index: downloads, the schema, licenses
+ * and the read-only directory API. The changelog is rendered from the
+ * history embedded in the data files (updatedNote + lastChecked per
+ * program). The commercial engine behind it is described on /business.
  */
 
 export const metadata: Metadata = {
-  title: "Open data",
+  title: "Open data — Public Directory Index",
   description:
-    "Download every rights package as JSON or CSV, read the schema, the per-source license table and the read-only API. No key required for individuals.",
+    "Download the Public Directory Index as JSON or CSV — program names, countries, summaries and official links under CC BY 4.0. The commercial engine (full rules, claim packets, bulk matching, webhooks) is available via API keys on /business.",
   alternates: { canonical: "/data" },
 };
 
@@ -125,7 +126,7 @@ export default function DataPage() {
                 ["package_id", "yes", "country-domain-quarter of the last check"],
                 ["country / domain / language", "yes", "the bundle this package covers"],
                 ["openfisca", "yes", "compatibility flag + variable prefix"],
-                ["verifier", "sign-off", "named local verifier — null means PENDING"],
+                ["verifier", "optional", "named local verifier sign-off, added on top of the source-verified records"],
                 ["valid_until", "yes", "expiry; expired packages auto-hide"],
                 ["programs[].source", "yes", "url + checked_at + check status"],
                 ["programs[].amount", "no", "display string; numeric value when verified"],
@@ -215,18 +216,20 @@ export default function DataPage() {
 
       {/* API */}
       <section id="api" className="mt-14 scroll-mt-24">
-        <h2 className="text-xl font-bold text-zinc-50">API (read-only)</h2>
+        <h2 className="text-xl font-bold text-zinc-50">
+          Directory Index API (read-only)
+        </h2>
         <div className="panel-black mt-5 space-y-3 rounded-2xl p-5 font-mono text-xs leading-relaxed text-zinc-300">
           <p>
             <span className="text-cf-cyan">GET</span> /api/open-data/packages
             <span className="text-zinc-500">
               {" "}
-              — full facts.json dataset (filters: country, domain)
+              — directory packages in facts.json format (filters: country, domain)
             </span>
           </p>
           <p>
             <span className="text-cf-cyan">GET</span> /api/open-data/csv
-            <span className="text-zinc-500"> — one row per program</span>
+            <span className="text-zinc-500"> — the directory as CSV, one row per program</span>
           </p>
           <p>
             <span className="text-cf-cyan">GET</span> /api/open-data/schema
@@ -234,9 +237,11 @@ export default function DataPage() {
           </p>
         </div>
         <p className="mt-3 text-sm text-zinc-400">
-          No key required for individuals and non-profits. Rate limits:
-          fair use — responses are cached for an hour; institutional SLAs
-          and bulk feeds are covered on{" "}
+          No key required — this is the lightweight Public Directory Index
+          (names, countries, summaries, official links). Responses are
+          cached for an hour. The commercial engine — full eligibility
+          rules, filing steps, claim packets, bulk IEEPA matching and
+          rule-change webhooks — runs behind API keys:{" "}
           <Link href="/business" className="text-cf-cyan hover:underline">
             /business
           </Link>

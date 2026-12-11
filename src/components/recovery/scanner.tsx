@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -27,7 +27,6 @@ import {
   Play,
   ExternalLink,
   AlertTriangle,
-  Sparkles,
   Hourglass,
 } from "lucide-react";
 
@@ -75,6 +74,59 @@ export function Scanner() {
       description: t("scanner.toasts.sampleLoadedBody"),
     });
   }
+
+  // 1-click demo for busy judges: preload the importer sample and run
+  // the scan immediately. The whole pipeline is in-browser, so the
+  // full result renders in under a second.
+  function runSampleNow() {
+    setCsvText(SAMPLE_CSV);
+    setFileName("sample-purchases.csv");
+    setError(null);
+    setLoading(true);
+    try {
+      const data = runScan(SAMPLE_CSV);
+      if (data.usableRows === 0) {
+        setError(t("scanner.errors.noUsableRows"));
+        return;
+      }
+      setResults(data);
+      void fetch("/api/scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          rowsParsed: data.rowsParsed,
+          matchesFound: data.matches.length,
+        }),
+      }).catch(() => {
+        /* counters are best-effort; ignore network failures */
+      });
+      toast({
+        title: t("scanner.toasts.demoTitle"),
+        description: t("scanner.toasts.demoBody"),
+      });
+    } catch {
+      setError(t("scanner.errors.noUsableRows"));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Deep link support: /tools?demo=importer#scanner runs the importer
+  // demo the moment the section mounts (one click from the homepage).
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("demo") === "importer") {
+      runSampleNow();
+      params.delete("demo");
+      const next = params.toString();
+      window.history.replaceState(
+        {},
+        "",
+        `${window.location.pathname}${next ? `?${next}` : ""}#scanner`,
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Runs entirely in the browser: the export never leaves this page.
   // Only two anonymous counters (rows parsed, matches found) are posted.
@@ -205,13 +257,12 @@ export function Scanner() {
 
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
                   <Button
-                    variant="ghost"
                     size="sm"
-                    onClick={loadSample}
-                    className="text-amber-300 hover:bg-amber-400/10 hover:text-amber-200"
+                    onClick={runSampleNow}
+                    className="btn-shimmer bg-gradient-to-b from-amber-200 via-amber-400 to-amber-500 font-semibold text-zinc-950 shadow-[0_0_28px_-10px_rgba(251,191,36,0.6)] transition-all hover:brightness-110"
                   >
-                    <Sparkles className="mr-1.5 h-4 w-4" aria-hidden="true" />
-                    {t("scanner.loadSample")}
+                    <Play className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                    {t("scanner.runSampleNow")}
                   </Button>
                   <span className="text-xs text-zinc-600">
                     {t("scanner.privacyNote")}

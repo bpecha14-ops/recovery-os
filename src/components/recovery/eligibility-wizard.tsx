@@ -36,6 +36,7 @@ import {
   CircleHelp,
   Copy,
   Lock,
+  PlayCircle,
   Printer,
   RotateCcw,
   Sparkles,
@@ -145,21 +146,47 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
   // setState calls run once on mount (URL-driven), not in render, so
   // no cascading renders.
   useEffect(() => {
-    const pid = new URLSearchParams(window.location.search).get("program");
-    if (!pid) return;
-    const p = getProgram(pid);
-    if (!p) return;
-    const region = REGIONS.find((r) => r.countries.includes(p.country))?.code;
-    // URL-driven one-shot prefill on mount — no cascade risk.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setProfile((prev) => ({
-      ...prev,
-      region: region ?? prev.region,
-      country: p.country,
-    }));
-    setStarted(true);
-    setStep(2);
-    document.getElementById("eligibility")?.scrollIntoView({ behavior: "smooth" });
+    const params = new URLSearchParams(window.location.search);
+    const pid = params.get("program");
+    if (pid) {
+      const p = getProgram(pid);
+      if (p) {
+        const region = REGIONS.find((r) => r.countries.includes(p.country))?.code;
+        // URL-driven one-shot prefill on mount — no cascade risk.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setProfile((prev) => ({
+          ...prev,
+          region: region ?? prev.region,
+          country: p.country,
+        }));
+        setStarted(true);
+        setStep(2);
+        document.getElementById("eligibility")?.scrollIntoView({ behavior: "smooth" });
+      }
+      return;
+    }
+    // /tools?demo=personal — the 1-click personal audit from the
+    // homepage: a fully anonymized demo profile lands straight on the
+    // results screen, computed in the visitor's browser.
+    if (params.get("demo") === "personal") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setProfile({
+        region: "US",
+        country: "United States",
+        categories: [],
+        age: 41,
+        residency: "citizen",
+        income: "low",
+        household: "children",
+        employment: "employed",
+        situations: ["parent"],
+        housing: "renter",
+      });
+      setStarted(true);
+      setStep(9);
+      document.getElementById("eligibility")?.scrollIntoView({ behavior: "smooth" });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Copy summary — plain text, no personal data (there is none).
@@ -237,6 +264,30 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
               >
                 <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
                 {t("civic.wizard.start")}
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="h-11 border-cf-teal/40 bg-cf-teal/10 px-6 text-sm font-medium text-cf-teal transition-colors hover:bg-cf-teal/20 hover:text-white"
+                onClick={() => {
+                  setProfile({
+                    region: "US",
+                    country: "United States",
+                    categories: [],
+                    age: 41,
+                    residency: "citizen",
+                    income: "low",
+                    household: "children",
+                    employment: "employed",
+                    situations: ["parent"],
+                    housing: "renter",
+                  });
+                  setStarted(true);
+                  setStep(9);
+                }}
+              >
+                <PlayCircle className="mr-2 h-4 w-4" aria-hidden="true" />
+                {t("civic.wizard.demoButton")}
               </Button>
               <span className="flex items-center gap-1.5 text-xs text-zinc-500">
                 <Lock className="h-3.5 w-3.5 text-cf-teal/80" aria-hidden="true" />

@@ -8,16 +8,18 @@ import { useToast } from "@/hooks/use-toast";
 import { CheckCircle2, Loader2 } from "lucide-react";
 
 /**
- * API access request form. No backend write path is published for this
- * yet, so the form is honest about what it does: it composes a
- * structured request to access@civicclaim.tech in the visitor's own
- * mail client — nothing is sent anywhere by the site itself.
+ * API access / pilot request form. Posts straight to /api/waitlist, which
+ * persists the lead as a WaitlistEntry in the database (server-side,
+ * validated, deduplicated by email) and logs an anonymous conversion
+ * counter. A mailto fallback line stays for people who prefer email.
  */
 
 const ORG_TYPES = [
-  "Bank / fintech",
+  "Importer / SMB (Recovery Pro)",
+  "Bank / fintech (Enterprise API)",
   "Employer / HR platform",
   "Benefits administrator / insurer",
+  "Customs broker",
   "Legal aid, library or social service",
   "Research / journalism",
   "Government agency",
@@ -32,39 +34,46 @@ export function AccessRequestForm() {
   const [email, setEmail] = useState("");
   const [type, setType] = useState<string>("");
   const [useCase, setUseCase] = useState("");
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-  const [opening, setOpening] = useState(false);
   const { toast } = useToast();
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !org.trim() || !email.trim() || !type) {
+    if (!name.trim() || !org.trim() || !email.includes("@") || !type) {
       toast({
         title: "A few fields are missing",
         description: "Name, organization, work email and organization type are needed.",
       });
       return;
     }
-    setOpening(true);
-    const subject = `API access request — ${org.trim()}`;
-    const body = [
-      `Name: ${name.trim()}`,
-      `Organization: ${org.trim()}`,
-      `Work email: ${email.trim()}`,
-      `Organization type: ${type}`,
-      "",
-      "Use case (what you would build, expected volume):",
-      useCase.trim() || "(not specified)",
-    ].join("\n");
-    // Open the visitor's own mail client with the request — the site
-    // itself does not transmit or store anything.
-    window.location.href = `mailto:${ACCESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-    setOpening(false);
-    toast({
-      title: "Your mail client should open now",
-      description: `The request is pre-filled for ${ACCESS_EMAIL} — press send there.`,
-    });
+    setSending(true);
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          company: `${name.trim()} · ${org.trim()}`,
+          volume: type,
+          channels: useCase.trim() || undefined,
+          source: "business-api-request",
+        }),
+      });
+      if (!res.ok) throw new Error("failed");
+      setSent(true);
+      toast({
+        title: "Request received",
+        description: "We will be in touch within 2 business days.",
+      });
+    } catch {
+      toast({
+        title: "Something went wrong",
+        description: `Please try again, or email ${ACCESS_EMAIL} directly.`,
+      });
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -86,7 +95,7 @@ export function AccessRequestForm() {
             id="ar-org"
             value={org}
             onChange={(e) => setOrg(e.target.value)}
-            placeholder="Example Bank / Example Legal Aid"
+            placeholder="Example Bank / Example Import Co."
             autoComplete="organization"
           />
         </div>
@@ -102,7 +111,7 @@ export function AccessRequestForm() {
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="ar-type">Organization type</Label>
+          <Label htmlFor="ar-type">Plan / organization type</Label>
           <select
             id="ar-type"
             value={type}
@@ -121,36 +130,35 @@ export function AccessRequestForm() {
         </div>
       </div>
       <div className="mt-4 space-y-1.5">
-        <Label htmlFor="ar-case">What would you build? (use case, expected volume)</Label>
+        <Label htmlFor="ar-case">What would you build or recover? (use case, expected volume)</Label>
         <textarea
           id="ar-case"
           value={useCase}
           onChange={(e) => setUseCase(e.target.value)}
           rows={4}
-          placeholder="E.g. embed the program finder in our customer app; ~50k lookups/month across US and CA markets."
+          placeholder="E.g. bulk-scan 3 years of ACE statements for IEEPA refunds; or embed the eligibility engine in our customer app (~50k lookups/month)."
           className="w-full rounded-md border border-cf-line bg-cf-base p-3 text-sm text-zinc-100 outline-none focus:border-cf-cyan/60"
         />
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <Button type="submit" disabled={opening}>
-          {opening ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-          {sent ? "Open mail client again" : "Request access"}
+        <Button type="submit" disabled={sending}>
+          {sending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+          {sent ? "Request API key" : "Request API key / book a pilot"}
         </Button>
         {sent ? (
-          <span className="inline-flex items-center gap-1.5 text-xs text-cf-cyan">
+          <span className="inline-flex items-center gap-1.5 text-xs text-cf-teal">
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Request prepared — finish it in your mail client
+            Request received — we reply within 2 business days
           </span>
         ) : (
           <span className="text-xs text-zinc-500">
-            Opens your mail client — nothing is sent or stored by this site
+            Stored securely; used only to answer your request — never sold.
           </span>
         )}
       </div>
       <p className="mt-4 font-mono text-[11px] leading-relaxed text-zinc-600">
-        Or email us directly: {ACCESS_EMAIL} — we reply within 5 working
-        days. Tell us the same five things: name, organization, email,
-        type, use case.
+        Prefer email? {ACCESS_EMAIL} — tell us the same five things: name,
+        organization, email, plan, use case.
       </p>
     </form>
   );

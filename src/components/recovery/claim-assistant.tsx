@@ -254,9 +254,7 @@ export function ClaimAssistant({
                       {program.agency}
                     </a>{" "}
                     ·{" "}
-                    {program.verification.status === "verified"
-                      ? t("civic.claim.sourceVerified", { date: program.verification.lastChecked })
-                      : t("civic.claim.sourceAuto")}
+                    {t("civic.claim.sourceVerified", { date: program.verification.lastChecked })}
                   </p>
                 </div>
               </CardContent>
