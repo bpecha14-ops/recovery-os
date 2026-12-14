@@ -10,7 +10,18 @@ Branch: `fix/civicclaim-full-bugbash` · Live site: https://civicclaim.tech · R
 | 1 | Security, serverless Prisma/SQLite, privacy | ✅ done (B1–B4, B11, C1–C3) |
 | 2 | Rule engine & data integrity + Vitest suite | ✅ done (79/79 tests; C4–C8 fixed; dynamic counts) |
 | 3 | Frontend, routing, copy, licenses, UX | ✅ done (C9–C11 fixed; browser-verified) |
-| 4 | Final sweep, e2e, merge & deploy | 🔎 in progress |
+| 4 | Final sweep, e2e, merge & deploy | ✅ done (merged `c35aacc` → main → Vercel; production verified 2026-12-14) |
+
+## Status: COMPLETE — all four phases finished, tested, verified, deployed
+
+Final production verification (https://civicclaim.tech, 2026-12-14):
+all 21 routes HTTP 200 · 0 × RecoveryOS in served HTML · llms.txt/llms-full
+carry the corrected "65 official sources" + precise pension wording ·
+Israel program pages serve https BTL links · waitlist validation live ·
+`$120,000 → $123,044` IEEPA demo intact. Local gates at merge time:
+`tsc` 0 errors · `lint` 0 problems · **79/79 tests** · build 99/99 ·
+zero hydration warnings · no 375px overflow · wizard Start/Continue/
+Back/Start-over and both 1-click demos verified in a real browser.
 | 3 | Frontend, routing, copy, licenses, UX | ⬜ pending |
 | 4 | Final sweep, e2e, merge, deploy | ⬜ pending |
 

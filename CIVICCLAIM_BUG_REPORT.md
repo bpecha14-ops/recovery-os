@@ -107,4 +107,31 @@ New Vitest suite (`npm test`): 7 files, 79 tests — data integrity (Zod), rule-
 
 `tsc --noEmit` **0** · `npm run lint` **0 problems** · `npm test` **79/79** · `npm run build` **OK (99/99)**
 
-## Phase 4 — final sweep, e2e & deploy (pending)
+## Phase 4 — final sweep, e2e & deploy (COMPLETE)
+
+| # | Sev | Check | Result |
+| --- | --- | --- | --- |
+| — | 🟢 | `TODO`/`FIXME`/`XXX`/`HACK` in `src/` | **0 hits** |
+| — | 🟢 | `console.log` in `src/` | **0 hits** (intentional graceful `console.error` degradations in API routes only) |
+| — | 🟢 | Stripe (payment SDK) | **absent** (mentions are a CSS-design comment and CSV-export format names) |
+| — | 🟢 | hardcoded secrets / `.env` / logs in git | **0** (strict pattern scan over tracked files; `.gitignore` covers `.env*`, `db/*.db*`, `.git-creds`, `.vercel-token`) |
+| — | 🟢 | `href="#"`, dead buttons | **0** (link-audit: 27 hrefs, all resolve) |
+| — | 🟢 | stale "RecoveryOS" in live copy | **0** (only explicitly-labeled heritage notes + README repo-name title) |
+
+### E2E verification (local, fresh production build)
+
+- `npx tsc --noEmit` → 0 errors · `npm run lint` → 0 problems · `npm test` → **79/79** · `npm run build` → 99/99 pages
+- `npm run start` (standalone): all 21 routes **HTTP 200**; API smoke: waitlist validation 400 on bad email, scan counter `{"ok":true}`, events sink 204; **zero server errors** (no Prisma/SQLite failures, EROFS impossible — DB resolves to `/tmp` on serverless and degrades gracefully)
+
+### Deploy & production verification
+
+- Branch `fix/civicclaim-full-bugbash` merged into `main` (merge commit `c35aacc`, non-force) and pushed — Vercel auto-deployed **https://civicclaim.tech**.
+- Live checks (2026-12-14): all 21 prod routes HTTP 200 · 0 × RecoveryOS in served HTML · llms.txt + llms-full carry "65 official sources" (was 66) · pension sentence matches the data (11/10/2/61) · Israel program pages serve https BTL links · `/api/waitlist` validates live · sitemap/robots OK.
+- Non-coder summary delivered: `CIVICCLAIM_DEPLOY_STEPS_RU.md`.
+
+## FINAL TALLY
+
+- **20 defects found and fixed** (A1–A6, B1–B4, B7, B9, B11, C1–C11 — B5/B6/B8 covered by the counts/licensing work, B10 by the dead-code purge)
+- **79 regression tests added** where zero existed before
+- **All verification gates green** at every phase checkpoint
+- **Live site verified on all routes after deploy**
