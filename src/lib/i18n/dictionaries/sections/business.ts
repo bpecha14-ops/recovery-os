@@ -1,4 +1,4 @@
-export default {
+const businessDict = {
   hero: {
     backHome: "Back to the overview",
     pill: "Business & partners",
@@ -20,3 +20,5 @@ export default {
     button: "Open the business layer",
   },
 };
+
+export default businessDict;

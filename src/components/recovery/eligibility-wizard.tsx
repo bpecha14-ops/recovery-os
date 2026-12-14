@@ -142,18 +142,23 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
   const [profile, setProfile] = useState<Profile>(emptyProfile);
 
   // Prefill from /tools?program=<id> — the "Check in the wizard" CTA on
-  // program pages lands here with the country already selected. The
-  // setState calls run once on mount (URL-driven), not in render, so
-  // no cascading renders.
+  // program pages lands here with the country already selected — or from
+  // /tools?demo=personal (the 1-click personal audit from the homepage).
+  // Both are one-shot URL-driven prefills: the whole setState batch is
+  // deferred one frame (requestAnimationFrame) so it never runs
+  // synchronously inside the effect body — no cascading renders, and the
+  // smooth scroll lands after first paint.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const pid = params.get("program");
-    if (pid) {
-      const p = getProgram(pid);
-      if (p) {
+    const demo = params.get("demo");
+    if (!pid && demo !== "personal") return;
+
+    const id = requestAnimationFrame(() => {
+      if (pid) {
+        const p = getProgram(pid);
+        if (!p) return;
         const region = REGIONS.find((r) => r.countries.includes(p.country))?.code;
-        // URL-driven one-shot prefill on mount — no cascade risk.
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setProfile((prev) => ({
           ...prev,
           region: region ?? prev.region,
@@ -161,32 +166,27 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
         }));
         setStarted(true);
         setStep(2);
-        document.getElementById("eligibility")?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        // A fully anonymized demo profile lands straight on the results
+        // screen, computed in the visitor's browser.
+        setProfile({
+          region: "US",
+          country: "United States",
+          categories: [],
+          age: 41,
+          residency: "citizen",
+          income: "low",
+          household: "children",
+          employment: "employed",
+          situations: ["parent"],
+          housing: "renter",
+        });
+        setStarted(true);
+        setStep(9);
       }
-      return;
-    }
-    // /tools?demo=personal — the 1-click personal audit from the
-    // homepage: a fully anonymized demo profile lands straight on the
-    // results screen, computed in the visitor's browser.
-    if (params.get("demo") === "personal") {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setProfile({
-        region: "US",
-        country: "United States",
-        categories: [],
-        age: 41,
-        residency: "citizen",
-        income: "low",
-        household: "children",
-        employment: "employed",
-        situations: ["parent"],
-        housing: "renter",
-      });
-      setStarted(true);
-      setStep(9);
       document.getElementById("eligibility")?.scrollIntoView({ behavior: "smooth" });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   // Copy summary — plain text, no personal data (there is none).

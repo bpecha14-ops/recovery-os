@@ -1,4 +1,4 @@
-export default {
+const faqDict = {
   eyebrow: "FAQ",
   heading: "Fair questions, straight answers.",
   items: [
@@ -44,3 +44,5 @@ export default {
     },
   ],
 };
+
+export default faqDict;

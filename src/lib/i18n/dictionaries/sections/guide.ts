@@ -1,4 +1,4 @@
-export default {
+const guideDict = {
   welcome:
     "Welcome! I'm ARIA — I roam this site and drop tips as you scroll. Click me anytime to chat with our AI assistant.",
   dismiss: "Dismiss tip",
@@ -85,3 +85,5 @@ export default {
     waitlist: "What do I get by joining the partner list?",
   },
 };
+
+export default guideDict;

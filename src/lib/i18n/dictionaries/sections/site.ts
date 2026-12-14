@@ -4,7 +4,7 @@
  * locales fall back per-key (machine translations are labeled in the
  * footer).
  */
-export default {
+const siteDict = {
   header: {
     nav: ["Programs", "Coverage", "Method", "Data", "About"],
     cta: "Check what I'm owed",
@@ -154,3 +154,5 @@ export default {
     prefill: "Answer a few questions about yourself — only what the rules need.",
   },
 };
+
+export default siteDict;

@@ -1,4 +1,4 @@
-export default {
+const howDict = {
   eyebrow: "How it works",
   headingA: "Stop hunting through",
   headingGold: "hundreds of sites",
@@ -20,3 +20,5 @@ export default {
     },
   ],
 };
+
+export default howDict;

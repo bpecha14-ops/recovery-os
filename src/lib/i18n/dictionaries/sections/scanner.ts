@@ -1,4 +1,4 @@
-export default {
+const scannerDict = {
   eyebrow: "Free scanner",
   headingA: "Point us at your purchases.",
   headingGold: "We'll find the money.",
@@ -81,3 +81,5 @@ export default {
   disclaimer:
     "Estimates are modeling aids, not guarantees or legal advice. Payouts depend on claim quality, evidence and the total claims each fund receives. You can always file directly with the official administrator — links provided on every fund.",
 };
+
+export default scannerDict;

@@ -1,4 +1,4 @@
-export default {
+const claimDict = {
   title: "Claim with RecoveryOS",
   titleDone: "Claim pack requested",
   descriptionDone:
@@ -29,3 +29,5 @@ export default {
   errorTitle: "Something went wrong",
   errorBody: "Please try again in a moment.",
 };
+
+export default claimDict;

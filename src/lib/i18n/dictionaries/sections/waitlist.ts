@@ -1,4 +1,4 @@
-export default {
+const waitlistDict = {
   eyebrow: "Partner & sponsor list",
   headingA: "Fund a country. Fund a",
   headingGold: "public good.",
@@ -35,3 +35,5 @@ export default {
   errorToastTitle: "Something went wrong",
   errorToastDescription: "Please try again in a moment.",
 };
+
+export default waitlistDict;

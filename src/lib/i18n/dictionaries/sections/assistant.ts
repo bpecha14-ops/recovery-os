@@ -1,4 +1,4 @@
-export default {
+const assistantDict = {
   openChat: "Open ARIA AI chat",
   closeChat: "Close ARIA chat",
   chatDialog: "ARIA AI assistant chat",
@@ -19,3 +19,5 @@ export default {
     "Что такое невостребованные деньги?",
   ],
 };
+
+export default assistantDict;

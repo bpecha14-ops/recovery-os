@@ -1,4 +1,4 @@
-export default {
+const channelsDict = {
   eyebrow: "Channels",
   headingA: "One engine, every channel where",
   headingGold: "business money gets stuck.",
@@ -65,3 +65,5 @@ export default {
     "Turkey funds $71.5M+ — deadline tracked",
   ],
 };
+
+export default channelsDict;

@@ -1,4 +1,4 @@
-export default {
+const toolsDict = {
   hero: {
     pill: "All forms · free · anonymous",
     titleA: "The ",
@@ -53,3 +53,5 @@ export default {
     },
   },
 };
+
+export default toolsDict;

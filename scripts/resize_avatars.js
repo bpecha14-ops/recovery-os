@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-require-imports */
+ 
 // Resize AI avatars for web use: 288x288 PNG (displayed at 48-64px, 2x-3x DPR)
 const sharp = require("sharp");
 

@@ -1,4 +1,4 @@
-export default {
+const ieepaDict = {
   eyebrow: "Channel spotlight — IEEPA",
   heading: "The Supreme Court struck the tariffs down. Now the money has to come back.",
   lead: "On February 20, 2026, the Court ruled 6–3 that IEEPA tariffs were unlawful ({case}). Roughly {totalRefunds} paid by {importers} importers across {entries} entries must be returned with interest, through CBP's CAPE portal — deadlines run into {deadlines}.",
@@ -23,3 +23,5 @@ export default {
   ctaButton: "Prepare my CAPE claim",
   disclaimer: "Covers IEEPA-based duties only (China / Canada / Mexico routes). Section 232/301 duties are unaffected by the ruling.",
 };
+
+export default ieepaDict;

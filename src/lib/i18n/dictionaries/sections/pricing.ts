@@ -1,4 +1,4 @@
-export default {
+const pricingDict = {
   eyebrow: "Pricing",
   headingA: "Free for people. A fee only when",
   headingGold: "money moves.",
@@ -47,3 +47,5 @@ export default {
     },
   ],
 };
+
+export default pricingDict;

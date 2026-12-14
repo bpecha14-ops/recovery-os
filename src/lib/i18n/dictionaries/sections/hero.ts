@@ -1,4 +1,4 @@
-export default {
+const heroDict = {
   pill: "Free global navigator of people's rights and money",
   titleA: "The world owes you ",
   titleGold: "money",
@@ -34,3 +34,5 @@ export default {
     "South Africa — R88.5B",
   ],
 };
+
+export default heroDict;
