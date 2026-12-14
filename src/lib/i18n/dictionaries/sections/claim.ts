@@ -1,5 +1,5 @@
 const claimDict = {
-  title: "Claim with RecoveryOS",
+  title: "Claim with CivicClaim",
   titleDone: "Claim pack requested",
   descriptionDone:
     "Check your inbox — we only ask for the documents the administrator actually requires.",

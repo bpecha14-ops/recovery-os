@@ -1,4 +1,4 @@
-// RecoveryOS — recovery channel data layer.
+// CivicClaim (heritage codebase name: RecoveryOS) — recovery channel data layer.
 // Every settlement below is a real, publicly filed case. Facts verified Oct 2026.
 // Deadlines and windows must be re-verified against official administrator sites
 // before any claim is filed (the product's core job is exactly that tracking).

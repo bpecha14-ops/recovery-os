@@ -61,7 +61,7 @@ const scannerDict = {
       "Includes IEEPA tariff refunds of {low}–{high} (duties back + statutory interest, before filing costs).",
     missedClosed:
       "You also missed {low}–{high} in claims that already closed. Monitoring makes sure that never happens again.",
-    claimCta: "Claim with RecoveryOS",
+    claimCta: "Claim with CivicClaim",
     scanAnother: "Scan another file",
   },
   match: {
@@ -74,7 +74,7 @@ const scannerDict = {
     estimatedRecovery: "Estimated recovery",
     whoCanClaimLabel: "Who can claim: ",
     evidenceLabel: "Evidence: ",
-    claimCta: "Claim with RecoveryOS",
+    claimCta: "Claim with CivicClaim",
     closedCta: "Closed — join watchlist",
     officialSite: "Official site",
   },

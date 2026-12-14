@@ -17,7 +17,7 @@ const toolsDict = {
     lead: "This page stays a fast, quiet overview. All interactive forms — from the anonymous eligibility check to the tariff refund calculator — moved to a dedicated toolkit page. Same design, same data, one clear place to act.",
     citizenTitle: "For people — free forever",
     citizenNote: "Anonymous · no sign-up · nothing uploaded",
-    businessTitle: "For business — the RecoveryOS layer",
+    businessTitle: "For business — the CivicClaim layer",
     businessNote: "Purchase scanning · settlement funds · tariff refunds",
     open: "Open the form",
     freeBadge: "Free",

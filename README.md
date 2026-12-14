@@ -58,14 +58,28 @@ class-action settlements.
 ## Quick start
 
 ```bash
-bun install
+bun install                 # or: npm install
 cp .env.example .env        # or create .env with DATABASE_URL
 npx prisma db push          # creates the SQLite database
-bun run dev                 # http://localhost:3000
+bun run dev                 # http://localhost:3000 (or: npm run dev:next)
 ```
 
 Environment: `DATABASE_URL` (SQLite by default, any Prisma-supported
 database in production).
+
+## Tests
+
+```bash
+npm test                    # Vitest — 79 tests
+```
+
+The suite enforces the project's core promises: every program record
+passes a strict schema ("no source — no result": official https source,
+verified status, real check date, concrete next steps), the World Library
+is sanctions-clean with ISO-correct flags, the eligibility engine's
+boundaries are deterministic, the scan engine's math (including the
+$120,000 → $123,044 IEEPA demo) is pinned, and every count shown in
+shipped copy equals the live data layer.
 
 ## Privacy — read this first
 
@@ -108,7 +122,8 @@ that drives the library UI, the search API and all headline statistics.
 ## License
 
 - **Code** — MIT (see [LICENSE](./LICENSE)).
-- **Compiled registry & metadata** — CC BY 4.0: attribution to CivicClaim,
-  link to the source package. Quoted official texts remain under their
-  sources' terms; program rules belong to the responsible agencies.
+- **Compiled registry & metadata** — CC BY 4.0 (see
+  [DATA_LICENSE](./DATA_LICENSE)): attribution to CivicClaim, link to the
+  source package. Quoted official texts remain under their sources' terms;
+  program rules belong to the responsible agencies.
 - **The civicclaim.tech name and brand** — not covered by either license.

@@ -86,4 +86,25 @@ New Vitest suite (`npm test`): 7 files, 79 tests — data integrity (Zod), rule-
 
 `tsc --noEmit` **0** · `npm run lint` **0 problems** · `npm test` **79/79** · `npm run build` **OK (99/99 pages)** · secret scan **0 hits**
 
-## Phase 3 — frontend / routing / copy / licenses (pending)
+## Phase 3 — frontend / routing / copy / licenses (COMPLETE)
+
+| # | Sev | Location | Defect | Status |
+| --- | --- | --- | --- | --- |
+| C9 | 🟡 | `src/components/recovery/` (13 files) | Dead code from the pre-redesign UI: header, footer, hero, how-it-works, faq, pricing, channels, coverage, sponsorship, data-engine, business-cta, business-hero, tools-hub — 0 importers; the live design uses the `civic/*` layer | FIXED — deleted (in git history) |
+| C10 | 🟡 | `recovery/header.tsx:42` | Logo link `href="#"` with aria-label "home" — dead button (inside the dead header) | FIXED — removed with C9 |
+| C11 | 🔵 | i18n dictionaries (8 strings) + 4 file headers | Stale brand: "RecoveryOS" in live UI copy — button "Claim with RecoveryOS" (×3), footer lead, business page lead, waitlist label, FAQ answer, tools section title | FIXED — all → "CivicClaim"; remaining "RecoveryOS" mentions are explicitly labeled heritage (ai-chat prompt, README title = repo name) |
+
+### Phase 3 audit — verified clean (browser, production build, 375px viewport)
+
+- **Links**: link-audit script (`scripts/link-audit.ts`) — 27 distinct internal hrefs, all resolve to real routes/public files; zero `href="#"`, zero 404s; `/business` form posts to the validated `/api/waitlist` (no Stripe anywhere).
+- **Sitemap/robots**: `sitemap.ts` = 11 static routes + one URL per program (matches `generateStaticParams`), canonical `SITE_URL` (civicclaim.tech); `robots.txt` explicitly allows search + AI crawlers with sitemap pointer.
+- **Hydration**: full browser session over `/`, `/tools`, `/business`, `/privacy`, `/coverage`, `/data` — **zero console messages, zero page errors** (no hydration mismatch warnings).
+- **Mobile 375px**: no horizontal overflow on any checked page (`scrollWidth === clientWidth`).
+- **Wizard flow (live browser run)**: Start → country select → Continue → Back → Continue → **Start over resets to the intro screen**; the `?demo=personal` deep-link lands on results (8 match cards), `?demo=importer#scanner` auto-runs the sample scan ("14 rows analyzed, $47,328–$51,347, 9 channels").
+- **Licenses**: root `LICENSE` (MIT) existed and is committed; created `DATA_LICENSE` (CC BY 4.0 — covers the registry, world-registry, settlement data, Directory Index API/CSV); README now links both and documents `npm test`.
+
+### Phase 3 gates
+
+`tsc --noEmit` **0** · `npm run lint` **0 problems** · `npm test` **79/79** · `npm run build` **OK (99/99)**
+
+## Phase 4 — final sweep, e2e & deploy (pending)

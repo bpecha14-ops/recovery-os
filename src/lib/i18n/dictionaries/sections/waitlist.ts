@@ -22,7 +22,7 @@ const waitlistDict = {
     "NGO & community tools (free)",
     "Institutional API & alerts",
     "Country or category sponsorship",
-    "Business money recovery (RecoveryOS)",
+    "Business money recovery (CivicClaim)",
   ],
   submitLabel: "Join the partner list",
   savingLabel: "Saving…",

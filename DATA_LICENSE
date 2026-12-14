@@ -1,0 +1,40 @@
+DATA LICENSE — Creative Commons Attribution 4.0 International (CC BY 4.0)
+===========================================================================
+
+The CivicClaim compiled registry and metadata — the program catalog
+(src/lib/programs-data.ts), the World Library of unclaimed-money registries
+(src/lib/world-registry.ts), the data-source registry (src/lib/data-sources.ts),
+the settlement definitions (src/lib/recovery-data.ts) and everything served
+through the Public Directory Index API and CSV downloads (/api/open-data/*) —
+is licensed under Creative Commons Attribution 4.0 International.
+
+    https://creativecommons.org/licenses/by/4.0/
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format for
+    any purpose, even commercially.
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+  - Attribution — you must give appropriate credit, provide a link to the
+    license, and indicate if changes were made.
+  - No additional restrictions — you may not apply legal terms or
+    technological measures that legally restrict others from doing anything
+    the license permits.
+
+Suggested attribution:
+    "CivicClaim — compiled registry of official unclaimed-money and benefit
+    programs (civicclaim.tech), CC BY 4.0" with a link to
+    https://civicclaim.tech and to the license above.
+
+Notices and boundaries:
+  - Quoted official texts (statutes, program pages, regulator statements)
+    remain under their sources' terms and are cited with their origin.
+  - Program rules and eligibility decisions belong to the responsible
+    government agencies, not to CivicClaim.
+  - The CivicClaim name, logo and brand are not covered by this license
+    (see the README).
+  - The application source code is licensed separately under the MIT
+    License (see LICENSE).

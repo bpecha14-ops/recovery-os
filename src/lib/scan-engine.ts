@@ -1,4 +1,4 @@
-// RecoveryOS scan engine — isomorphic (runs on server & client, no node APIs).
+// CivicClaim scan engine (heritage codebase name: RecoveryOS) — isomorphic (runs on server & client, no node APIs).
 // Parses a purchases export (CSV / TSV), matches rows against every recovery
 // channel in recovery-data.ts and produces conservative estimates.
 
