@@ -1,6 +1,6 @@
 "use client";
 
-// RecoveryOS — shared visual effects ("Golden Stream" design system).
+// CivicClaim (heritage codebase name: RecoveryOS) — shared visual effects ("Golden Stream" design system).
 // Physics-based motion DNA from Linear / Lusion, applied with restraint.
 
 import { AnimatePresence, motion, useSpring, useTransform } from "framer-motion";

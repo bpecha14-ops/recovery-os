@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// RecoveryOS — The World Library
+// CivicClaim (heritage codebase name: RecoveryOS) — The World Library
 // A living registry of official unclaimed-money databases, market by market.
 //
 // Every entry points to an official / government-backed service.
@@ -166,14 +166,14 @@ export const WORLD_COUNTRIES: CountryEntry[] = [
       },
       {
         id: "us-class",
-        title: "Class action funds",
-        operator: "Court-appointed administrators",
-        url: "#settlements",
+        title: "Class action & redress funds",
+        operator: "FTC / court-appointed administrators",
+        url: "https://www.ftc.gov/refunds",
         amount: "$100M+ open",
         type: "court",
         access: "online",
         minutes: "varies",
-        note: "Pork ($117M), turkey ($71.5M+), tuna and dozens more — household buyers qualify too.",
+        note: "FTC redress programs plus court-administered antitrust funds — pork ($117M), turkey ($71.5M+), tuna and dozens more.",
       },
     ],
   },

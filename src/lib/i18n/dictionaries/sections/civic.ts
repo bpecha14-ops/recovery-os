@@ -1,4 +1,4 @@
-export default {
+const civicDict = {
   coverage: {
     eyebrow: "Live coverage",
     headingA: "One engine, ",
@@ -197,3 +197,5 @@ export default {
     ],
   },
 };
+
+export default civicDict;

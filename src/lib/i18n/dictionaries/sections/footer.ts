@@ -1,6 +1,6 @@
-export default {
+const footerDict = {
   about:
-    "The free global navigator of people's rights and money: official benefits, compensations, tax credits and unclaimed property across 28 countries — from the US, Canada, Europe and Australia to the Middle East, Asia and Africa — with an anonymous eligibility check and a claim assistant for every program. For businesses, the RecoveryOS engine scans purchases against open settlements, tariff refunds and drawback. Individuals never pay; user requests are never sold.",
+    "The free global navigator of people's rights and money: official benefits, compensations, tax credits and unclaimed property across 28 countries — from the US, Canada, Europe and Australia to the Middle East, Asia and Africa — with an anonymous eligibility check and a claim assistant for every program. For businesses, the CivicClaim engine scans purchases against open settlements, tariff refunds and drawback. Individuals never pay; user requests are never sold.",
   productTitle: "Citizen layer",
   channelsTitle: "Business layer",
   product: [
@@ -26,3 +26,5 @@ export default {
   ariaProduct: "Citizen layer",
   ariaChannels: "Business layer",
 };
+
+export default footerDict;

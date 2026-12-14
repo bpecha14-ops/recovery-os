@@ -30,13 +30,16 @@ export function TariffCalculator() {
   }
 
   // Deep link from the homepage: /tools?demo=importer#ieepa preloads
-  // the demo numbers the moment the section mounts.
+  // the demo numbers the moment the section mounts. The setState batch
+  // is deferred one frame (requestAnimationFrame) so it never runs
+  // synchronously inside the effect body — hydration-safe and free of
+  // cascading renders.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("demo") === "importer") {
-      loadDemo();
+      const id = requestAnimationFrame(() => loadDemo());
+      return () => cancelAnimationFrame(id);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const calc = useMemo(() => {

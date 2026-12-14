@@ -1,4 +1,4 @@
-export default {
+const businessDict = {
   hero: {
     backHome: "Back to the overview",
     pill: "Business & partners",
@@ -6,7 +6,7 @@ export default {
     titleGold: "money gets stuck",
     titleB: " — and how it comes back.",
     subtitle:
-      "The RecoveryOS money-recovery layer and the CivicClaim OS sustainability model on one page: six recovery channels, the institutional API and sponsorship. The citizen toolkit stays free and anonymous — this page is for companies, NGOs and donors.",
+      "The CivicClaim money-recovery layer and the CivicClaim OS sustainability model on one page: six recovery channels, the institutional API and sponsorship. The citizen toolkit stays free and anonymous — this page is for companies, NGOs and donors.",
     jump: "Jump to",
     toolsNote:
       "The interactive forms — purchase scanner, settlements browser, IEEPA refund calculator and the partner waitlist — live in the toolkit.",
@@ -20,3 +20,5 @@ export default {
     button: "Open the business layer",
   },
 };
+
+export default businessDict;

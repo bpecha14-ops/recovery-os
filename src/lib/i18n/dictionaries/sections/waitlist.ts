@@ -1,4 +1,4 @@
-export default {
+const waitlistDict = {
   eyebrow: "Partner & sponsor list",
   headingA: "Fund a country. Fund a",
   headingGold: "public good.",
@@ -22,7 +22,7 @@ export default {
     "NGO & community tools (free)",
     "Institutional API & alerts",
     "Country or category sponsorship",
-    "Business money recovery (RecoveryOS)",
+    "Business money recovery (CivicClaim)",
   ],
   submitLabel: "Join the partner list",
   savingLabel: "Saving…",
@@ -35,3 +35,5 @@ export default {
   errorToastTitle: "Something went wrong",
   errorToastDescription: "Please try again in a moment.",
 };
+
+export default waitlistDict;

@@ -47,9 +47,9 @@ export async function POST(req: NextRequest) {
     } catch (dbErr) {
       // Serverless (Vercel /tmp SQLite, cold instances): persistence may be
       // unavailable. Never surface an error to the visitor — log and accept.
+      // Only the error and a coarse source tag are logged; the lead's email
+      // and company never enter serverless logs (PII hygiene).
       console.error("waitlist persist failed (accepted, see logs):", {
-        email,
-        company,
         source,
         dbErr,
       });

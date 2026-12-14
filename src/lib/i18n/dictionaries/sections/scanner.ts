@@ -1,4 +1,4 @@
-export default {
+const scannerDict = {
   eyebrow: "Free scanner",
   headingA: "Point us at your purchases.",
   headingGold: "We'll find the money.",
@@ -61,7 +61,7 @@ export default {
       "Includes IEEPA tariff refunds of {low}–{high} (duties back + statutory interest, before filing costs).",
     missedClosed:
       "You also missed {low}–{high} in claims that already closed. Monitoring makes sure that never happens again.",
-    claimCta: "Claim with RecoveryOS",
+    claimCta: "Claim with CivicClaim",
     scanAnother: "Scan another file",
   },
   match: {
@@ -74,10 +74,12 @@ export default {
     estimatedRecovery: "Estimated recovery",
     whoCanClaimLabel: "Who can claim: ",
     evidenceLabel: "Evidence: ",
-    claimCta: "Claim with RecoveryOS",
+    claimCta: "Claim with CivicClaim",
     closedCta: "Closed — join watchlist",
     officialSite: "Official site",
   },
   disclaimer:
     "Estimates are modeling aids, not guarantees or legal advice. Payouts depend on claim quality, evidence and the total claims each fund receives. You can always file directly with the official administrator — links provided on every fund.",
 };
+
+export default scannerDict;

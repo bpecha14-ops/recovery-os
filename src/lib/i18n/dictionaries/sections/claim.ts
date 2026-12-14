@@ -1,5 +1,5 @@
-export default {
-  title: "Claim with RecoveryOS",
+const claimDict = {
+  title: "Claim with CivicClaim",
   titleDone: "Claim pack requested",
   descriptionDone:
     "Check your inbox — we only ask for the documents the administrator actually requires.",
@@ -29,3 +29,5 @@ export default {
   errorTitle: "Something went wrong",
   errorBody: "Please try again in a moment.",
 };
+
+export default claimDict;

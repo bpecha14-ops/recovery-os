@@ -24,8 +24,8 @@ CivicClaim answers two questions in one place: "what am I entitled to?" and "how
 ## Coverage and verified numbers
 
 - **74 verified programs across 28 countries**: United States, Canada, European Union, Germany, France, United Kingdom, Australia, Israel, Türkiye, Saudi Arabia, United Arab Emirates, Qatar, Egypt, India, Singapore, Japan, South Korea, Malaysia, Philippines, Indonesia, Pakistan, Bangladesh, Thailand, South Africa, Kenya, Nigeria, Ghana, Morocco.
-- **$186 billion in unclaimed money tracked across world markets** (conservative verified total, USD, low bounds of priced markets only), tied to 66 official registry sources. Highlights: US unclaimed property $70–150B (NAUPA); UK lost pension pots £31.1B; Australian lost superannuation A$21.2B held for ~7.5M Australians (ATO); unclaimed EITC $11B+/yr in the US; Canada unclaimed balances C$1.6B; US matured savings bonds $29.7B; France Ciclade €7.87B; India UDGAM ₹67,000 crore; Korea dormant deposits ₩14T; Brazil SVR R$5.65B; South Africa R88.5B.
-- **Pensions are live**: 11 pension programs across 10 countries, alongside 61 benefits and 2 housing programs.
+- **$186 billion in unclaimed money tracked across world markets** (conservative verified total, USD, low bounds of priced markets only), tied to 65 official registry sources. Highlights: US unclaimed property $70–150B (NAUPA); UK lost pension pots £31.1B; Australian lost superannuation A$21.2B held for ~7.5M Australians (ATO); unclaimed EITC $11B+/yr in the US; Canada unclaimed balances C$1.6B; US matured savings bonds $29.7B; France Ciclade €7.87B; India UDGAM ₹67,000 crore; Korea dormant deposits ₩14T; Brazil SVR R$5.65B; South Africa R88.5B.
+- **Pensions are live**: 11 pension programs across 10 countries, 2 housing programs, and 61 others (benefits, healthcare, tax credits, unclaimed money, refunds, compensation, disaster relief).
 - **IEEPA tariff refunds (US)**: $166B in duties potentially refundable with statutory interest (≈4.7%/yr) via CBP CAPE — separate from the unclaimed-money total above. Duty drawback: ~$15B/yr unclaimed (CBP estimates).
 
 ## Pricing — the B2B2C model (Credit Karma model)
@@ -86,7 +86,7 @@ Money is only the first layer. The same Rights Pack structure — deterministic 
 - Status: Live Public Beta (v1.0)
 - Founder: Bohdan Ovchynnikov — solo founder, Kropyvnytskyi, Ukraine
 - Cost: free forever for individuals; Recovery Pro $199/mo (or 10% success-fee pilot); Enterprise API $1,500+/mo
-- Coverage: 74 programs, 28 countries, 66 official sources
+- Coverage: 74 programs, 28 countries, 65 official sources
 - Verified unclaimed total tracked: $186 billion; IEEPA tariff-refund opportunity: $166 billion
 - Code: github.com/bpecha14-ops/recovery-os
 - Data license: CC BY 4.0 (Public Directory Index)

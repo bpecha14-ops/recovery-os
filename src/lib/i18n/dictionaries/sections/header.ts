@@ -1,4 +1,4 @@
-export default {
+const headerDict = {
   nav: [
     "How it works",
     "Find programs",
@@ -13,3 +13,5 @@ export default {
   ariaMobileNav: "Mobile navigation",
   ariaHome: "CivicClaim OS home",
 };
+
+export default headerDict;

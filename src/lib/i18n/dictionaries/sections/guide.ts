@@ -1,4 +1,4 @@
-export default {
+const guideDict = {
   welcome:
     "Welcome! I'm ARIA — I roam this site and drop tips as you scroll. Click me anytime to chat with our AI assistant.",
   dismiss: "Dismiss tip",
@@ -33,7 +33,7 @@ export default {
     ],
     library: [
       "Psst — the name you type here never leaves your browser. Pick your countries and get a free checklist of official registries.",
-      "49 markets, 66+ official sources. Try picking Turkey or the UAE — coverage goes far beyond America.",
+      "49 markets, 65+ official sources. Try picking Turkey or the UAE — coverage goes far beyond America.",
     ],
     channels: [
       "Six recovery channels live here. The glowing IEEPA card alone is $166B in refundable duties.",
@@ -85,3 +85,5 @@ export default {
     waitlist: "What do I get by joining the partner list?",
   },
 };
+
+export default guideDict;

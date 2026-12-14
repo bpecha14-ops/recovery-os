@@ -52,8 +52,6 @@ export interface MatchResult {
   verdict: "match" | "near-miss" | "no";
 }
 
-const RESIDENCY_ORDER = ["valid-visa", "permanent-resident", "citizen", "any"];
-
 function residencyOk(required: string[] | undefined, answer: string | null): boolean | null {
   if (!required || required.includes("any")) return true;
   if (!answer) return null;

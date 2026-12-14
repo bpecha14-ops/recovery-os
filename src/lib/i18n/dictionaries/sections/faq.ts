@@ -1,4 +1,4 @@
-export default {
+const faqDict = {
   eyebrow: "FAQ",
   heading: "Fair questions, straight answers.",
   items: [
@@ -10,7 +10,7 @@ export default {
     {
       question: "Is this legal advice? Are you a law firm?",
       answer:
-        "No. RecoveryOS is not a law firm and does not provide legal advice. We do data work: parsing, matching, evidence packaging, validation and tracking. Claims are filed with the official court-appointed administrators, and where a jurisdiction requires licensed counsel, we partner with them. You can always file any claim yourself for free — we link every administrator site so you can.",
+        "No. CivicClaim is not a law firm and does not provide legal advice. We do data work: parsing, matching, evidence packaging, validation and tracking. Claims are filed with the official court-appointed administrators, and where a jurisdiction requires licensed counsel, we partner with them. You can always file any claim yourself for free — we link every administrator site so you can.",
     },
     {
       question: "How accurate are the estimates?",
@@ -44,3 +44,5 @@ export default {
     },
   ],
 };
+
+export default faqDict;

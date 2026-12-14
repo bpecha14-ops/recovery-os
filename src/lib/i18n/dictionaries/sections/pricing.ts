@@ -1,4 +1,4 @@
-export default {
+const pricingDict = {
   eyebrow: "Pricing",
   headingA: "Free for people. A fee only when",
   headingGold: "money moves.",
@@ -10,7 +10,7 @@ export default {
       name: "People — the World Library",
       price: "$0",
       cadence: "free forever · no tiers, no card, no catch",
-      cta: "Search 20 countries",
+      cta: "Search 49 markets",
       features: [
         "Every official unclaimed-money database we index, worldwide",
         "Personal checklist builder — name in, sources out",
@@ -47,3 +47,5 @@ export default {
     },
   ],
 };
+
+export default pricingDict;

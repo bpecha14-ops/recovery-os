@@ -1,12 +1,15 @@
 {
-  "name": "nextjs_tailwind_shadcn_ts",
-  "version": "0.2.1",
+  "name": "civicclaim",
+  "version": "1.0.0",
   "private": true,
+  "description": "CivicClaim — free navigator of official benefits, compensations, tax credits, refunds and unclaimed money. No source — no result.",
   "scripts": {
     "dev": "node scripts/serve-prod.js 2>&1 | tee dev.log",
     "build": "NODE_OPTIONS=--max-old-space-size=1024 next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
     "start": "NODE_ENV=production node .next/standalone/server.js",
     "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "postinstall": "prisma generate || echo \"prisma generate skipped (non-fatal)\"",
     "db:push": "prisma db push --accept-data-loss",
     "db:generate": "prisma generate",
@@ -95,6 +98,7 @@
     "eslint-config-next": "^16.1.1",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.5",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

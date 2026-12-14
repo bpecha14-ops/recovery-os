@@ -1,4 +1,4 @@
-// RecoveryOS scan engine — isomorphic (runs on server & client, no node APIs).
+// CivicClaim scan engine (heritage codebase name: RecoveryOS) — isomorphic (runs on server & client, no node APIs).
 // Parses a purchases export (CSV / TSV), matches rows against every recovery
 // channel in recovery-data.ts and produces conservative estimates.
 
@@ -134,7 +134,11 @@ const AMOUNT_RE = /amount|total|value|usd|charge/i;
 const DESC_RE = /desc|memo|vendor|payee|merchant|name|detail|narrative/i;
 
 export function parsePurchases(text: string): { rows: PurchaseRow[]; skipped: number } {
+  // Strip a leading UTF-8 BOM if present — Excel/Numbers exports often
+  // carry one, and it would otherwise glue itself onto the first header
+  // cell and defeat the header sniffing below.
   const lines = text
+    .replace(/^\uFEFF/, "")
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => l.length > 0);
@@ -173,7 +177,13 @@ export function parsePurchases(text: string): { rows: PurchaseRow[]; skipped: nu
   const rows: PurchaseRow[] = [];
   let skipped = 0;
 
-  for (let i = startLine; i < lines.length && rows.length < MAX_ROWS; i++) {
+  for (let i = startLine; i < lines.length; i++) {
+    // Cap usable rows at MAX_ROWS, but keep counting the overflow in
+    // `skipped` so rowsParsed always reflects the whole file.
+    if (rows.length >= MAX_ROWS) {
+      skipped++;
+      continue;
+    }
     const c = splitLine(lines[i], delimiter);
     if (c.length < 2) {
       skipped++;

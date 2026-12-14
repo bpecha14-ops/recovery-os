@@ -1,4 +1,4 @@
-export default {
+const libraryDict = {
   eyebrow: "The World Library",
   heading: "Every official unclaimed-money database on Earth.",
   headingGold: "Free forever.",
@@ -86,3 +86,5 @@ export default {
     "Figures compiled from official program disclosures and major press as of late 2026 —",
   footnoteOutro: "Always verify on the official site before acting.",
 };
+
+export default libraryDict;
