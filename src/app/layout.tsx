@@ -21,6 +21,7 @@ import { SiteFooter } from "@/components/civic/site-footer";
 import { AiGuide } from "@/components/recovery/ai-guide";
 import { LazyAiAssistant } from "@/components/recovery/lazy-mounts";
 import { PageViewTracker } from "@/components/civic/page-view-tracker";
+import { PROGRAM_TOTAL, COUNTRY_TOTAL } from "@/lib/counts";
 
 export const metadata: Metadata = {
   title: {
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | CivicClaim",
   },
   description:
-    "Free navigator of official benefits, compensations, tax credits, refunds and unclaimed money across 28 countries. Every answer carries an official source and a last-checked date. No source — no result.",
+    `Free navigator of official benefits, compensations, tax credits, refunds and unclaimed money across ${COUNTRY_TOTAL} countries. Every answer carries an official source and a last-checked date. No source — no result.`,
   applicationName: "CivicClaim",
   metadataBase: new URL(SITE_URL),
   icons: {
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "CivicClaim — find out what you're owed under official programs",
     description:
-      "Official benefits, compensations, tax credits, refunds and unclaimed money across 28 countries — with a source and a last-checked date on every answer. Free forever for individuals.",
+      `Official benefits, compensations, tax credits, refunds and unclaimed money across ${COUNTRY_TOTAL} countries — with a source and a last-checked date on every answer. Free forever for individuals.`,
     url: "/",
     siteName: "CivicClaim",
     type: "website",
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CivicClaim — the free navigator of official unclaimed money, benefits and compensations across 28 countries",
+        alt: `CivicClaim — the free navigator of official unclaimed money, benefits and compensations across ${COUNTRY_TOTAL} countries`,
       },
     ],
   },
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CivicClaim — find out what you're owed under official programs",
     description:
-      "Official benefits, compensations, tax credits, refunds and unclaimed money across 28 countries. Free forever for individuals.",
+      `Official benefits, compensations, tax credits, refunds and unclaimed money across ${COUNTRY_TOTAL} countries. Free forever for individuals.`,
   },
 };
 
@@ -77,7 +78,7 @@ const orgJsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/logo.svg`,
       description:
-        "B2B2C Financial Recovery & RegTech platform: helps people and businesses discover and claim money they are legally owed under official government programs — unclaimed property, lost pensions, tax credits, refunds, compensation funds and IEEPA tariff refunds — across 28 countries. Free forever for individuals; commercial recovery tooling and API for importers, SMBs and enterprises. Every answer carries an official source and a verification date.",
+        `B2B2C Financial Recovery & RegTech platform: helps people and businesses discover and claim money they are legally owed under official government programs — unclaimed property, lost pensions, tax credits, refunds, compensation funds and IEEPA tariff refunds — across ${COUNTRY_TOTAL} countries. Free forever for individuals; commercial recovery tooling and API for importers, SMBs and enterprises. Every answer carries an official source and a verification date.`,
       founder: {
         "@type": "Person",
         name: "Bohdan Ovchynnikov",
@@ -102,7 +103,7 @@ const orgJsonLd = {
       operatingSystem: "Any (web browser)",
       browserRequirements: "Requires JavaScript",
       description:
-        "B2B2C Financial Recovery & RegTech platform. Free for individuals: anonymous eligibility check computed in your browser across 74 verified programs in 28 countries, every answer with an official source and last-checked date. Commercial lane for importers & SMBs: in-browser ACE/purchase-CSV audit for the $166B+ U.S. IEEPA tariff refunds (post-SCOTUS, CBP CAPE), duty drawback and B2B class-action settlements with audit-ready claim checklists.",
+        `B2B2C Financial Recovery & RegTech platform. Free for individuals: anonymous eligibility check computed in your browser across ${PROGRAM_TOTAL} verified programs in ${COUNTRY_TOTAL} countries, every answer with an official source and last-checked date. Commercial lane for importers & SMBs: in-browser ACE/purchase-CSV audit for the $166B+ U.S. IEEPA tariff refunds (post-SCOTUS, CBP CAPE), duty drawback and B2B class-action settlements with audit-ready claim checklists.`,
       offers: [
         {
           "@type": "Offer",

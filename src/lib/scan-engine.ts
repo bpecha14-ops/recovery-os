@@ -177,7 +177,13 @@ export function parsePurchases(text: string): { rows: PurchaseRow[]; skipped: nu
   const rows: PurchaseRow[] = [];
   let skipped = 0;
 
-  for (let i = startLine; i < lines.length && rows.length < MAX_ROWS; i++) {
+  for (let i = startLine; i < lines.length; i++) {
+    // Cap usable rows at MAX_ROWS, but keep counting the overflow in
+    // `skipped` so rowsParsed always reflects the whole file.
+    if (rows.length >= MAX_ROWS) {
+      skipped++;
+      continue;
+    }
     const c = splitLine(lines[i], delimiter);
     if (c.length < 2) {
       skipped++;

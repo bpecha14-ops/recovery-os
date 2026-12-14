@@ -33,7 +33,7 @@ const guideDict = {
     ],
     library: [
       "Psst — the name you type here never leaves your browser. Pick your countries and get a free checklist of official registries.",
-      "49 markets, 66+ official sources. Try picking Turkey or the UAE — coverage goes far beyond America.",
+      "49 markets, 65+ official sources. Try picking Turkey or the UAE — coverage goes far beyond America.",
     ],
     channels: [
       "Six recovery channels live here. The glowing IEEPA card alone is $166B in refundable duties.",

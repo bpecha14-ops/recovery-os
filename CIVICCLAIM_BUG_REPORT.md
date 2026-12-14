@@ -56,4 +56,34 @@ Status: FOUND (not yet fixed) · FIXED (fix verified by gates) · WONTFIX (justi
 
 `tsc --noEmit` **0 errors** · `npm run lint` **0 problems** · `npm run build` **OK (99/99 pages)** · secret scan **0 hits**
 
-## Phase 2 — data & rule engine integrity (pending)
+## Phase 2 — data & rule engine integrity (COMPLETE — 79/79 tests)
+
+New Vitest suite (`npm test`): 7 files, 79 tests — data integrity (Zod), rule-engine boundaries, scan engine, analytics helpers, copy-count consistency.
+
+| # | Sev | Location | Defect | Status |
+| --- | --- | --- | --- | --- |
+| B5 | 🟡 | `layout.tsx` (×6), `business/page.tsx` (×4), ai-chat prompt | Hardcoded counts (28/74/49) in copy could drift from data | FIXED — new server-only `src/lib/counts.ts` computes PROGRAM_TOTAL / COUNTRY_TOTAL / MARKET_TOTAL live from the data layer; client bundle untouched (slim snapshot stays, now test-enforced) |
+| B7 | 🔵 | `eligibility-engine.ts` | `RESIDENCY_ORDER` dead code | FIXED — removed |
+| B9 | 🔵 | `package.json` | template name `nextjs_tailwind_shadcn_ts`, no test script | FIXED — name `civicclaim` v1.0.0, `npm test` / `npm test:watch` added |
+| B6 | 🟡 | `tests/` | No test suite existed | FIXED — created (see below) |
+| C4 | 🔴 | `programs-data.ts` — `il-old-age-pension`, `il-income-support` (BTL Israel) | `sourceUrl`/`applyUrl` used `http://` (2 records not https) | FIXED — https |
+| C5 | 🔴 | `world-registry.ts` — US "Class action funds" source | `url: "#settlements"` — an internal anchor instead of an official registry (violated "every entry points to an official service") | FIXED — now https://www.ftc.gov/refunds (official redress funds registry), title/note updated |
+| C6 | 🔴 | `recovery-data.ts` — `claimStatus()` | Boundary bug: a deadline that passed <24h ago computed `Math.ceil(negative) → -0` and still showed **closing-soon** instead of closed | FIXED — timestamp comparison before day rounding; regression-tested at the exact boundary |
+| C7 | 🟡 | `scan-engine.ts` — `parsePurchases` | Rows beyond MAX_ROWS=5000 stopped the loop silently: `rowsParsed` undercounted the file (6000-row file reported 5000) | FIXED — overflow lines now counted in `skipped` |
+| C8 | 🟡 | Copy: guide.ts, README.md, llms.txt (×2), llms-full.txt (×2) | **"66+ official sources" — real count is 65** (stale claim shipped to users and AI engines); pricing CTA "Search 20 countries" (stale); llms-full "61 benefits" misleading (real: 34 benefits; 61 = "everything else") | FIXED — 65 sources everywhere, CTA → "Search 49 markets", precise pension/housing/others wording |
+
+### The Vitest suite (`tests/`)
+
+- `programs-data.test.ts` — strict Zod schema over all 74 programs: https source/apply URLs, `status: "verified"` only, real non-future check dates, non-empty steps/documents, ageMin≤ageMax, unique ids, country∈REGIONS, no placeholder text; **"no source — no result"** pinned by rejecting unverified/empty/http/JS/future-date records.
+- `counts.test.ts` — `PROGRAM_COUNTS` snapshot must equal live recomputation (zero drift); every "N countries / N markets / N programs / N official sources" phrase in README, llms.txt, llms-full.txt and all 20 dictionary files must match the data layer exactly; llms-full pension/housing sentence verified against category math.
+- `world-registry.test.ts` — all 49 markets: schema, unique codes, **flag emoji must match ISO code** (🇦🇸 regression), sanctions policy (no IR/KP/SY/RU/BY/CU), live markets must list ≥1 official source, aggregate sums, `matchSourcesForCountries` semantics.
+- `recovery-data.test.ts` — settlement defs (windows ordered, rates sane, https admin URLs), `claimStatus` boundary matrix at a fixed clock, `fmtUSD` golden values, IEEPA contract pinned ($166B / 4.7% / Learning Resources).
+- `eligibility-engine.test.ts` — inclusive age boundaries, income band semantics (skipped → unknown, never auto-fail), near-miss rule (exactly 1 unmet AND ≤2 unknowns), OR-situations, unknown/empty country → no results, match-before-near-miss ordering, every surfaced program verified.
+- `scan-engine.test.ts` — sample CSV parses 14/14; BOM stripped; quoted commas; US/ISO dates; parenthesized negatives; TSV detection; 5000-row cap with overflow counted; IEEPA channel isolation (pre-2025 excluded, customs→drawback never double-counted); **golden $120,000 → $123,044** at a fixed clock; missed-vs-open totals; status sort order.
+- `analytics.test.ts` — referrer classification, Accept-Language country, UA device class, IP truncation (IPv4 2 octets / IPv6 2 groups), aggregate-safe meta scrubbing with caps.
+
+### Phase 2 gates
+
+`tsc --noEmit` **0** · `npm run lint` **0 problems** · `npm test` **79/79** · `npm run build` **OK (99/99 pages)** · secret scan **0 hits**
+
+## Phase 3 — frontend / routing / copy / licenses (pending)

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccessRequestForm } from "./access-form";
+import { PROGRAM_TOTAL, COUNTRY_TOTAL } from "@/lib/counts";
 
 /**
  * /business — "For organizations": the commercial layer of CivicClaim —
@@ -41,7 +42,7 @@ const AUDIENCES = [
   },
   {
     title: "Compliance teams",
-    note: "Real-time verified-rule webhooks across 28 countries: when an official program page changes, your systems know the same day — with the source, quote and check date.",
+    note: `Real-time verified-rule webhooks across ${COUNTRY_TOTAL} countries: when an official program page changes, your systems know the same day — with the source, quote and check date.`,
   },
 ];
 
@@ -53,7 +54,7 @@ const TIERS = [
     tag: "Free lane",
     features: [
       "Browser-only eligibility wizard — zero PII stored",
-      "Full programs catalog (74 programs, 28 countries)",
+      `Full programs catalog (${PROGRAM_TOTAL} programs, ${COUNTRY_TOTAL} countries)`,
       "CSV scanner & IEEPA calculator, in-browser",
       "Public Directory Index downloads (open data)",
     ],
@@ -81,7 +82,7 @@ const TIERS = [
     tag: "Institutional",
     features: [
       "White-label embeddable eligibility engine",
-      "Real-time verified rule-change webhooks (28 countries)",
+      `Real-time verified rule-change webhooks (${COUNTRY_TOTAL} countries)`,
       "Bulk enterprise CSV/ACE IEEPA matching engine",
       "Automated claim-packet generation",
       "Dedicated support & uptime SLA",
@@ -92,7 +93,7 @@ const TIERS = [
 
 const SURFACE = [
   {
-    title: "Program registry — 28 countries",
+    title: `Program registry — ${COUNTRY_TOTAL} countries`,
     note: "Every record: official source URL, verification status, last-checked date, plain-language eligibility summary. REST/JSON, read-only.",
   },
   {

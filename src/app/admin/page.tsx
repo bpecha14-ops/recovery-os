@@ -98,10 +98,14 @@ export default function AdminPage() {
 
   useEffect(() => {
     const hash = window.location.hash.slice(1);
-    if (hash) {
+    if (!hash) return;
+    // One-shot URL-driven init: deferred one frame so the setState
+    // calls never run synchronously inside the effect body.
+    const id = requestAnimationFrame(() => {
       setToken(hash);
       void load(hash);
-    }
+    });
+    return () => cancelAnimationFrame(id);
   }, [load]);
 
   const funnelRows = stats

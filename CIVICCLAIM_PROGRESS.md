@@ -7,8 +7,9 @@ Branch: `fix/civicclaim-full-bugbash` · Live site: https://civicclaim.tech · R
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Reconnaissance + baseline + docs | ✅ done |
-| 1 | Security, serverless Prisma/SQLite, privacy | ✅ done (B1–B4, B11, C1–C3 fixed; audit clean) |
-| 2 | Rule engine & data integrity + Vitest suite | 🔎 in progress |
+| 1 | Security, serverless Prisma/SQLite, privacy | ✅ done (B1–B4, B11, C1–C3) |
+| 2 | Rule engine & data integrity + Vitest suite | ✅ done (79/79 tests; C4–C8 fixed; dynamic counts) |
+| 3 | Frontend, routing, copy, licenses, UX | 🔎 in progress |
 | 3 | Frontend, routing, copy, licenses, UX | ⬜ pending |
 | 4 | Final sweep, e2e, merge, deploy | ⬜ pending |
 

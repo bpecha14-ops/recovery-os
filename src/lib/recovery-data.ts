@@ -449,9 +449,14 @@ export function daysUntil(deadline: string | null, now: Date = new Date()): numb
 }
 
 export function claimStatus(deadline: string | null, now: Date = new Date()): ClaimStatus {
-  const days = daysUntil(deadline, now);
-  if (days === null) return "verify";
-  if (days < 0) return "closed";
+  if (!deadline) return "verify";
+  const d = new Date(`${deadline}T23:59:59Z`);
+  if (Number.isNaN(d.getTime())) return "verify";
+  // Compare timestamps, not the ceil()'d day count: a deadline that
+  // passed an hour ago must read "closed", not "closing-soon" (the
+  // day count rounds toward zero across the boundary).
+  if (d.getTime() < now.getTime()) return "closed";
+  const days = Math.ceil((d.getTime() - now.getTime()) / 86_400_000);
   if (days <= 14) return "closing-soon";
   return "open";
 }

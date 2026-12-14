@@ -1215,8 +1215,8 @@ export const PROGRAMS: Program[] = [
       "Monthly old-age pension from the National Insurance Institute. A base pension is paid at retirement age even without any contribution history; low-income pensioners can add an income supplement.",
     agency: "National Insurance Institute of Israel (Bituach Leumi)",
     sourceUrl:
-      "http://www.btl.gov.il/English%20Homepage/Benefits/Old%20Age%20Insurance/Pages/Pensionrates.aspx",
-    applyUrl: "http://www.btl.gov.il/English%20Homepage/Pages/default.aspx",
+      "https://www.btl.gov.il/English%20Homepage/Benefits/Old%20Age%20Insurance/Pages/Pensionrates.aspx",
+    applyUrl: "https://www.btl.gov.il/English%20Homepage/Pages/default.aspx",
     amount:
       "Base NIS 1,838/month for an individual (2026 rate); with income supplement up to NIS 4,375 (individual) – NIS 6,912 (couple); extra NIS 103 from age 80",
     deadlines: "No deadline — file at retirement age (men 67, women 65–67)",
@@ -1250,8 +1250,8 @@ export const PROGRAMS: Program[] = [
       "Monthly benefit for residents aged 20+ whose income from work and other sources is below the statutory minimum, or who cannot work at all.",
     agency: "National Insurance Institute of Israel (Bituach Leumi)",
     sourceUrl:
-      "http://www.btl.gov.il/English%20Homepage/Benefits/Income%20Support%20Benefit/Pages/Rates%20of%20Income%20Support%20Benefit.aspx",
-    applyUrl: "http://www.btl.gov.il/English%20Homepage/Pages/default.aspx",
+      "https://www.btl.gov.il/English%20Homepage/Benefits/Income%20Support%20Benefit/Pages/Rates%20of%20Income%20Support%20Benefit.aspx",
+    applyUrl: "https://www.btl.gov.il/English%20Homepage/Pages/default.aspx",
     amount:
       "Up to ≈NIS 2,000–4,375/month depending on family composition (2026 rates; equals the old-age pension with income supplement above retirement age)",
     deadlines: "No deadline — claims are processed continuously",

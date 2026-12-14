@@ -19,7 +19,7 @@ class-action settlements.
   property, pensions, tax credits, settlements — 100% private,
   in-browser) and importers/SMBs (Commercial RegTech: ACE/purchase-CSV
   audit for IEEPA refunds, drawback, B2B settlements).
-- **World Library** — 49 markets, 66+ official sources, every entry
+- **World Library** — 49 markets, 65+ official sources, every entry
   verified against the regulator's own publications (central banks,
   treasury programs, deposit insurers, securities regulators).
   OFAC-sanctioned jurisdictions are excluded by policy.

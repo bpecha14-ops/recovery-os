@@ -95,11 +95,14 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
-    onSelect(api)
+    // Initial sync with the embla engine deferred one frame so its
+    // setState calls never run synchronously inside the effect body.
+    const id = requestAnimationFrame(() => onSelect(api))
     api.on("reInit", onSelect)
     api.on("select", onSelect)
 
     return () => {
+      cancelAnimationFrame(id)
       api?.off("select", onSelect)
     }
   }, [api, onSelect])

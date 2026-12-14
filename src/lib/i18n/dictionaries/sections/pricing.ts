@@ -10,7 +10,7 @@ const pricingDict = {
       name: "People — the World Library",
       price: "$0",
       cadence: "free forever · no tiers, no card, no catch",
-      cta: "Search 20 countries",
+      cta: "Search 49 markets",
       features: [
         "Every official unclaimed-money database we index, worldwide",
         "Personal checklist builder — name in, sources out",
