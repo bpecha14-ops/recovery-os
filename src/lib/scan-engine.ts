@@ -134,7 +134,11 @@ const AMOUNT_RE = /amount|total|value|usd|charge/i;
 const DESC_RE = /desc|memo|vendor|payee|merchant|name|detail|narrative/i;
 
 export function parsePurchases(text: string): { rows: PurchaseRow[]; skipped: number } {
+  // Strip a leading UTF-8 BOM if present — Excel/Numbers exports often
+  // carry one, and it would otherwise glue itself onto the first header
+  // cell and defeat the header sniffing below.
   const lines = text
+    .replace(/^\uFEFF/, "")
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => l.length > 0);

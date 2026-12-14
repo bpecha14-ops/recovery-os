@@ -40,7 +40,13 @@ export async function getDb(): Promise<PrismaClient> {
   if (!globalForPrisma.prisma) {
     process.env.DATABASE_URL = resolveDbUrl();
     const { PrismaClient: Client } = await import("@prisma/client");
-    globalForPrisma.prisma = new Client({ log: ["query"] });
+    // Query logging (SQL + bound params) is a development tool — in
+    // production it would write every statement, including visitor
+    // emails from waitlist upserts, into serverless logs. Dev only.
+    globalForPrisma.prisma =
+      process.env.NODE_ENV === "development"
+        ? new Client({ log: ["query"] })
+        : new Client();
   }
   return globalForPrisma.prisma;
 }

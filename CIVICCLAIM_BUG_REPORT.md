@@ -30,10 +30,30 @@ Status: FOUND (not yet fixed) · FIXED (fix verified by gates) · WONTFIX (justi
 | B10 | 🔵 | `src/app/api/route.ts` | Dead "Hello, world!" endpoint at `/api` | 3 |
 | B11 | 🔵 | `.gitignore` | `db/*.db` covered but SQLite journal/WAL side files (`db/*.db-journal`, `-wal`, `-shm`) not | 1 |
 
-## Phase 1 — security / serverless / privacy audit (in progress)
-
-Findings appended below as the audit proceeds.
+## Phase 1 — security / serverless / privacy audit (COMPLETE)
 
 | # | Sev | Location | Defect | Status |
 | --- | --- | --- | --- | --- |
-| C1 | — | — | (pending) | — |
+| B1 | 🔴 | `src/app/api/ai-chat/route.ts` | `TODAY = "December 11, 2026"` hardcoded → stale date in system prompt; "Ready-Mix $18.5M deadline 2026-11-16 (days away)" already wrong | FIXED — date computed at module load; Ready-Mix moved to the Closed list |
+| B2 | 🔴 | `src/app/api/ai-chat/route.ts` | System prompt sent as `role: "assistant"` — provider-dependent degradation of instruction priority | FIXED — `role: "system"` |
+| B3 | 🔴 | `src/app/api/waitlist/route.ts` | DB-failure path logged `{ email, company, source }` → PII in serverless logs | FIXED — logs only `{ source, dbErr }` |
+| B4 | 🔴 | `src/lib/db.ts` | `new PrismaClient({ log: ["query"] })` in production → SQL + bound params (emails) written to logs | FIXED — query logging only when `NODE_ENV === "development"` |
+| B11 | 🔵 | `.gitignore` | SQLite side files (`db/*.db-journal`, `-wal`, `-shm`) not ignored | FIXED — patterns added |
+| C1 | 🟡 | `src/app/page.tsx:36`, `src/app/layout.tsx:144` | `dangerouslySetInnerHTML` with raw `JSON.stringify` — a `</script>` substring inside any dictionary value could break out of the tag (defense-in-depth; current strings are static and safe) | FIXED — `<` escaped as `\u003c` in both JSON-LD blocks |
+| C2 | 🟡 | `src/components/recovery/scanner.tsx:116` | Same setState-in-effect cascade pattern (lint misses it across function boundary) in `?demo=importer` deep-link | FIXED — deferred via `requestAnimationFrame` + cleanup |
+| C3 | 🟡 | `src/lib/scan-engine.ts` | UTF-8 BOM from Excel/Numbers exports glued to the first header cell, risking header sniffing failure | FIXED — `\uFEFF` stripped in `parsePurchases` |
+
+### Phase 1 audit — verified clean (no fix needed)
+
+- **Serverless Prisma/SQLite**: all DB access goes through the lazy `getDb()` singleton; on Vercel the URL resolves to `/tmp/recoveryos-db/custom.db` (writable, ephemeral by design); every route degrades gracefully on DB failure (`waitlist` → `ok:true, persisted:false`; `scan`/`events` → swallowed; `stats` → 500 with honest message). No build-time DB access (`next build` never calls `getDb()` — client is lazy). EROFS impossible outside `/tmp`.
+- **Privacy (browser-local)**: wizard profile lives in React state only, never persisted, never fetched; scanner parses CSV fully in-browser — only `{rowsParsed, matchesFound}` integers are posted (`/api/scan` schema rejects anything else); library search sends country codes only; AI chat sends the visible conversation tail (≤12 turns) + section + locale; analytics is cookieless, IP truncated to 2 octets, meta whitelisted; no `NEXT_PUBLIC_*` vars; no PII in URL query strings.
+- **XSS/links**: no `javascript:` URLs; all 19 `target="_blank"` anchors carry `rel="noopener noreferrer"`; mailto in report-error built from a fixed address + `encodeURIComponent`.
+- **Files**: scanner input capped at 5 MB with a friendly toast; no `createObjectURL` usage (no revoke leaks possible); BOM handled (C3).
+- **Secrets**: strict pattern scan over all tracked files → **0 real hits** (one self-referential match is the regex inside `scripts/full_audit.sh`, not a secret); `.env*` gitignored, `.env.example` carries empty values only; `.git-creds`/`.vercel-token` ignored.
+- **Admin**: `/admin` + `/api/stats` fail-closed without `ADMIN_TOKEN` (≥8 chars); token kept in memory only, never stored.
+
+### Phase 1 gates
+
+`tsc --noEmit` **0 errors** · `npm run lint` **0 problems** · `npm run build` **OK (99/99 pages)** · secret scan **0 hits**
+
+## Phase 2 — data & rule engine integrity (pending)

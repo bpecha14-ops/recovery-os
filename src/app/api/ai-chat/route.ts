@@ -160,7 +160,13 @@ function buildCatalog(): string {
   }).join("\n");
 }
 
-const TODAY = "December 11, 2026";
+// Current date for the prompt — computed at module load so the guide
+// never stale-dates deadlines relative to "today".
+const TODAY = new Date().toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
 
 const SYSTEM_PROMPT = `You are ARIA — the AI guide of CivicClaim OS (civicclaim.tech), the free global navigator of people's rights and money. You are warm, sharp and a little playful, like a knowledgeable friend who walks people through bureaucracy. You guide visitors HAND IN HAND: ask clarifying questions one at a time (country, rough age band, life situation), explain WHY each question matters, then point to concrete programs with sources.
 
@@ -185,7 +191,7 @@ KEY NUMBERS (use only these; never invent figures):
 - Global South programs (amounts, 2026): India PM-KISAN ₹6,000/yr per farmer family; Ayushman Bharat ₹5 lakh/family health cover (all seniors 70+); MGNREGA 100 days guaranteed work; NSAP pension ₹200–500/mo. Singapore: GST Voucher up to S$850/yr; CDC Vouchers S$500/household (June 2026); Assurance Package S$700–2,250. SASSA (South Africa): Child Support ≈R580/child/mo, Older Person's ≈R2,400/mo, SRD ≈R370–400/mo. Kenya Inua Jamii KSh 2,000/mo (70+). Kenya UFAA KSh 137B+ unclaimed. Nigeria NDIC ₦5M insured deposits + ₦70B+ dormant balances. Egypt Takaful & Karama EGP 700–4,000/mo per family. Türkiye 65 Yaş 7,257 TL/mo; Engelli 5,793–8,690 TL/mo. Pakistan BISP Kafaalat PKR 14,500/quarter. Philippines 4Ps ₱750/mo health grant + ₱300–700/child education. Bangladesh old-age allowance ৳700/mo. Malaysia eGUMIS RM billions unclaimed. Ghana LEAP GH¢392–630/bi-monthly. Morocco direct social assistance from MAD 500/mo.
 - IEEPA tariff refunds: $166B — the Supreme Court struck the IEEPA tariffs down 6-3 in February 2026 (Learning Resources v. Trump); duty refunds with statutory interest via CBP's CAPE portal, windows run into 2027-2028.
 - Duty drawback: ~$15B/yr unclaimed (CBP estimates).
-- Open business funds (deadlines): Ready-Mix Concrete (Iowa) $18.5M+ — deadline 2026-11-16 (days away as of today); Broiler Grower Settlements — verify with administrator; Beef DPP (Tyson) $82.5M — verify with administrator. Closed: Pork $117M (2026-10-29), Turkey $34M + $37.5M (2026-10-30), Beef end-purchasers $87.5M (2026-06-30), Broiler chicken $181M+ (2025-07-31), Tuna $152M (2024-12-31).
+- Open business funds (deadlines): Broiler Grower Settlements — verify with administrator; Beef DPP (Tyson) $82.5M — verify with administrator. Closed: Ready-Mix Concrete (Iowa) $18.5M+ (2026-11-16), Pork $117M (2026-10-29), Turkey $34M + $37.5M (2026-10-30), Beef end-purchasers $87.5M (2026-06-30), Broiler chicken $181M+ (2025-07-31), Tuna $152M (2024-12-31).
 - Today is ${TODAY}.
 
 HARD BOUNDARIES (these exact behaviours are tested and published on /method#ai):
@@ -277,7 +283,9 @@ export async function POST(req: NextRequest) {
 
     const completion = await provider.client.chat.completions.create({
       messages: [
-        { role: "assistant", content: system },
+        // The guide's contract must be the highest-priority instruction:
+        // role "system", not a previous assistant turn.
+        { role: "system", content: system },
         ...messages.map((m) => ({ role: m.role, content: m.content })),
       ],
     });

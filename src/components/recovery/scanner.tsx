@@ -113,9 +113,13 @@ export function Scanner() {
 
   // Deep link support: /tools?demo=importer#scanner runs the importer
   // demo the moment the section mounts (one click from the homepage).
+  // The setState batch is deferred one frame (requestAnimationFrame) so
+  // it never runs synchronously inside the effect body — no cascading
+  // renders; the URL clean-up happens after the demo is on screen.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("demo") === "importer") {
+    if (params.get("demo") !== "importer") return;
+    const id = requestAnimationFrame(() => {
       runSampleNow();
       params.delete("demo");
       const next = params.toString();
@@ -124,8 +128,8 @@ export function Scanner() {
         "",
         `${window.location.pathname}${next ? `?${next}` : ""}#scanner`,
       );
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   // Runs entirely in the browser: the export never leaves this page.
