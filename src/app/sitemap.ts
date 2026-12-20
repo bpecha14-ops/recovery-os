@@ -9,6 +9,9 @@ import { SITE_URL } from "@/lib/site";
 const STATIC_ROUTES = [
   "",
   "/about",
+  "/health",
+  "/embed",
+  "/audit",
   "/business",
   "/contribute",
   "/coverage",

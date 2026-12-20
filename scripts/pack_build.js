@@ -1,4 +1,4 @@
-// CivicClaim OS — Runable Prompt Pack: docx builder
+// CivicClaim — Runable Prompt Pack: docx builder
 // Cover: R1 (Pure Paragraph Left) + DM-1 palette (Deep Cyan — tech/AI)
 // Sections: cover (no footer) / front matter TOC (Roman) / body (Arabic from 1)
 const {
@@ -271,7 +271,7 @@ const pageHeader = () => new Header({
   children: [new Paragraph({
     alignment: AlignmentType.RIGHT,
     border: { bottom: { style: BorderStyle.SINGLE, size: 2, color: P.table.innerLine, space: 4 } },
-    children: [new TextRun({ text: "CivicClaim OS — Runable Prompt Pack", size: 16, color: "98A4AE", font: BODY_FONT })],
+    children: [new TextRun({ text: "CivicClaim — Runable Prompt Pack", size: 16, color: "98A4AE", font: BODY_FONT })],
   })],
 });
 
@@ -279,8 +279,8 @@ const bodyChildren = [];
 for (const ch of CHAPTERS) bodyChildren.push(...renderChapter(ch));
 
 const doc = new Document({
-  creator: "CivicClaim OS",
-  title: "CivicClaim OS — Runable Prompt Pack",
+  creator: "CivicClaim",
+  title: "CivicClaim — Runable Prompt Pack",
   styles: {
     default: {
       document: {
@@ -295,7 +295,7 @@ const doc = new Document({
     { // Section 1: Cover
       properties: { page: { size: pgSize, margin: { top: 0, bottom: 0, left: 0, right: 0 } } },
       children: buildCoverR1({
-        title: "CivicClaim OS — Runable Prompt Pack",
+        title: "CivicClaim — Runable Prompt Pack",
         subtitle: "18 промтов для сборки сайта в Runable: продукт, данные, дизайн, страницы, ИИ-гид, качество",
         englishLabel: "PROMPT ENGINEERING PACK",
         metaLines: [
@@ -303,7 +303,7 @@ const doc = new Document({
           "Продукт: 74 программы · 28 стран · 50 официальных источников",
           "Версия 1.0 · 15 ноября 2026",
         ],
-        footerLeft: "CivicClaim OS",
+        footerLeft: "CivicClaim",
         footerRight: "Runable Prompt Pack · 2026",
       }),
     },

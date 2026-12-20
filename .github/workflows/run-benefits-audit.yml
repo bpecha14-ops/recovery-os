@@ -1,0 +1,93 @@
+# Benefits hallucination audit — an external evaluation on Groq.
+#
+# Manual trigger only. scripts/run-benefits-audit.mjs asks chat models the
+# ground-truth questions in data/audits/scenarios.json and grades their replies
+# against the verified catalog records. It never touches the app: the matching
+# engine, /widget and /health stay deterministic and make no LLM calls.
+#
+# The result file data/audits/benefits-hallucination-<period>.json is what the
+# /audit page renders. Until a run produces it, /audit shows an honest
+# "pending" state; nothing is faked.
+name: run-benefits-audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      trials:
+        description: "Answers per scenario and model (1-5)"
+        required: false
+        default: "2"
+      models:
+        description: "Optional fixed model ids, comma-separated (skips discovery)"
+        required: false
+        default: ""
+      min_families:
+        description: "Distinct model families the run requires (fails if fewer respond)"
+        required: false
+        default: "2"
+      max_models:
+        description: "Most models to audit after discovery, one per family"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+
+# One run at a time; never cancel an audit half-way (the script checkpoints
+# every trial and resumes, but a killed run should be the exception).
+concurrency:
+  group: run-benefits-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Node 24 strips TypeScript types natively — the script imports the
+          # data layer (src/lib/*.ts) without a bundler.
+          node-version: 24
+
+      - name: Validate scenarios and grader (no network)
+        run: node --no-warnings scripts/run-benefits-audit.mjs --dry-run
+
+      - name: Ask the models and grade the replies
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TRIALS: ${{ github.event.inputs.trials || '2' }}
+          MODELS: ${{ github.event.inputs.models }}
+          MIN_FAMILIES: ${{ github.event.inputs.min_families || '2' }}
+          MAX_MODELS: ${{ github.event.inputs.max_models || '2' }}
+        run: |
+          set -euo pipefail
+          test -n "$GROQ_API_KEY" || { echo "GROQ_API_KEY secret is missing: add it under Settings > Secrets and variables > Actions"; exit 1; }
+          args=(--trials="$TRIALS" --min-families="$MIN_FAMILIES" --max-models="$MAX_MODELS")
+          if [ -n "$MODELS" ]; then args+=(--models="$MODELS"); fi
+          node --no-warnings scripts/run-benefits-audit.mjs "${args[@]}" | tee audit-run.log
+
+      - name: Commit the report only when it changed
+        run: |
+          if git diff --quiet -- data/audits/; then
+            echo "The report did not change — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/audits/benefits-hallucination-*.json"
+          git commit -m "chore(audit): cross-model benefits audit $(date -u +%F)"
+          git push
+
+      - name: Keep the run log and report as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benefits-audit-run
+          path: |
+            audit-run.log
+            data/audits/benefits-hallucination-*.json
+          if-no-files-found: ignore
+          retention-days: 30

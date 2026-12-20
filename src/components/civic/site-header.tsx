@@ -11,8 +11,8 @@ import { useI18n } from "@/lib/i18n/context";
 
 /**
  * CivicClaim global header — one nav across the whole product:
- * Programs · Coverage · Method · Data · About, a language switcher and
- * the single persistent call to action.
+ * Programs · Coverage · Method · Data · Health · Embed · About, a
+ * language switcher and the single persistent call to action.
  */
 
 export function SiteHeader() {
@@ -26,7 +26,10 @@ export function SiteHeader() {
     { href: "/coverage", label: navLabels[1] ?? "Coverage" },
     { href: "/method", label: navLabels[2] ?? "Method" },
     { href: "/data", label: navLabels[3] ?? "Data" },
-    { href: "/about", label: navLabels[4] ?? "About" },
+    { href: "/health", label: navLabels[4] ?? "Health" },
+    { href: "/embed", label: navLabels[5] ?? "Embed" },
+    { href: "/audit", label: navLabels[6] ?? "Audit" },
+    { href: "/about", label: navLabels[7] ?? "About" },
   ];
 
   return (
@@ -49,7 +52,7 @@ export function SiteHeader() {
         </Link>
 
         <nav
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-6 xl:flex"
           aria-label="Main navigation"
         >
           {NAV.map((item) => {
@@ -88,7 +91,7 @@ export function SiteHeader() {
               <Button
                 variant="outline"
                 size="icon"
-                className="h-9 w-9 border-cf-line bg-transparent text-zinc-300 lg:hidden"
+                className="h-9 w-9 border-cf-line bg-transparent text-zinc-300 xl:hidden"
                 aria-label={t("common.openMenu")}
               >
                 <Menu className="h-5 w-5" />

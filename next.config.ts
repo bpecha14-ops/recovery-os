@@ -66,6 +66,34 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // The embeddable widget is the one route other sites may frame.
+        // A later entry overrides an earlier one with the same key, so this
+        // relaxes frame-ancestors to `*` on /widget and /widget/[code] only;
+        // every other page keeps `frame-ancestors 'none'` + DENY above.
+        // X-Frame-Options cannot be removed, so it is overridden with a value
+        // that is not a directive defined by RFC 7034 (DENY, SAMEORIGIN,
+        // ALLOW-FROM); browsers that honour the CSP frame-ancestors directive
+        // apply it in preference.
+        source: "/widget/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "ALLOWALL" },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline'",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data:",
+              "font-src 'self' data:",
+              "connect-src 'self'",
+              "frame-ancestors *",
+              "base-uri 'self'",
+              "form-action 'self'",
+            ].join("; "),
+          },
+        ],
+      },
     ];
   },
 };

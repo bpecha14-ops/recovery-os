@@ -1,4 +1,4 @@
-// Shared library for the CivicClaim OS project-description docx.
+// Shared library for the CivicClaim project-description docx.
 // Implements the docx-skill rules: R1 cover recipe (DM-1 palette),
 // width-aware title layout (Cyrillic), calcCoverSpacing, Horizontal-Only
 // tables with DM-1 table tokens, Profile-A typography for a Russian doc.

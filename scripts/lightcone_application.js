@@ -243,7 +243,7 @@ content.push(h1("What are you working on?"));
 
 content.push(body("I build funding-intelligence tools that help small applicants stop wasting their time — and, just as often, tell them not to apply at all. The point of everything below is a single honest sentence a funder can act on: this application deserves your evening, that one does not."));
 
-content.push(body("I'm a solo founder in Kropyvnytskyi, Ukraine. Over the past year I've designed, built and shipped two complete production websites — GrantPro AI and CivicClaim OS — and assembled the first working version of a third product, the app Steady, using AI-assisted development: I direct the architecture, requirements, integrations, testing and releases myself; the machine writes code under my control. No team, no investors, no CS degree — a master's in pedagogy and a habit of shipping. Both websites are live and inspectable right now. This application is primarily about the first one, because that's where the funding would go."));
+content.push(body("I'm a solo founder in Kropyvnytskyi, Ukraine. Over the past year I've designed, built and shipped two complete production websites — GrantPro AI and CivicClaim — and assembled the first working version of a third product, the app Steady, using AI-assisted development: I direct the architecture, requirements, integrations, testing and releases myself; the machine writes code under my control. No team, no investors, no CS degree — a master's in pedagogy and a habit of shipping. Both websites are live and inspectable right now. This application is primarily about the first one, because that's where the funding would go."));
 
 content.push(h2("The problem: information asymmetry in funding"));
 
@@ -269,9 +269,9 @@ content.push(body("The whole point is honesty. A SKIP verdict costs me a user an
 
 content.push(body("Status, plainly: the product is live and complete, usage so far is organic word of mouth, and I have spent nothing on marketing. I don't yet have usage numbers I'd be proud to print, and I'd rather say that plainly than decorate it."));
 
-content.push(h2("CivicClaim OS (https://civicclaim.tech/) — the public-good sibling"));
+content.push(h2("CivicClaim (https://civicclaim.tech/) — the public-good sibling"));
 
-content.push(body("CivicClaim OS is a free, open layer of verified rights. It answers the question \u201cwhat am I entitled to, and how do I claim it?\u201d across money, benefits and pensions. The core rule is absolute: no source, no right in the output. Every right has an official quote, verification date and a specific next step. The AI only translates and explains already-verified text; it does not write facts. Eligibility is determined by deterministic rules, not AI."));
+content.push(body("CivicClaim is a free, open layer of verified rights. It answers the question \u201cwhat am I entitled to, and how do I claim it?\u201d across money, benefits and pensions. The core rule is absolute: no source, no right in the output. Every right has an official quote, verification date and a specific next step. The AI only translates and explains already-verified text; it does not write facts. Eligibility is determined by deterministic rules, not AI."));
 
 content.push(body("It has grown substantially since its first deployment. The project now runs on its own domain (civicclaim.tech) with a live public data layer: **74 verified programs across 28 countries, packaged as 37 structured Rights Packs** (country \u00d7 domain, quarterly-reviewed). Pensions — which started as the roadmap's next layer — **are already live**: 11 pension programs across 10 countries, alongside 61 benefits and 2 housing programs. The full catalog ships as a public, key-free CSV API and an open-source repository (github.com/bpecha14-ops/recovery-os), so every number above is independently checkable, and program counts on the site are computed from the open data files — never hardcoded."));
 
@@ -305,7 +305,7 @@ content.push(budgetTable([
 ]));
 
 content.push(body("", { after: 40 }));
-content.push(body("The ~$12,500 for pilots, specifically: onboarding a first cohort of real applicants — researchers, small nonprofits, first-time founders — through GrantPro's full workflow, with stipends for their time, and documenting what actually changes: hours not spent on doomed applications, decisions redirected to fundable programmes, drafts strengthened before submission. Running a first cohort of NGOs on Steady, same logic — stipends for their time, evidence out. Localizing CivicClaim OS into the languages where unclaimed benefits are largest. I don't want to buy users; I want evidence that the tools change outcomes."));
+content.push(body("The ~$12,500 for pilots, specifically: onboarding a first cohort of real applicants — researchers, small nonprofits, first-time founders — through GrantPro's full workflow, with stipends for their time, and documenting what actually changes: hours not spent on doomed applications, decisions redirected to fundable programmes, drafts strengthened before submission. Running a first cohort of NGOs on Steady, same logic — stipends for their time, evidence out. Localizing CivicClaim into the languages where unclaimed benefits are largest. I don't want to buy users; I want evidence that the tools change outcomes."));
 
 content.push(h2("The 12 months, roughly"));
 
@@ -313,11 +313,11 @@ content.push(body("**First quarter** — pilot cohorts recruited and running; Gr
 
 content.push(h2("Success criteria I'm willing to be checked against a year from now"));
 
-content.push(body("GrantPro has real cohort-verified evidence that it changes application decisions (I'll define the numbers with the first cohort, not invent them now). Steady has an NGO cohort that actually uses it and says so. CivicClaim OS is live in at least three languages beyond English. And all of it is still free for the people it's for."));
+content.push(body("GrantPro has real cohort-verified evidence that it changes application decisions (I'll define the numbers with the first cohort, not invent them now). Steady has an NGO cohort that actually uses it and says so. CivicClaim is live in at least three languages beyond English. And all of it is still free for the people it's for."));
 
 content.push(body("Everything public built with this funding stays free and open. Steady Business remains the self-funding commercial layer of Steady."));
 
-content.push(body("One structural note, since your platform lets funders recommend amounts rather than fixed tiers: **every additional dollar of runway converts one-to-one into full-time months on these projects, not into overhead.** At my cost base, $50,000 buys twelve uninterrupted months; a larger commitment buys proportionally more — deeper funding-programme coverage in GrantPro, more languages and Rights Pack domains in CivicClaim OS, a larger NGO cohort on Steady — and, critically, lets me commit to this full-time on a horizon longer than a single year, which is what dataset-building projects actually need to become self-sustaining. I'd rather state that plainly than pad the request: the work scales with time, and time is the only thing I'm buying."));
+content.push(body("One structural note, since your platform lets funders recommend amounts rather than fixed tiers: **every additional dollar of runway converts one-to-one into full-time months on these projects, not into overhead.** At my cost base, $50,000 buys twelve uninterrupted months; a larger commitment buys proportionally more — deeper funding-programme coverage in GrantPro, more languages and Rights Pack domains in CivicClaim, a larger NGO cohort on Steady — and, critically, lets me commit to this full-time on a horizon longer than a single year, which is what dataset-building projects actually need to become self-sustaining. I'd rather state that plainly than pad the request: the work scales with time, and time is the only thing I'm buying."));
 
 // ── Section 3: Who is involved? ──
 content.push(h1("Who is involved?"));
@@ -376,7 +376,7 @@ const doc = new Document({
           "Request: $50,000 over 12 months",
           "December 2026",
         ],
-        footerLeft: "GrantPro AI \u00b7 CivicClaim OS \u00b7 Steady",
+        footerLeft: "GrantPro AI \u00b7 CivicClaim \u00b7 Steady",
         footerRight: "lightconecommons.com",
       }),
     },

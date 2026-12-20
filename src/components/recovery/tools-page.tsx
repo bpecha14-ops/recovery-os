@@ -5,7 +5,7 @@ import { CivicModules } from "./civic-modules";
 import { InView } from "./in-view";
 
 /**
- * The toolkit page body: every interactive form of CivicClaim OS.
+ * The toolkit page body: every interactive form of CivicClaim.
  *
  * The three citizen modules (search → wizard → claim assistant) mount
  * immediately — they are the reason visitors come here. The business

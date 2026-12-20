@@ -11,7 +11,7 @@ const headerDict = {
   ],
   ariaMainNav: "Main navigation",
   ariaMobileNav: "Mobile navigation",
-  ariaHome: "CivicClaim OS home",
+  ariaHome: "CivicClaim home",
 };
 
 export default headerDict;

@@ -3,11 +3,10 @@ import Link from "next/link";
 /**
  * /404 — the honest missing page. No cute illustration theater: state
  * plainly what happened, offer the three real destinations (scan,
- * library, coverage), and get out of the way. Rendered inside the
- * global layout, so the living night-LA backdrop and the header stay.
+ * library, coverage), and get out of the way. Rendered inside the site
+ * chrome, so the living night-LA backdrop and the header stay.
  */
-
-export default function NotFound() {
+export function NotFoundContent() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
       <p className="font-mono text-xs tracking-widest text-amber-300/80">

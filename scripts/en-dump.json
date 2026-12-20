@@ -19,14 +19,14 @@
     ],
     "ariaMainNav": "Main navigation",
     "ariaMobileNav": "Mobile navigation",
-    "ariaHome": "RecoveryOS home"
+    "ariaHome": "CivicClaim home"
   },
   "hero": {
     "pill": "The Supreme Court struck the IEEPA tariffs down 6–3",
     "titleA": "The world is owed ",
     "titleGold": "money",
     "titleB": " it forgot about.",
-    "subtitle": "RecoveryOS maps every official unclaimed-money database on Earth — for your business and for your own name — then files and tracks claims until checks arrive in your account.",
+    "subtitle": "CivicClaim maps every official unclaimed-money database on Earth — for your business and for your own name — then files and tracks claims until checks arrive in your account.",
     "ctaScan": "Run a free scan",
     "ctaLibrary": "Explore the world library — free",
     "trustNoFee": "No recovery, no fee",
@@ -57,7 +57,7 @@
     "eyebrow": "How it works",
     "headingA": "Every business has an AP team.",
     "headingGold": "None has a recoveries team.",
-    "lead": "Accounts payable watches what goes out. Nobody watches what comes back — refunds, settlements, drawback, fee corrections. RecoveryOS is that missing department, priced so it only exists when it pays for itself.",
+    "lead": "Accounts payable watches what goes out. Nobody watches what comes back — refunds, settlements, drawback, fee corrections. CivicClaim is that missing department, priced so it only exists when it pays for itself.",
     "steps": [
       {
         "title": "Connect your data",
@@ -273,7 +273,7 @@
       "conservativeNote": "Conservative ranges — final payout depends on your evidence and total claims submitted to each fund.",
       "ieepaIncluded": "Includes IEEPA tariff refunds of {low}–{high} (duties back + statutory interest, before filing costs).",
       "missedClosed": "You also missed {low}–{high} in claims that already closed. Monitoring makes sure that never happens again.",
-      "claimCta": "Claim with RecoveryOS",
+      "claimCta": "Claim with CivicClaim",
       "scanAnother": "Scan another file"
     },
     "match": {
@@ -286,7 +286,7 @@
       "estimatedRecovery": "Estimated recovery",
       "whoCanClaimLabel": "Who can claim: ",
       "evidenceLabel": "Evidence: ",
-      "claimCta": "Claim with RecoveryOS",
+      "claimCta": "Claim with CivicClaim",
       "closedCta": "Closed — join watchlist",
       "officialSite": "Official site"
     },
@@ -413,7 +413,7 @@
       },
       {
         "question": "Is this legal advice? Are you a law firm?",
-        "answer": "No. RecoveryOS is not a law firm and does not provide legal advice. We do data work: parsing, matching, evidence packaging, validation and tracking. Claims are filed with the official court-appointed administrators, and where a jurisdiction requires licensed counsel, we partner with them. You can always file any claim yourself for free — we link every administrator site so you can."
+        "answer": "No. CivicClaim is not a law firm and does not provide legal advice. We do data work: parsing, matching, evidence packaging, validation and tracking. Claims are filed with the official court-appointed administrators, and where a jurisdiction requires licensed counsel, we partner with them. You can always file any claim yourself for free — we link every administrator site so you can."
       },
       {
         "question": "How accurate are the estimates?",
@@ -503,14 +503,14 @@
       "Duty drawback",
       "Launch list"
     ],
-    "legal1": "RecoveryOS is not a law firm, an accountant, or a licensed customs broker, and nothing on this site is legal, tax, or financial advice. The Living Library links to official government databases and court-appointed administrators — individuals can always file directly, for free. Recovery estimates are modeling aids based on public filings and historical payout ratios; actual recoveries depend on your evidence, eligibility, and the total claims each fund receives.",
+    "legal1": "CivicClaim is not a law firm, an accountant, or a licensed customs broker, and nothing on this site is legal, tax, or financial advice. The Living Library links to official government databases and court-appointed administrators — individuals can always file directly, for free. Recovery estimates are modeling aids based on public filings and historical payout ratios; actual recoveries depend on your evidence, eligibility, and the total claims each fund receives.",
     "legal2": "Settlement fund facts, class windows, and deadlines are compiled from public court filings and official administrator notices as of late October 2026 and may change without notice. Always verify deadlines with the official settlement administrator before relying on them. Claims are always filed by you or through properly licensed partners, and funds flow directly to your account.",
-    "copyright": "© 2026 RecoveryOS. All rights reserved.",
+    "copyright": "© 2026 CivicClaim. All rights reserved.",
     "ariaProduct": "Product",
     "ariaChannels": "Channels"
   },
   "claim": {
-    "title": "Claim with RecoveryOS",
+    "title": "Claim with CivicClaim",
     "titleDone": "Claim pack requested",
     "descriptionDone": "Check your inbox — we only ask for the documents the administrator actually requires.",
     "descriptionContext": "We'll prepare the paperwork for {context} and confirm every deadline with the official administrator. You pay only when funds arrive.",
@@ -546,7 +546,7 @@
     "send": "Send message",
     "placeholder": "Ask Goldie anything…",
     "disclaimer": "AI answers can be imperfect — verify fund details with the official administrators linked on this page.",
-    "greeting": "Hello! I'm **Goldie**, your RecoveryOS scout. Ask me anything about unclaimed money — the World Library, settlement deadlines, tariff refunds, or how the scanner works. I answer in any language you like.",
+    "greeting": "Hello! I'm **Goldie**, your CivicClaim scout. Ask me anything about unclaimed money — the World Library, settlement deadlines, tariff refunds, or how the scanner works. I answer in any language you like.",
     "suggestions": [
       "How do I find unclaimed money for free?",
       "What is the IEEPA $166B refund?",
@@ -600,14 +600,14 @@
       ]
     },
     "ask": {
-      "how": "Explain how RecoveryOS works in simple terms.",
+      "how": "Explain how CivicClaim works in simple terms.",
       "library": "How does the World Library search work, and is it really free?",
       "channels": "Which recovery channel fits my business best?",
       "scanner": "How does the scanner match my purchases to settlement funds?",
       "settlements": "Which settlement funds are still open and closing soon?",
       "ieepa": "How do I claim IEEPA tariff refunds through CBP CAPE?",
-      "pricing": "What does RecoveryOS cost, and when do I pay?",
-      "faq": "Is RecoveryOS legitimate, and is it legal advice?",
+      "pricing": "What does CivicClaim cost, and when do I pay?",
+      "faq": "Is CivicClaim legitimate, and is it legal advice?",
       "waitlist": "What do I get by joining the waitlist?"
     }
   }

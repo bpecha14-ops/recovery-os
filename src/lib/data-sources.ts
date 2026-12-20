@@ -1,5 +1,5 @@
 /**
- * CivicClaim OS — slim registry module for the overview page.
+ * CivicClaim — slim registry module for the overview page.
  *
  * The main page must NOT ship the full PROGRAMS array (141 KB). It only
  * needs regions, the data-source registry, headline stats and program

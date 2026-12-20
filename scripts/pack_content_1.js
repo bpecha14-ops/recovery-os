@@ -1,4 +1,4 @@
-// CivicClaim OS — Runable Prompt Pack: content part 1 (intro + P0..P8)
+// CivicClaim — Runable Prompt Pack: content part 1 (intro + P0..P8)
 // Block types: h2 | p | prompt | bullets | table
 
 const INTRO = {

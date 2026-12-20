@@ -5,7 +5,7 @@ const toolsDict = {
     titleGold: "toolkit",
     titleB: " — check, calculate, file.",
     subtitle:
-      "Every interactive form of CivicClaim OS lives on this page: search official programs, check your eligibility anonymously, build a filing checklist, scan business purchases and estimate tariff refunds. Nothing is uploaded — the final decision always rests with the official program operator.",
+      "Every interactive form of CivicClaim lives on this page: search official programs, check your eligibility anonymously, build a filing checklist, scan business purchases and estimate tariff refunds. Nothing is uploaded — the final decision always rests with the official program operator.",
     jump: "Jump to a form",
     backHome: "Back to the overview",
   },

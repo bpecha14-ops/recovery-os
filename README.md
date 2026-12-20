@@ -1,4 +1,8 @@
-# CivicClaim (RecoveryOS) — Unclaimed Capital Recovery OS
+# CivicClaim
+
+A free navigator of official benefits, compensations, tax credits, refunds
+and unclaimed money. Every answer carries an official source and the date
+it was last checked. No source, no result.
 
 Live at **https://civicclaim.tech** (that domain is the primary production
 URL; older deployment URLs 308-redirect to it). Status: **Live Public
@@ -67,10 +71,51 @@ bun run dev                 # http://localhost:3000 (or: npm run dev:next)
 Environment: `DATABASE_URL` (SQLite by default, any Prisma-supported
 database in production).
 
+## Verified infrastructure
+
+Four pieces make the catalog checkable from outside. None of them calls
+an LLM: the matching engine, the widget and the link check are plain code
+over the same data files.
+
+- **Source health** — [`/health`](https://civicclaim.tech/health) shows the
+  last real outcome of every official link the site cites. A weekly GitHub
+  Actions job (`check-sources`) requests each URL with
+  `scripts/check-sources.mjs` and stores the result in
+  `data/source-health.json`. A 403 or 429 from a WAF is reported as
+  bot-blocked, and so is a bot-protection page served with HTTP 200 (a
+  Cloudflare challenge, an Incapsula shell, a "verifying your request" notice).
+  A 404 is reported as not found, a timeout as unreachable, and a page only
+  counts as ok when the request really answered with content. Links that
+  fail are flagged for manual re-verification; the program records themselves
+  are never edited by the script.
+- **Rule pack export** — `scripts/export-rules.mjs` writes the verified
+  catalog to `public/data/civicclaim-rules.v1.json` together with a JSON
+  Schema in `public/schemas/`. Every rule carries its official source,
+  check date, amount, deadline and next step, and the file carries a SHA-256
+  hash of its rules. The export is covered by CC BY 4.0. `--check` fails when
+  the committed file is older than the data layer; the test suite runs it.
+- **Embeddable widget** — [`/embed`](https://civicclaim.tech/embed) documents
+  the widget at `/widget` and `/widget/[code]`. It renders from the bare root
+  layout: no header, footer, fonts, stylesheet, pageview beacon or AI guide.
+  It sets no cookies, stores nothing, sends nothing about the visitor and
+  makes no request after load. The only value read from the URL is an
+  allowlisted two-letter jurisdiction code. `/widget` is the only route that
+  may be framed; every other page sends `frame-ancestors 'none'`.
+- **Cross-model audit** — [`/audit`](https://civicclaim.tech/audit) is an
+  external evaluation, not a product feature. `scripts/run-benefits-audit.mjs`
+  asks chat models on Groq the questions in `data/audits/scenarios.json` and
+  grades the replies against the verified catalog records with deterministic
+  string rules. The scenarios are validated fail-closed: every expected fact
+  must be the record's own field and every "trap" answer must come from a
+  different real record. The workflow (`run-benefits-audit`) is started by hand
+  from GitHub Actions. Until a run has produced `data/audits/benefits-hallucination-<YYYY-MM>.json`,
+  the page says so and shows only the deterministic catalog baseline.
+  `RUN_CIVICCLAIM_AUDIT_RU.md` has the step-by-step instructions (in Russian).
+
 ## Tests
 
 ```bash
-npm test                    # Vitest — 79 tests
+npm test                    # Vitest — 182 tests
 ```
 
 The suite enforces the project's core promises: every program record
@@ -80,6 +125,16 @@ is sanctions-clean with ISO-correct flags, the eligibility engine's
 boundaries are deterministic, the scan engine's math (including the
 $120,000 → $123,044 IEEPA demo) is pinned, and every count shown in
 shipped copy equals the live data layer.
+
+The infrastructure above is pinned the same way. The committed rule pack
+must equal what the data layer produces today and validate against its own
+schema; the link classifier must give 200, redirect, 403, 429, 404, a
+Cloudflare challenge, an Incapsula shell and a timeout their own status
+(checked against a local
+HTTP server, no outbound network); the widget must ship no request, storage
+or tracker code and only allowlisted codes; the audit scenarios must come from
+real records, and `/audit` must show its pending state until a real report
+exists.
 
 ## Privacy — read this first
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Merge cover + body into the final CivicClaim OS concept note PDF."""
+"""Merge cover + body into the final CivicClaim concept note PDF."""
 from pypdf import PdfReader, PdfWriter
 
 A4_W, A4_H = 595.28, 841.89
@@ -20,7 +20,7 @@ writer.add_page(normalize_page_to_a4(PdfReader(cover_pdf).pages[0]))
 for page in PdfReader(body_pdf).pages:
     writer.add_page(normalize_page_to_a4(page))
 writer.add_metadata({
-    "/Title": "CivicClaim OS — глобальный навигатор прав и денег. Концепт-нота",
+    "/Title": "CivicClaim — глобальный навигатор прав и денег. Концепт-нота",
     "/Author": "Z.ai",
     "/Creator": "Z.ai",
     "/Subject": "Бесплатная глобальная инфраструктура доступа людей к их правам и деньгам",

@@ -42,7 +42,7 @@ export function SiteFooter() {
           </div>
 
           <nav
-            className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm sm:grid-cols-3"
+            className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm sm:grid-cols-4"
             aria-label="Footer"
           >
             <div className="flex flex-col gap-3">
@@ -69,6 +69,20 @@ export function SiteFooter() {
               </Link>
               <Link href="/impact" className="text-zinc-400 transition-colors hover:text-cf-cyan">
                 {t("site.footer.impact")}
+              </Link>
+              <Link href="/health" className="text-zinc-400 transition-colors hover:text-cf-cyan">
+                {t("site.footer.health")}
+              </Link>
+            </div>
+            <div className="flex flex-col gap-3">
+              <Link href="/embed" className="text-zinc-400 transition-colors hover:text-cf-cyan">
+                {t("site.footer.embed")}
+              </Link>
+              <Link href="/widget" className="text-zinc-400 transition-colors hover:text-cf-cyan">
+                {t("site.footer.widget")}
+              </Link>
+              <Link href="/audit" className="text-zinc-400 transition-colors hover:text-cf-cyan">
+                {t("site.footer.audit")}
               </Link>
             </div>
             <div className="flex flex-col gap-3">

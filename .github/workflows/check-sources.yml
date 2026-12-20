@@ -1,0 +1,52 @@
+# Weekly link check of every official source the data layer ships.
+#
+# Pure Node script, no LLM, no API key (see scripts/check-sources.mjs). The
+# run rewrites data/source-health.json only when a status, final URL or
+# content hash changed, so a quiet week produces no commit. The /health page
+# renders whatever snapshot is committed.
+name: check-sources
+
+on:
+  schedule:
+    # Weekly, Monday 04:17 UTC (an off-peak minute to avoid scheduler spikes).
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One run at a time; a queued run supersedes an in-flight one.
+concurrency:
+  group: check-sources
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Node 24 strips TypeScript types natively — the checker imports the
+          # data layer (src/lib/*.ts) without a bundler or tsx.
+          node-version: 24
+
+      - name: Validate the collected link list (no network)
+        run: node --no-warnings scripts/check-sources.mjs --dry-run
+
+      - name: Request every official link
+        run: node --no-warnings scripts/check-sources.mjs
+
+      - name: Commit the snapshot only when it changed
+        run: |
+          if git diff --quiet -- data/source-health.json; then
+            echo "No status, final URL or content hash changed — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source-health.json
+          git commit -m "chore(health): source check $(date -u +%F)"
+          git push

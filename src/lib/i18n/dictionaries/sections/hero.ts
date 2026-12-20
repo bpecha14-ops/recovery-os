@@ -4,7 +4,7 @@ const heroDict = {
   titleGold: "money",
   titleB: " it never told you about.",
   subtitle:
-    "CivicClaim OS maps official benefits, compensations, tax credits and unclaimed money across 28 countries — from the US, Canada, Europe and Australia to the Middle East, Asia and Africa — then walks you to the official claim, hand in hand. Free forever for individuals.",
+    "CivicClaim maps official benefits, compensations, tax credits and unclaimed money across 28 countries — from the US, Canada, Europe and Australia to the Middle East, Asia and Africa — then walks you to the official claim, hand in hand. Free forever for individuals.",
   ctaScan: "Check what I'm owed",
   ctaLibrary: "Browse programs — free",
   trustNoFee: "Free forever for individuals",

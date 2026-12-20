@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build RecoveryOS_World_Registry.xlsx + CSV from the dumped registry JSON."""
+"""Build CivicClaim_World_Registry.xlsx + CSV from the dumped registry JSON."""
 import json
 import csv
 import sys
@@ -19,8 +19,8 @@ from templates.base import (
 )
 
 SRC = "/home/z/my-project/scripts/out/world-registry.json"
-OUT_XLSX = "/home/z/my-project/download/RecoveryOS_World_Registry.xlsx"
-OUT_CSV = "/home/z/my-project/download/RecoveryOS_World_Registry_Sources.csv"
+OUT_XLSX = "/home/z/my-project/download/CivicClaim_World_Registry.xlsx"
+OUT_CSV = "/home/z/my-project/download/CivicClaim_World_Registry_Sources.csv"
 
 with open(SRC, encoding="utf-8") as f:
     data = json.load(f)
@@ -33,7 +33,7 @@ wb = Workbook()
 # ---------------------------------------------------------------- Summary ---
 ws = wb.active
 ws.title = "Summary"
-setup_sheet(ws, title="RecoveryOS — The World Library · Global Registry of Unclaimed Money", last_col=7)
+setup_sheet(ws, title="CivicClaim — The World Library · Global Registry of Unclaimed Money", last_col=7)
 
 # KPI band (row 4-5)
 kpis = [

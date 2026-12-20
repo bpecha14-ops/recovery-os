@@ -3,10 +3,10 @@
 ---
 Task ID: 2
 Agent: main (Z.ai)
-Task: RecoveryOS — MVP «движка найденных денег» (One-Page App, Next.js 16) по запросу «собирай все что необходимо — делай МВП — строй сайт»
+Task: CivicClaim — MVP «движка найденных денег» (One-Page App, Next.js 16) по запросу «собирай все что необходимо — делай МВП — строй сайт»
 
 Work Log:
-- Идея утверждена пользователем: RecoveryOS = аутсорсинговый «отдел взысканий» для SMB; каналы: class actions, IEEPA-возвраты, drawback, фрахт-аудиты, R&D-кредиты, unclaimed property.
+- Идея утверждена пользователем: CivicClaim = аутсорсинговый «отдел взысканий» для SMB; каналы: class actions, IEEPA-возвраты, drawback, фрахт-аудиты, R&D-кредиты, unclaimed property.
 - Research: 10 поисков (EmpCo, CMA, ASA, FTC + открытые фонды). Реальные кейсы в БД: Pork $117M (DDL 29.10.2026), Turkey $34M+$37.5M (DDL 30.10.2026), Ready-Mix Iowa (DDL 16.11.2026), Broiler Growers (verify), Beef DPP Tyson $82.5M (verify), закрытые: Beef $87.5M (30.06.2026), Broiler Chicken $181M+ (2025), Tuna $152M (2024).
 - Stack: Next.js 16 App Router, TS, Tailwind 4, shadcn/ui, Prisma+SQLite, framer-motion. Только маршрут `/` (skill-ограничение): SPA из 12 клиентских компонентов.
 - Файлы: src/lib/recovery-data.ts (типы, 8 фондов, IEEPA-константы, канал-карточки), src/lib/scan-engine.ts (CSV/TSV-парсер с header-detection, токен-матчинг с нормализацией фраз, IEEPA-проценты, SAMPLE_CSV), api/scan + api/waitlist (zod, upsert), prisma: WaitlistEntry + ScanRun.
@@ -150,7 +150,7 @@ fonts, 1024MB heap cap, English-only) every known failure vector is closed.
 ---
 Task ID: 5
 Agent: main (Z.ai)
-Task: CivicClaim OS — полная трансформация RecoveryOS в глобальный навигатор прав и денег (US/CA/EU/AU) + концепт-нота PDF
+Task: CivicClaim — полная трансформация CivicClaim в глобальный навигатор прав и денег (US/CA/EU/AU) + концепт-нота PDF
 
 Work Log:
 - Отчёт: CivicClaim_OS_Concept_Note_RU.pdf (download/, 14 стр., QA PASS) — Template 07 Crystal Blue, TOC с кликабельными ссылками, диаграмма невостребованных денег по 4 рынкам, 8 таблиц, источники [1-13]. Скрипты: scripts/civicclaim_report.py + civicclaim_cover.html + civicclaim_merge.py.
@@ -158,9 +158,9 @@ Work Log:
 - Движок: src/lib/eligibility-engine.ts — детерминированный матчер по структурированным правилам (residency/age/income/household/employment/situations/housing), verdict match/near-miss, объяснимость per-criterion.
 - Модули (клиентские): coverage.tsx (рынки+статы), global-search.tsx (фильтры страна/категория/поиск, 41 карточка, бейджи верификации), eligibility-wizard.tsx (9 шагов с подсказками «зачем мы спрашиваем», анонимно, результаты с Why it matched / What is missing), claim-assistant.tsx (чек-листы с прогрессом в localStorage, документы, дедлайны, официальная ссылка подачи), data-engine.tsx (реестр источников, SLA свежести, CC BY 4.0), sponsorship.tsx (3 слоя: free/API/sponsor + метрики доноров), program-card.tsx, civic-modules.tsx (hand-off search/wizard → claim).
 - ИИ: /api/ai-chat — новый глобальный гид: каталог программ инжектится из PROGRAMS (не дрейфует от сайта), hand-holding протокол (1 уточняющий вопрос → 2-4 программы с sourceUrl и верификацией), guardrail против программ вне каталога, запрет юрсоветов/персданных.
-- Ребрендинг: layout.tsx metadata, header (CivicClaim OS + новый nav 8 пунктов), hero (новые статы $70B / A$21.2B / 25% EITC, CTA на #eligibility/#search), how (3 шага citizen-flow), footer (юридические дисклеймеры под навигатор информации), waitlist → partner & sponsor list, ai-guide SECTION_SPOTS (+coverage/search/eligibility/claim/engine/sponsor), словари: новая секция civic, обновлены hero/header/how/footer/waitlist/assistant/guide/common.
+- Ребрендинг: layout.tsx metadata, header (CivicClaim + новый nav 8 пунктов), hero (новые статы $70B / A$21.2B / 25% EITC, CTA на #eligibility/#search), how (3 шага citizen-flow), footer (юридические дисклеймеры под навигатор информации), waitlist → partner & sponsor list, ai-guide SECTION_SPOTS (+coverage/search/eligibility/claim/engine/sponsor), словари: новая секция civic, обновлены hero/header/how/footer/waitlist/assistant/guide/common.
 - Багфиксы QA: label htmlFor для чекбоксов (wizard situations + claim steps), set-state-in-effect в claim-assistant (render-phase preselect + lazy hydration) и ai-assistant (render-phase re-localization), use-mobile → useSyncExternalStore, .vercel в eslint ignores, советы Goldie автоскрытие 14s→7s.
-- Верификация (agent-browser): / рендер ✓ (title CivicClaim OS), wizard сквозной прогон US/67/low/retired/senior/renter → 10 match + 5 near-miss ✓, hand-off в claim assistant ✓ (SNAP 5 шагов), чек шага → localStorage ✓, поиск 41 карточка ✓, Goldie чат: ответ с программами/суммами/статусами верификации ✓, мобайл 390px без overflow + меню ✓, scan/waitlist API → SQLite ✓, lint 0 ошибок, dev.log чист.
+- Верификация (agent-browser): / рендер ✓ (title CivicClaim), wizard сквозной прогон US/67/low/retired/senior/renter → 10 match + 5 near-miss ✓, hand-off в claim assistant ✓ (SNAP 5 шагов), чек шага → localStorage ✓, поиск 41 карточка ✓, Goldie чат: ответ с программами/суммами/статусами верификации ✓, мобайл 390px без overflow + меню ✓, scan/waitlist API → SQLite ✓, lint 0 ошибок, dev.log чист.
 
 Stage Summary:
 - Живой глобальный MVP: 41 официальная программа 4 рынков, анонимный eligibility-визард с объяснимостью, claim-ассистент с чек-листами, открытый реестр данных, ИИ-гид с инжектом базы.

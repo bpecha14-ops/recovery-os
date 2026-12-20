@@ -6,7 +6,7 @@
  */
 const siteDict = {
   header: {
-    nav: ["Programs", "Coverage", "Method", "Data", "About"],
+    nav: ["Programs", "Coverage", "Method", "Data", "Health", "Embed", "Audit", "About"],
     cta: "Check what I'm owed",
     menu: "Open menu",
     home: "CivicClaim — home",
@@ -24,6 +24,10 @@ const siteDict = {
     impact: "Impact",
     contribute: "Contribute",
     organizations: "For organizations",
+    health: "Source health",
+    embed: "Rule pack & widget",
+    widget: "Embeddable widget",
+    audit: "Hallucination audit",
     infoNote:
       "Information about rights, not legal advice. Every figure links to its official source and verification date.",
   },

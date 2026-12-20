@@ -5,6 +5,7 @@
   "description": "CivicClaim — free navigator of official benefits, compensations, tax credits, refunds and unclaimed money. No source — no result.",
   "scripts": {
     "dev": "node scripts/serve-prod.js 2>&1 | tee dev.log",
+    "prebuild": "node scripts/export-rules.mjs --build-hook",
     "build": "NODE_OPTIONS=--max-old-space-size=1024 next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
     "start": "NODE_ENV=production node .next/standalone/server.js",
     "lint": "eslint .",

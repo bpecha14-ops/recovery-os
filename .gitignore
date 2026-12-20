@@ -75,3 +75,8 @@ upload/
 prod.log
 dev.log
 .tmp-bg/
+
+# audit run checkpoints (resumable partial state, never committed)
+data/audits/.*.checkpoint.json
+data/audits/.*.tmp
+data/audits/*.tmp

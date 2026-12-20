@@ -3,7 +3,7 @@ const waitlistDict = {
   headingA: "Fund a country. Fund a",
   headingGold: "public good.",
   lead:
-    "Join the institutions, NGOs and sponsors shaping CivicClaim OS: API access with freshness SLAs, change alerts on tracked programs, country and category sponsorships, and open datasets under CC BY 4.0. Founding partners get direct input on the roadmap.",
+    "Join the institutions, NGOs and sponsors shaping CivicClaim: API access with freshness SLAs, change alerts on tracked programs, country and category sponsorships, and open datasets under CC BY 4.0. Founding partners get direct input on the roadmap.",
   perks: ["No card, no commitment", "Founding-partner roadmap access"],
   spotsClaimed: "Partner spots claimed",
   spotsNote: "Founding cohort is capped — spots go in order of signup.",

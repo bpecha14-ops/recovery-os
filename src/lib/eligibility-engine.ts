@@ -1,5 +1,5 @@
 /**
- * CivicClaim OS — deterministic eligibility engine.
+ * CivicClaim — deterministic eligibility engine.
  *
  * The engine evaluates structured criteria from programs-data against an
  * anonymous user profile. It NEVER sends the profile anywhere: matching runs

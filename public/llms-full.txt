@@ -62,6 +62,14 @@ Importers & SMBs — recovering IEEPA tariffs, drawback and B2B settlements with
 
 The Public Directory Index ships as a public, key-free CSV/JSON API (https://civicclaim.tech/data), so every headline number is independently checkable; program counts on the site are computed from the data files, never hardcoded. The code is open source: github.com/bpecha14-ops/recovery-os. Directory compilation and metadata are published under CC BY 4.0; official texts remain under their sources' terms. The Rights Pack format is designed for compatibility with existing open systems like OpenFisca, allowing NGOs and diaspora groups to add packages for their countries without a programmer.
 
+The verified catalog is also exported as a versioned rule pack with a JSON Schema: https://civicclaim.tech/data/civicclaim-rules.v1.json and https://civicclaim.tech/schemas/civicclaim-rules.v1.schema.json (same CC BY 4.0 license). Each rule carries its official source link, check date, amount, deadline, next step and a SHA-256 hash of the whole export, so another system can consume the rules without scraping pages and can detect a stale copy.
+
+## Verification infrastructure
+
+- Source health (https://civicclaim.tech/health): a weekly GitHub Actions job requests every official link the site cites and records the real outcome. A 403 or 429 from a WAF is shown as bot-blocked, a 404 as not found, a timeout as unreachable; nothing is reported as ok unless the request really answered. The snapshot is data/source-health.json in the repository, and the page shows the run environment it came from.
+- Embeddable widget (https://civicclaim.tech/embed): a static list of verified programs by jurisdiction that other sites can frame. It sets no cookies, stores nothing, sends nothing about the visitor and makes no request after load. Only an allowlisted two-letter jurisdiction code is read from the URL; /widget can be framed, every other page cannot.
+- Cross-model audit (https://civicclaim.tech/audit): an external script asks third-party chat models the same benefit questions and grades their replies against the verified catalog records (amounts, deadlines, official links). The question set is data/audits/scenarios.json. CivicClaim's matching engine, the widget and the health check are deterministic and make no LLM calls. The audit runs only by manual trigger in GitHub Actions, and the page shows a pending state until a run has produced a report.
+
 ## Expansion model
 
 Money is only the first layer. The same Rights Pack structure — deterministic rules + anchor sources + named verifier sign-off — extends to subsidies and tax reliefs, housing benefits, land-plot and property entitlements, family and childcare payments, healthcare cost reimbursement, and disaster compensation. Every pack a local NGO adds becomes a public good every other organization in that country inherits.
@@ -78,10 +86,14 @@ Money is only the first layer. The same Rights Pack structure — deterministic 
 - [About](https://civicclaim.tech/about) — the project and its principles
 - [For organizations](https://civicclaim.tech/business) — pricing tiers, the commercial API and pilot requests
 - [Contribute](https://civicclaim.tech/contribute) — add a Rights Pack
+- [Source health](https://civicclaim.tech/health) — the last check of every official link the site cites, with the honest status of each
+- [Embed](https://civicclaim.tech/embed) — the embeddable widget, the live preview and the iframe markup
+- [Audit](https://civicclaim.tech/audit) — the cross-model audit of benefit facts and links next to the deterministic catalog baseline
+- [Rule pack](https://civicclaim.tech/data/civicclaim-rules.v1.json) — machine-readable export of the verified catalog, CC BY 4.0
 
 ## Facts
 
-- Name: CivicClaim (CivicClaim OS)
+- Name: CivicClaim
 - URL: https://civicclaim.tech
 - Status: Live Public Beta (v1.0)
 - Founder: Bohdan Ovchynnikov — solo founder, Kropyvnytskyi, Ukraine
@@ -89,5 +101,6 @@ Money is only the first layer. The same Rights Pack structure — deterministic 
 - Coverage: 74 programs, 28 countries, 65 official sources
 - Verified unclaimed total tracked: $186 billion; IEEPA tariff-refund opportunity: $166 billion
 - Code: github.com/bpecha14-ops/recovery-os
-- Data license: CC BY 4.0 (Public Directory Index)
+- Data license: CC BY 4.0 (Public Directory Index and the rule pack export)
+- Integrity pages: /health (weekly link check), /embed (zero-tracker widget), /audit (external cross-model audit)
 - Compliance: OFAC-sanctioned jurisdictions excluded from the registry

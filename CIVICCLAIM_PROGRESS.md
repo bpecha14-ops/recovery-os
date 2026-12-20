@@ -15,7 +15,7 @@ Branch: `fix/civicclaim-full-bugbash` · Live site: https://civicclaim.tech · R
 ## Status: COMPLETE — all four phases finished, tested, verified, deployed
 
 Final production verification (https://civicclaim.tech, 2026-12-14):
-all 21 routes HTTP 200 · 0 × RecoveryOS in served HTML · llms.txt/llms-full
+all 21 routes HTTP 200 · 0 × CivicClaim in served HTML · llms.txt/llms-full
 carry the corrected "65 official sources" + precise pension wording ·
 Israel program pages serve https BTL links · waitlist validation live ·
 `$120,000 → $123,044` IEEPA demo intact. Local gates at merge time:

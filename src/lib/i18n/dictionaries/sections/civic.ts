@@ -4,7 +4,7 @@ const civicDict = {
     headingA: "One engine, ",
     headingGold: "28 countries",
     headingB: ", built to scale worldwide.",
-    lead: "CivicClaim OS covers 28 countries across seven regions — from the US, Canada, Europe and Australia to the Middle East, Asia and Africa. The AI guide answers in any language, and the interface ships in English with Russian in beta — adding a locale or a country is a process, not a rewrite.",
+    lead: "CivicClaim covers 28 countries across seven regions — from the US, Canada, Europe and Australia to the Middle East, Asia and Africa. The AI guide answers in any language, and the interface ships in English with Russian in beta — adding a locale or a country is a process, not a rewrite.",
     marketsTitle: "Live coverage",
     sourcesTitle: "Open Data Engine sources",
     freeNote: "Free for people. Sustainable infrastructure for organizations. Sponsored growth for new countries and languages.",
@@ -122,7 +122,7 @@ const civicDict = {
     eyebrow: "Module 4 — Open Public Data Engine",
     headingA: "Where the data comes from —",
     headingGold: "and stays fresh",
-    lead: "Every record in CivicClaim OS traces back to an official source. The engine ingests three ways: open APIs where they exist, monitored public pages where they don't, and documented request-access registries where the law asks for it. Our compilation and metadata are published under CC BY 4.0.",
+    lead: "Every record in CivicClaim traces back to an official source. The engine ingests three ways: open APIs where they exist, monitored public pages where they don't, and documented request-access registries where the law asks for it. Our compilation and metadata are published under CC BY 4.0.",
     accessTitle: "How to read this table",
     access: {
       "open-api": "Open API — auto-ingested on a schedule",
@@ -144,7 +144,7 @@ const civicDict = {
     headingA: "A public layer,",
     headingGold: "an institutional layer",
     headingB: ", a sponsor layer.",
-    lead: "CivicClaim OS never sells user requests and never puts citizen access behind a paywall. Institutions pay for service and guarantees; sponsors fund expansion. That is the whole business model.",
+    lead: "CivicClaim never sells user requests and never puts citizen access behind a paywall. Institutions pay for service and guarantees; sponsors fund expansion. That is the whole business model.",
     layers: [
       {
         name: "Public layer — free forever",

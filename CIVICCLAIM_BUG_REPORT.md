@@ -92,7 +92,7 @@ New Vitest suite (`npm test`): 7 files, 79 tests — data integrity (Zod), rule-
 | --- | --- | --- | --- | --- |
 | C9 | 🟡 | `src/components/recovery/` (13 files) | Dead code from the pre-redesign UI: header, footer, hero, how-it-works, faq, pricing, channels, coverage, sponsorship, data-engine, business-cta, business-hero, tools-hub — 0 importers; the live design uses the `civic/*` layer | FIXED — deleted (in git history) |
 | C10 | 🟡 | `recovery/header.tsx:42` | Logo link `href="#"` with aria-label "home" — dead button (inside the dead header) | FIXED — removed with C9 |
-| C11 | 🔵 | i18n dictionaries (8 strings) + 4 file headers | Stale brand: "RecoveryOS" in live UI copy — button "Claim with RecoveryOS" (×3), footer lead, business page lead, waitlist label, FAQ answer, tools section title | FIXED — all → "CivicClaim"; remaining "RecoveryOS" mentions are explicitly labeled heritage (ai-chat prompt, README title = repo name) |
+| C11 | 🔵 | i18n dictionaries (8 strings) + 4 file headers | Stale brand: "CivicClaim" in live UI copy — button "Claim with CivicClaim" (×3), footer lead, business page lead, waitlist label, FAQ answer, tools section title | FIXED — all → "CivicClaim"; remaining "CivicClaim" mentions are explicitly labeled heritage (ai-chat prompt, README title = repo name) |
 
 ### Phase 3 audit — verified clean (browser, production build, 375px viewport)
 
@@ -116,7 +116,7 @@ New Vitest suite (`npm test`): 7 files, 79 tests — data integrity (Zod), rule-
 | — | 🟢 | Stripe (payment SDK) | **absent** (mentions are a CSS-design comment and CSV-export format names) |
 | — | 🟢 | hardcoded secrets / `.env` / logs in git | **0** (strict pattern scan over tracked files; `.gitignore` covers `.env*`, `db/*.db*`, `.git-creds`, `.vercel-token`) |
 | — | 🟢 | `href="#"`, dead buttons | **0** (link-audit: 27 hrefs, all resolve) |
-| — | 🟢 | stale "RecoveryOS" in live copy | **0** (only explicitly-labeled heritage notes + README repo-name title) |
+| — | 🟢 | stale "CivicClaim" in live copy | **0** (only explicitly-labeled heritage notes + README repo-name title) |
 
 ### E2E verification (local, fresh production build)
 
@@ -126,7 +126,7 @@ New Vitest suite (`npm test`): 7 files, 79 tests — data integrity (Zod), rule-
 ### Deploy & production verification
 
 - Branch `fix/civicclaim-full-bugbash` merged into `main` (merge commit `c35aacc`, non-force) and pushed — Vercel auto-deployed **https://civicclaim.tech**.
-- Live checks (2026-12-14): all 21 prod routes HTTP 200 · 0 × RecoveryOS in served HTML · llms.txt + llms-full carry "65 official sources" (was 66) · pension sentence matches the data (11/10/2/61) · Israel program pages serve https BTL links · `/api/waitlist` validates live · sitemap/robots OK.
+- Live checks (2026-12-14): all 21 prod routes HTTP 200 · 0 × CivicClaim in served HTML · llms.txt + llms-full carry "65 official sources" (was 66) · pension sentence matches the data (11/10/2/61) · Israel program pages serve https BTL links · `/api/waitlist` validates live · sitemap/robots OK.
 - Non-coder summary delivered: `CIVICCLAIM_DEPLOY_STEPS_RU.md`.
 
 ## FINAL TALLY

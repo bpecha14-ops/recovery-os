@@ -69,7 +69,7 @@ const guideDict = {
     ],
   },
   ask: {
-    how: "Explain how CivicClaim OS works in simple terms.",
+    how: "Explain how CivicClaim works in simple terms.",
     tools: "Walk me through the toolkit — which form should I start with?",
     search: "Which countries and categories can I search right now?",
     eligibility: "How does the anonymous eligibility check work?",
@@ -80,8 +80,8 @@ const guideDict = {
     scanner: "How does the scanner match my purchases to settlement funds?",
     settlements: "Which settlement funds are still open and closing soon?",
     ieepa: "How do I claim IEEPA tariff refunds through CBP CAPE?",
-    sponsor: "How is CivicClaim OS funded, and what do sponsors get?",
-    faq: "Is CivicClaim OS legitimate, and is it legal advice?",
+    sponsor: "How is CivicClaim funded, and what do sponsors get?",
+    faq: "Is CivicClaim legitimate, and is it legal advice?",
     waitlist: "What do I get by joining the partner list?",
   },
 };

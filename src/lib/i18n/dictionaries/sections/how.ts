@@ -4,7 +4,7 @@ const howDict = {
   headingGold: "hundreds of sites",
   headingB: ". Ask once.",
   lead:
-    "Rights and money are scattered across ministries, agencies and registries — and most people never learn what they were owed. CivicClaim OS flips the model: you answer a few questions, and official programs line up to explain themselves. For businesses, the same engine scans purchases against open settlements and tariff refunds.",
+    "Rights and money are scattered across ministries, agencies and registries — and most people never learn what they were owed. CivicClaim flips the model: you answer a few questions, and official programs line up to explain themselves. For businesses, the same engine scans purchases against open settlements and tariff refunds.",
   steps: [
     {
       title: "Tell it who you are — roughly",

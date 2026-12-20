@@ -1,5 +1,5 @@
 /**
- * CivicClaim OS — global programs database (first-echelon markets).
+ * CivicClaim — global programs database (first-echelon markets).
  *
  * Every record points to an OFFICIAL government source (no middlemen).
  * Verification model: "verified" — key facts cross-checked against the

@@ -1,4 +1,4 @@
-// CivicClaim OS — Runable Prompt Pack: content part 2 (P9..P17 + appendices)
+// CivicClaim — Runable Prompt Pack: content part 2 (P9..P17 + appendices)
 
 const P9 = {
   id: "p9",

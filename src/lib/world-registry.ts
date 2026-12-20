@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// CivicClaim (heritage codebase name: RecoveryOS) — The World Library
+// CivicClaim — The World Library
 // A living registry of official unclaimed-money databases, market by market.
 //
 // Every entry points to an official / government-backed service.
