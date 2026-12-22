@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T00:59:50.038Z",
+  "generatedAt": "2026-12-22T02:45:09.119Z",
   "tool": "scripts/check-sources.mjs",
   "runEnvironment": "github-actions",
   "settings": {
@@ -10,47 +10,47 @@
   },
   "summary": {
     "total": 254,
-    "reachable": 151,
+    "reachable": 147,
     "ok": 113,
-    "redirect": 38,
-    "botBlocked": 32,
+    "redirect": 34,
+    "botBlocked": 33,
     "notFound": 22,
     "clientError": 0,
     "serverError": 0,
     "broken": 22,
-    "unreachable": 49,
-    "changedHashes": 25,
+    "unreachable": 52,
+    "changedHashes": 15,
     "stale": 0,
     "withCheckDate": 148,
     "byStatus": {
       "ok": 113,
-      "redirect": 38,
-      "bot-blocked": 32,
+      "redirect": 34,
+      "bot-blocked": 33,
       "not-found": 22,
       "client-error": 0,
       "server-error": 0,
-      "unreachable": 49
+      "unreachable": 52
     },
     "byKind": {
       "catalog-source": {
         "total": 41,
         "ok": 19,
-        "redirect": 6,
+        "redirect": 5,
         "bot-blocked": 4,
         "not-found": 2,
         "client-error": 0,
         "server-error": 0,
-        "unreachable": 10
+        "unreachable": 11
       },
       "program-apply": {
         "total": 74,
         "ok": 28,
-        "redirect": 10,
-        "bot-blocked": 11,
+        "redirect": 8,
+        "bot-blocked": 12,
         "not-found": 10,
         "client-error": 0,
         "server-error": 0,
-        "unreachable": 15
+        "unreachable": 16
       },
       "program-source": {
         "total": 74,
@@ -65,12 +65,12 @@
       "registry-source": {
         "total": 65,
         "ok": 37,
-        "redirect": 11,
+        "redirect": 10,
         "bot-blocked": 6,
         "not-found": 2,
         "client-error": 0,
         "server-error": 0,
-        "unreachable": 9
+        "unreachable": 10
       }
     },
     "uniqueUrls": 184
@@ -97,7 +97,7 @@
         }
       ],
       "contentHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
-      "previousHash": null,
+      "previousHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
       "hashChanged": false
     },
     {
@@ -319,7 +319,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
-      "previousHash": null,
+      "previousHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
       "hashChanged": false
     },
     {
@@ -583,8 +583,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "1d06307157d13be5fa2f32db206bdb619f91254a1599536fc941bb66c1f9c17e",
-      "previousHash": "4ba1b6ac18a098c9f5d5f5f72fa9af8e97b2d32531a3a62bcde7a05bb6a0288c",
-      "hashChanged": true
+      "previousHash": "1d06307157d13be5fa2f32db206bdb619f91254a1599536fc941bb66c1f9c17e",
+      "hashChanged": false
     },
     {
       "id": "catalog:eu-your-europe",
@@ -636,8 +636,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
-      "previousHash": "9141218c8b0d017a4552b70b607187c6768812a7aa2fbeaf3830b69c3c89a20a",
+      "contentHash": "75e02d1a1fb56767e2a4607e356497ef9a5b5fa04a9c263b99f55e09bb12a397",
+      "previousHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
       "hashChanged": true
     },
     {
@@ -702,7 +702,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
-      "previousHash": null,
+      "previousHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
       "hashChanged": false
     },
     {
@@ -738,7 +738,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "2b8cd1a23f62fb0d422302afb208f1af19b4b0243bc51310a5a82027068fddad",
-      "previousHash": null,
+      "previousHash": "2b8cd1a23f62fb0d422302afb208f1af19b4b0243bc51310a5a82027068fddad",
       "hashChanged": false
     },
     {
@@ -768,9 +768,9 @@
       "url": "https://www.fema.gov/about/openfema",
       "programPath": null,
       "checkedAt": null,
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": "https://www.fema.gov/about/reports-and-data/openfema",
       "redirects": [
         {
@@ -779,8 +779,8 @@
           "to": "https://www.fema.gov/about/reports-and-data/openfema"
         }
       ],
-      "contentHash": "a3f561f36f92fe521cd1b4fa37a3ec449061d60ee0b32063b62536661f45eed2",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "a3f561f36f92fe521cd1b4fa37a3ec449061d60ee0b32063b62536661f45eed2",
       "hashChanged": false
     },
     {
@@ -803,9 +803,9 @@
           "to": "https://www.ftc.gov/enforcement/refunds"
         }
       ],
-      "contentHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
+      "contentHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
       "previousHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "catalog:us-irs",
@@ -839,9 +839,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8975c37971a606e6233eb7235f615146981ce0db831d2155d8fe75ef423c4625",
-      "previousHash": null,
-      "hashChanged": false
+      "contentHash": "bfc34a562a47d9d530b5767fa488665c4b8720e9b331975d8262ab8cbf7e1f18",
+      "previousHash": "8975c37971a606e6233eb7235f615146981ce0db831d2155d8fe75ef423c4625",
+      "hashChanged": true
     },
     {
       "id": "catalog:us-sec",
@@ -876,8 +876,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "3575b8e887ae719873f9f7d628a9834a7df8c8807be6445d1b7da48b3eaf710a",
-      "previousHash": "e34d71c8d359ac14946f27c8ea19ac506fe97159e1c36fbea00da5bfe745ed98",
-      "hashChanged": true
+      "previousHash": "3575b8e887ae719873f9f7d628a9834a7df8c8807be6445d1b7da48b3eaf710a",
+      "hashChanged": false
     },
     {
       "id": "program:ae-social-welfare:source",
@@ -888,13 +888,13 @@
       "url": "https://u.ae/en/information-and-services/social-affairs/social-welfare/social-welfare-programmes",
       "programPath": "/programs/united-arab-emirates/ae-social-welfare",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
+      "status": "unreachable",
+      "reason": "timeout",
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "cbf705c76da10cd0e2dff0bf328aae07a6e019e26c12e11ec1553d2495de2942",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "cbf705c76da10cd0e2dff0bf328aae07a6e019e26c12e11ec1553d2495de2942",
       "hashChanged": false
     },
     {
@@ -906,9 +906,9 @@
       "url": "https://www.servicesaustralia.gov.au/age-pension/eligibility",
       "programPath": "/programs/australia/au-age-pension",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -924,9 +924,9 @@
       "url": "https://www.servicesaustralia.gov.au/age-pension",
       "programPath": "/programs/australia/au-age-pension",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -996,9 +996,9 @@
       "url": "https://www.servicesaustralia.gov.au/child-care-subsidy",
       "programPath": "/programs/australia/au-ccs",
       "checkedAt": "2026-12-11",
-      "status": "bot-blocked",
-      "reason": "http-403",
-      "httpStatus": 403,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -1068,9 +1068,9 @@
       "url": "https://www.servicesaustralia.gov.au/family-tax-benefit",
       "programPath": "/programs/australia/au-ftb",
       "checkedAt": "2026-12-11",
-      "status": "bot-blocked",
-      "reason": "http-403",
-      "httpStatus": 403,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -1086,9 +1086,9 @@
       "url": "https://www.servicesaustralia.gov.au/jobseeker-payment/how-to-claim",
       "programPath": "/programs/australia/au-jobseeker",
       "checkedAt": "2026-12-11",
-      "status": "bot-blocked",
-      "reason": "http-403",
-      "httpStatus": 403,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -1104,9 +1104,9 @@
       "url": "https://www.servicesaustralia.gov.au/jobseeker-payment",
       "programPath": "/programs/australia/au-jobseeker",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -1158,9 +1158,9 @@
       "url": "https://www.servicesaustralia.gov.au/medicare-card",
       "programPath": "/programs/australia/au-medicare",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -1518,8 +1518,8 @@
         }
       ],
       "contentHash": "aa991403f8c740e2888e816798d6d406bda9950804553090a073988296480646",
-      "previousHash": "ae9a7027c9b7c8b6a5d6da036e3eda38f382c6dd64f65eb2a1f64bcabcd4a92d",
-      "hashChanged": true
+      "previousHash": "aa991403f8c740e2888e816798d6d406bda9950804553090a073988296480646",
+      "hashChanged": false
     },
     {
       "id": "program:ca-oas:source",
@@ -1536,8 +1536,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "d850db0f0a57e60b7d0c2863e4be1e99894da61676390460dd9b41a033e73aef",
-      "previousHash": "67de504f111db4b2aaeffd122bf0c638189cab08b4b140ea5bac2ab735529bfa",
-      "hashChanged": true
+      "previousHash": "d850db0f0a57e60b7d0c2863e4be1e99894da61676390460dd9b41a033e73aef",
+      "hashChanged": false
     },
     {
       "id": "program:ca-unclaimed:apply",
@@ -1625,8 +1625,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
-      "previousHash": "9141218c8b0d017a4552b70b607187c6768812a7aa2fbeaf3830b69c3c89a20a",
+      "contentHash": "75e02d1a1fb56767e2a4607e356497ef9a5b5fa04a9c263b99f55e09bb12a397",
+      "previousHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
       "hashChanged": true
     },
     {
@@ -1643,8 +1643,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
-      "previousHash": "9141218c8b0d017a4552b70b607187c6768812a7aa2fbeaf3830b69c3c89a20a",
+      "contentHash": "75e02d1a1fb56767e2a4607e356497ef9a5b5fa04a9c263b99f55e09bb12a397",
+      "previousHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
       "hashChanged": true
     },
     {
@@ -1661,8 +1661,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
-      "previousHash": "9141218c8b0d017a4552b70b607187c6768812a7aa2fbeaf3830b69c3c89a20a",
+      "contentHash": "75e02d1a1fb56767e2a4607e356497ef9a5b5fa04a9c263b99f55e09bb12a397",
+      "previousHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
       "hashChanged": true
     },
     {
@@ -1679,8 +1679,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
-      "previousHash": "9141218c8b0d017a4552b70b607187c6768812a7aa2fbeaf3830b69c3c89a20a",
+      "contentHash": "75e02d1a1fb56767e2a4607e356497ef9a5b5fa04a9c263b99f55e09bb12a397",
+      "previousHash": "a44d3c1215b457f6fb09e50f54335c6e2cfae366d8fcfadc5e7020d490e964a2",
       "hashChanged": true
     },
     {
@@ -1860,10 +1860,10 @@
       "url": "https://wwwd.caf.fr/",
       "programPath": "/programs/france/fr-apl",
       "checkedAt": "2026-12-11",
-      "status": "redirect",
-      "reason": "redirect-2",
+      "status": "unreachable",
+      "reason": "empty-page",
       "httpStatus": 200,
-      "finalUrl": "https://wwwd.caf.fr/MaintenanceNocturne.html",
+      "finalUrl": "https://wwwd.caf.fr/wps/portal/caffr/login/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_RzNHD2MDYwMLIP9jQwCjX1MvUIdnQ0MXE31wwkpiAJKG-AAjgZA_VGElBTkRhikOyoqAgBWh8td/dz/d5/L2dBISEvZ0FBIS9nQSEh/",
       "redirects": [
         {
           "from": "https://wwwd.caf.fr/",
@@ -1873,12 +1873,12 @@
         {
           "from": "https://wwwd.caf.fr/wps/portal/caffr",
           "status": 302,
-          "to": "https://wwwd.caf.fr/MaintenanceNocturne.html"
+          "to": "https://wwwd.caf.fr/wps/portal/caffr/login/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_RzNHD2MDYwMLIP9jQwCjX1MvUIdnQ0MXE31wwkpiAJKG-AAjgZA_VGElBTkRhikOyoqAgBWh8td/dz/d5/L2dBISEvZ0FBIS9nQSEh/"
         }
       ],
-      "contentHash": "c5c08801f1db77b63bf40b6f89c2c86386f02b474697386a1904713115848d5c",
-      "previousHash": "d02c46faf02896ac047dfef388155568bc8b50eb43f841f538902b225626c925",
-      "hashChanged": true
+      "contentHash": null,
+      "previousHash": "c5c08801f1db77b63bf40b6f89c2c86386f02b474697386a1904713115848d5c",
+      "hashChanged": false
     },
     {
       "id": "program:fr-apl:source",
@@ -1918,10 +1918,10 @@
       "url": "https://wwwd.caf.fr/",
       "programPath": "/programs/france/fr-rsa",
       "checkedAt": "2026-12-11",
-      "status": "redirect",
-      "reason": "redirect-2",
+      "status": "unreachable",
+      "reason": "empty-page",
       "httpStatus": 200,
-      "finalUrl": "https://wwwd.caf.fr/MaintenanceNocturne.html",
+      "finalUrl": "https://wwwd.caf.fr/wps/portal/caffr/login/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_RzNHD2MDYwMLIP9jQwCjX1MvUIdnQ0MXE31wwkpiAJKG-AAjgZA_VGElBTkRhikOyoqAgBWh8td/dz/d5/L2dBISEvZ0FBIS9nQSEh/",
       "redirects": [
         {
           "from": "https://wwwd.caf.fr/",
@@ -1931,12 +1931,12 @@
         {
           "from": "https://wwwd.caf.fr/wps/portal/caffr",
           "status": 302,
-          "to": "https://wwwd.caf.fr/MaintenanceNocturne.html"
+          "to": "https://wwwd.caf.fr/wps/portal/caffr/login/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_RzNHD2MDYwMLIP9jQwCjX1MvUIdnQ0MXE31wwkpiAJKG-AAjgZA_VGElBTkRhikOyoqAgBWh8td/dz/d5/L2dBISEvZ0FBIS9nQSEh/"
         }
       ],
-      "contentHash": "c5c08801f1db77b63bf40b6f89c2c86386f02b474697386a1904713115848d5c",
-      "previousHash": "d02c46faf02896ac047dfef388155568bc8b50eb43f841f538902b225626c925",
-      "hashChanged": true
+      "contentHash": null,
+      "previousHash": "c5c08801f1db77b63bf40b6f89c2c86386f02b474697386a1904713115848d5c",
+      "hashChanged": false
     },
     {
       "id": "program:fr-rsa:source",
@@ -1983,7 +1983,7 @@
         }
       ],
       "contentHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
-      "previousHash": null,
+      "previousHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
       "hashChanged": false
     },
     {
@@ -2007,7 +2007,7 @@
         }
       ],
       "contentHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
-      "previousHash": null,
+      "previousHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
       "hashChanged": false
     },
     {
@@ -2115,13 +2115,13 @@
       "url": "https://www.btl.gov.il/English%20Homepage/Benefits/Old%20Age%20Insurance/Pages/Pensionrates.aspx",
       "programPath": "/programs/israel/il-old-age-pension",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "reset",
-      "httpStatus": null,
+      "status": "ok",
+      "reason": null,
+      "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": null,
-      "previousHash": "8d0c50af10489b08e567b16d50be9dabc43b394fe705089586b5ea2cc3f62ad7",
+      "contentHash": "8d0c50af10489b08e567b16d50be9dabc43b394fe705089586b5ea2cc3f62ad7",
+      "previousHash": null,
       "hashChanged": false
     },
     {
@@ -2391,7 +2391,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
-      "previousHash": null,
+      "previousHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
       "hashChanged": false
     },
     {
@@ -2409,7 +2409,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
-      "previousHash": null,
+      "previousHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
       "hashChanged": false
     },
     {
@@ -2455,8 +2455,8 @@
           "to": "https://maroc.ma/ar"
         }
       ],
-      "contentHash": "5b4ed9594625cc7784044962d54471935855bd18a1c9a4adf0f2fe89f03712d5",
-      "previousHash": "d69fc406e620e568a511c435350d49c01338d7479f2a5deb46150a04bddd17ca",
+      "contentHash": "299439f6a7348c22c065b1fbb96179dd1276eeb83d7edc2d1fda69caec781664",
+      "previousHash": "5b4ed9594625cc7784044962d54471935855bd18a1c9a4adf0f2fe89f03712d5",
       "hashChanged": true
     },
     {
@@ -2546,7 +2546,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "c62728f0274e04022e76988667efade84f93b0df99758eb437f8c3e021007bbf",
-      "previousHash": null,
+      "previousHash": "c62728f0274e04022e76988667efade84f93b0df99758eb437f8c3e021007bbf",
       "hashChanged": false
     },
     {
@@ -2582,7 +2582,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
-      "previousHash": null,
+      "previousHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
       "hashChanged": false
     },
     {
@@ -2600,7 +2600,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
-      "previousHash": null,
+      "previousHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
       "hashChanged": false
     },
     {
@@ -2888,7 +2888,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "295c6001f5e904bfdc88bbba922a4c2f251a8443ebdd0bea975c541992427a35",
-      "previousHash": null,
+      "previousHash": "295c6001f5e904bfdc88bbba922a4c2f251a8443ebdd0bea975c541992427a35",
       "hashChanged": false
     },
     {
@@ -2906,7 +2906,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
-      "previousHash": null,
+      "previousHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
       "hashChanged": false
     },
     {
@@ -2924,7 +2924,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "295c6001f5e904bfdc88bbba922a4c2f251a8443ebdd0bea975c541992427a35",
-      "previousHash": null,
+      "previousHash": "295c6001f5e904bfdc88bbba922a4c2f251a8443ebdd0bea975c541992427a35",
       "hashChanged": false
     },
     {
@@ -2942,7 +2942,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
-      "previousHash": null,
+      "previousHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
       "hashChanged": false
     },
     {
@@ -3032,7 +3032,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
-      "previousHash": null,
+      "previousHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
       "hashChanged": false
     },
     {
@@ -3050,7 +3050,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
-      "previousHash": null,
+      "previousHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
       "hashChanged": false
     },
     {
@@ -3086,7 +3086,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "8c41427b8af231674e40b16612863250db36b63c6ea454ba68ceee473557f30a",
-      "previousHash": null,
+      "previousHash": "8c41427b8af231674e40b16612863250db36b63c6ea454ba68ceee473557f30a",
       "hashChanged": false
     },
     {
@@ -3140,7 +3140,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "b0d7b601d4cb67ab8b2095e98a140021e75731124627da9b3674b6c28a6f597b",
-      "previousHash": null,
+      "previousHash": "b0d7b601d4cb67ab8b2095e98a140021e75731124627da9b3674b6c28a6f597b",
       "hashChanged": false
     },
     {
@@ -3158,7 +3158,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "2b1d57fc4e64428bcd6f22dd685c7cd8cf8b456350e8f903c8d75974b43d9489",
-      "previousHash": null,
+      "previousHash": "2b1d57fc4e64428bcd6f22dd685c7cd8cf8b456350e8f903c8d75974b43d9489",
       "hashChanged": false
     },
     {
@@ -3181,9 +3181,9 @@
           "to": "https://www.ftc.gov/enforcement/refunds"
         }
       ],
-      "contentHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
+      "contentHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
       "previousHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:us-ftc-refunds:source",
@@ -3205,9 +3205,9 @@
           "to": "https://www.ftc.gov/enforcement/refunds"
         }
       ],
-      "contentHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
+      "contentHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
       "previousHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:us-hud-voucher:apply",
@@ -3564,9 +3564,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8975c37971a606e6233eb7235f615146981ce0db831d2155d8fe75ef423c4625",
-      "previousHash": null,
-      "hashChanged": false
+      "contentHash": "bfc34a562a47d9d530b5767fa488665c4b8720e9b331975d8262ab8cbf7e1f18",
+      "previousHash": "8975c37971a606e6233eb7235f615146981ce0db831d2155d8fe75ef423c4625",
+      "hashChanged": true
     },
     {
       "id": "program:us-wic:apply",
@@ -3769,8 +3769,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "69637dadfb3348f22aba8190ee838506f1bf1e351f43fcd4e0296606031d59a9",
-      "previousHash": "da0f4b95360a197d5918d309d40f9375e3113c7081696661d9b1d868632117af",
-      "hashChanged": true
+      "previousHash": "69637dadfb3348f22aba8190ee838506f1bf1e351f43fcd4e0296606031d59a9",
+      "hashChanged": false
     },
     {
       "id": "registry:BE:be-cdc",
@@ -3786,9 +3786,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "437f96d4ada05a4a0cb85a733812278c7ad725d132c8976e04ada73b6aa7989f",
-      "previousHash": null,
-      "hashChanged": false
+      "contentHash": "1595eb08df8202e0a56849c3440af4180d0d68a0424fc5a66213444fe823f2de",
+      "previousHash": "437f96d4ada05a4a0cb85a733812278c7ad725d132c8976e04ada73b6aa7989f",
+      "hashChanged": true
     },
     {
       "id": "registry:BH:bh-cbb",
@@ -3829,7 +3829,7 @@
         }
       ],
       "contentHash": "ce71d5b8bcbe5a3f7d7892302810516885d860109e96e6a05fa68dc4452e0492",
-      "previousHash": null,
+      "previousHash": "ce71d5b8bcbe5a3f7d7892302810516885d860109e96e6a05fa68dc4452e0492",
       "hashChanged": false
     },
     {
@@ -3925,7 +3925,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "33997bd4b42f827814f57105e48578c8cd0775709d51fb3315afd0f83eb1230a",
-      "previousHash": null,
+      "previousHash": "33997bd4b42f827814f57105e48578c8cd0775709d51fb3315afd0f83eb1230a",
       "hashChanged": false
     },
     {
@@ -3943,8 +3943,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "18b6160cb2d89bdd22e124b3fe07b2c526829c4d876a23a80831a0913fa1c4fe",
-      "previousHash": "dada727879c92f76e80e45508f61428b7543c1de1b25e3d56671118dac4610e5",
-      "hashChanged": true
+      "previousHash": "18b6160cb2d89bdd22e124b3fe07b2c526829c4d876a23a80831a0913fa1c4fe",
+      "hashChanged": false
     },
     {
       "id": "registry:DE:de-heirs",
@@ -3961,7 +3961,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "dad5a712cb3494452f45d473c1b58563d5d1f5f3dd6a6e783e556969f1cff4a5",
-      "previousHash": null,
+      "previousHash": "dad5a712cb3494452f45d473c1b58563d5d1f5f3dd6a6e783e556969f1cff4a5",
       "hashChanged": false
     },
     {
@@ -3997,8 +3997,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "e24e3464de982702c477793d575bf73dd6e9c6323874cd9e17284ee2b1a7dc19",
-      "previousHash": "2a1f2e69fe7cacc9e101ffe00c7dbc5c2f6ecf37b2587f2139134a140f05b828",
-      "hashChanged": true
+      "previousHash": "e24e3464de982702c477793d575bf73dd6e9c6323874cd9e17284ee2b1a7dc19",
+      "hashChanged": false
     },
     {
       "id": "registry:ES:es-banks",
@@ -4021,8 +4021,8 @@
         }
       ],
       "contentHash": "ab164638667b756f99139333f8aeaf811c7a73bbbf18f822e5a3783ceba327e1",
-      "previousHash": "cc7d12df5515b48c7dfff146762c845d8e7d607c931a7d5cc811949be9edc651",
-      "hashChanged": true
+      "previousHash": "ab164638667b756f99139333f8aeaf811c7a73bbbf18f822e5a3783ceba327e1",
+      "hashChanged": false
     },
     {
       "id": "registry:FR:fr-ciclade",
@@ -4039,7 +4039,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "3ff8e6ab3de0ee267b3d441457dad9a36b0df4bc6ac06d9acdb0f3a069c939d2",
-      "previousHash": null,
+      "previousHash": "3ff8e6ab3de0ee267b3d441457dad9a36b0df4bc6ac06d9acdb0f3a069c939d2",
       "hashChanged": false
     },
     {
@@ -4087,8 +4087,8 @@
         }
       ],
       "contentHash": "b8b4f1333ccb205f045e90cfa9608510bd3122b417bf63482ea42066fb35e191",
-      "previousHash": "91237467f84d75419b9daae400d4834544486e111e9ed25c1191cdb058c78c90",
-      "hashChanged": true
+      "previousHash": "b8b4f1333ccb205f045e90cfa9608510bd3122b417bf63482ea42066fb35e191",
+      "hashChanged": false
     },
     {
       "id": "registry:HK:hk-mpf",
@@ -4105,7 +4105,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "9bdbfa7cd3bb0b77bfdf62b83293120661bc18207351e0c94697337dfe0293b3",
-      "previousHash": null,
+      "previousHash": "9bdbfa7cd3bb0b77bfdf62b83293120661bc18207351e0c94697337dfe0293b3",
       "hashChanged": false
     },
     {
@@ -4123,8 +4123,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "85199bd7dc41dd6eb0f75613cee75de1e5829fcee911848b18b851c0b6222149",
-      "previousHash": "0f0ee486093c4bf62dc0a74d210549275fcaf90e52a5b917f835e95f528100c0",
-      "hashChanged": true
+      "previousHash": "85199bd7dc41dd6eb0f75613cee75de1e5829fcee911848b18b851c0b6222149",
+      "hashChanged": false
     },
     {
       "id": "registry:IE:ie-dormant",
@@ -4153,23 +4153,12 @@
       "url": "https://passbook.epfindia.gov.in",
       "programPath": null,
       "checkedAt": null,
-      "status": "redirect",
-      "reason": "redirect-2",
-      "httpStatus": 200,
-      "finalUrl": "https://passbook.epfindia.gov.in/MemberPassBook/login",
-      "redirects": [
-        {
-          "from": "https://passbook.epfindia.gov.in",
-          "status": 302,
-          "to": "https://passbook.epfindia.gov.in/MemberPassBook/"
-        },
-        {
-          "from": "https://passbook.epfindia.gov.in/MemberPassBook/",
-          "status": 302,
-          "to": "https://passbook.epfindia.gov.in/MemberPassBook/login"
-        }
-      ],
-      "contentHash": "e86910f7f7cddc593120d6c77c32208057c07a8210d33119da7272764ee66bd6",
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
+      "finalUrl": null,
+      "redirects": [],
+      "contentHash": null,
       "previousHash": "e86910f7f7cddc593120d6c77c32208057c07a8210d33119da7272764ee66bd6",
       "hashChanged": false
     },
@@ -4224,8 +4213,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "3465e42d1154a9ae8ca77036e3669982c1b91ca9d372dc63e36b416474b8c53f",
-      "previousHash": "4791cd4b1819596536de678e87b9f554084aadf68e0b4d41c2942b4cc3319e43",
-      "hashChanged": true
+      "previousHash": "3465e42d1154a9ae8ca77036e3669982c1b91ca9d372dc63e36b416474b8c53f",
+      "hashChanged": false
     },
     {
       "id": "registry:IT:it-mef",
@@ -4241,8 +4230,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "99650e3cd1c355379ff7554217c17a6df215d4e790c64faa6e6f9fb9e8204076",
-      "previousHash": "319de66b1098004b8f8ecfb209988bb127853f3e1fca6178348dab4d3d26e61e",
+      "contentHash": "1ab03a30be0bcf72f585cdd83f32496a3bf75bed2446a90945cfcc1633c45c69",
+      "previousHash": "99650e3cd1c355379ff7554217c17a6df215d4e790c64faa6e6f9fb9e8204076",
       "hashChanged": true
     },
     {
@@ -4362,8 +4351,8 @@
         }
       ],
       "contentHash": "193f6e3309632f3e5b885489a985377ac20154f33133a116217bbd1671b672fd",
-      "previousHash": "8077f103c87bdda3679967ce87c3b822cf0ae20050c99b0a53eb6bda924eb311",
-      "hashChanged": true
+      "previousHash": "193f6e3309632f3e5b885489a985377ac20154f33133a116217bbd1671b672fd",
+      "hashChanged": false
     },
     {
       "id": "registry:LB:lb-bdl",
@@ -4398,7 +4387,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "c88e2119a1d198b8ca78d7b768abec79482dfa99c6e32ca20d21e101ecb08df8",
-      "previousHash": null,
+      "previousHash": "c88e2119a1d198b8ca78d7b768abec79482dfa99c6e32ca20d21e101ecb08df8",
       "hashChanged": false
     },
     {
@@ -4451,8 +4440,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "47e6bb79792223687837fe7c2b936e3df15325fb932c3508dabb3f5a5d91bb52",
-      "previousHash": "0ecdf746c0569328a65c9e4870095aa5c8d5805099fa3713405e748dd0a679fb",
+      "contentHash": "0ecdf746c0569328a65c9e4870095aa5c8d5805099fa3713405e748dd0a679fb",
+      "previousHash": "47e6bb79792223687837fe7c2b936e3df15325fb932c3508dabb3f5a5d91bb52",
       "hashChanged": true
     },
     {
@@ -4506,7 +4495,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "6f3e4e24d4955476415b458c5191be6d10bf57fecd666f964e3a37c65ef36e02",
-      "previousHash": null,
+      "previousHash": "6f3e4e24d4955476415b458c5191be6d10bf57fecd666f964e3a37c65ef36e02",
       "hashChanged": false
     },
     {
@@ -4524,7 +4513,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
-      "previousHash": null,
+      "previousHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
       "hashChanged": false
     },
     {
@@ -4644,8 +4633,8 @@
         }
       ],
       "contentHash": "67265caa40b8a1b6bb33e26ab421890db4df4e58344e80c7c7cc4ab2152aa295",
-      "previousHash": "de64f09c58ffd5117d2acf762f8ec8a172c675792d45282c791eea39656bca03",
-      "hashChanged": true
+      "previousHash": "67265caa40b8a1b6bb33e26ab421890db4df4e58344e80c7c7cc4ab2152aa295",
+      "hashChanged": false
     },
     {
       "id": "registry:TN:tn-cmf",
@@ -4781,8 +4770,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "2c9668d7fbf13ef084c0b218365235f4d50d1fccda874b217aaaccff0edcfe61",
-      "previousHash": "c1186edd168ec3a3fa120069b1ee9b824a588ac1965ba7a65a0ce25f77921164",
-      "hashChanged": true
+      "previousHash": "2c9668d7fbf13ef084c0b218365235f4d50d1fccda874b217aaaccff0edcfe61",
+      "hashChanged": false
     },
     {
       "id": "registry:UK:uk-pensions",
@@ -4840,9 +4829,9 @@
           "to": "https://www.ftc.gov/enforcement/refunds"
         }
       ],
-      "contentHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
+      "contentHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
       "previousHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:US:us-fdic",
@@ -4877,7 +4866,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "d608793dbf9de7e937f04b6314c2f9e716871c6bf7ca956732dacdebad1513b0",
-      "previousHash": null,
+      "previousHash": "d608793dbf9de7e937f04b6314c2f9e716871c6bf7ca956732dacdebad1513b0",
       "hashChanged": false
     },
     {
@@ -4931,8 +4920,8 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "f9bb052fca5156a819c0683ab31c44bc7dfe5a67b6f25910e962c71ce889adcb",
-      "previousHash": "d1ea285b9ac84c7b1f5cb5820aa78288313d34ab19b390d2a82f55e2bd5412ad",
-      "hashChanged": true
+      "previousHash": "f9bb052fca5156a819c0683ab31c44bc7dfe5a67b6f25910e962c71ce889adcb",
+      "hashChanged": false
     },
     {
       "id": "registry:US:us-states",
