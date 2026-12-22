@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Release stats for CivicClaim v2.
 
-Compares the US-runner source-health snapshot (data/source-health.json) with
-the earlier HKG sandbox snapshot (a file path, or the committed copy at
-96a6e78 by default), lists every not-found URL, and prints the numbers of the
-cross-model benefits audit report.
+Compares the current source-health snapshot (data/source-health.json) with a
+baseline snapshot (a file path, or the committed HKG sandbox copy at 96a6e78
+by default; the runEnvironment of each is printed), lists every not-found
+URL, and prints the numbers of the cross-model benefits audit report.
 
     python3 -I scripts/release_stats.py [baseline.json] [--md out.md]
 """
@@ -49,12 +49,12 @@ def main():
     ue, be = us["entries"], base["entries"]
     uc = collections.Counter(e["status"] for e in ue)
     bc = collections.Counter(e["status"] for e in be)
-    add(f"US snapshot: generatedAt {us.get('generatedAt')} | runEnvironment: {us.get('runEnvironment')} | "
+    add(f"Current snapshot: generatedAt {us.get('generatedAt')} | runEnvironment: {us.get('runEnvironment')} | "
         f"records {len(ue)} | unique URLs {len({e['url'] for e in ue})}")
-    add(f"Sandbox baseline: generatedAt {base.get('generatedAt')} | runEnvironment: {base.get('runEnvironment')} | "
+    add(f"Baseline: generatedAt {base.get('generatedAt')} | runEnvironment: {base.get('runEnvironment')} | "
         f"records {len(be)} | unique URLs {len({e['url'] for e in be})}")
     add("")
-    add("Status | US runner | HKG sandbox | delta")
+    add("Status | current | baseline | delta")
     for status in ORDER:
         add(f"{LABEL[status]} | {uc.get(status, 0)} | {bc.get(status, 0)} | {uc.get(status, 0) - bc.get(status, 0):+d}")
     reachable_us = sum(uc.get(s, 0) for s in ("ok", "redirect", "bot-blocked", "not-found"))
@@ -64,14 +64,14 @@ def main():
     base_by_id = {e["id"]: e["status"] for e in be}
     moves = collections.Counter((base_by_id.get(e["id"]), e["status"]) for e in ue if base_by_id.get(e["id"]) != e["status"])
     add("")
-    add("Record status changes sandbox -> US (count):")
+    add("Record status changes baseline -> current (count):")
     for (old, new), n in sorted(moves.items(), key=lambda kv: -kv[1]):
         add(f"  {old} -> {new}: {n}")
     add("")
-    add("By kind (US): " + "; ".join(
+    add("By kind (current): " + "; ".join(
         f"{k}: total {v['total']}, ok {v['ok']}, redirect {v['redirect']}, bot-blocked {v['bot-blocked']}, not-found {v['not-found']}, unreachable {v['unreachable']}"
         for k, v in us["summary"]["byKind"].items()))
-    add(f"changedHashes (US) {us['summary']['changedHashes']} | baseline {base['summary'].get('changedHashes')}")
+    add(f"changedHashes: current {us['summary']['changedHashes']} | baseline {base['summary'].get('changedHashes')}")
 
     nf = [e for e in ue if e["status"] == "not-found"]
     by_url = collections.defaultdict(list)
@@ -79,15 +79,15 @@ def main():
         by_url[e["url"]].append(e)
     base_nf = {e["url"] for e in be if e["status"] == "not-found"}
     add("")
-    add(f"NOT-FOUND URLs in the US snapshot: {len(by_url)} unique URLs, {len(nf)} records "
-        f"(sandbox baseline: {len(base_nf)} unique URLs)")
+    add(f"NOT-FOUND URLs in the current snapshot: {len(by_url)} unique URLs, {len(nf)} records "
+        f"(baseline: {len(base_nf)} unique URLs)")
     lib = [u for u, items in by_url.items() if any(i["kind"] == "registry-source" for i in items)]
     add(f"  of them inside the 65-source World Library (kind registry-source): {len(lib)} URLs")
     for url, items in sorted(by_url.items(), key=lambda kv: (0 if any(i["kind"] == "registry-source" for i in kv[1]) else 1, kv[0])):
         http = "/".join(str(h) for h in sorted({i.get("httpStatus") for i in items}))
         kinds = ", ".join(sorted({i["kind"] for i in items}))
         mark = "WORLD LIBRARY" if url in lib else "-"
-        was = "sandbox: " + "/".join(sorted({e["status"] for e in be if e["url"] == url})) or "sandbox: n/a"
+        was = "baseline: " + "/".join(sorted({e["status"] for e in be if e["url"] == url})) or "baseline: n/a"
         titles = "; ".join(f"{i['id']} ({i.get('jurisdiction', '')})" for i in items)
         add(f"  {url} | HTTP {http} | {kinds} | {mark} | {was} | {titles}")
 
