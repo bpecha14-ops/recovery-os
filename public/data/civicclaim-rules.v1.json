@@ -10,7 +10,7 @@
     "jurisdictions": 28,
     "regions": 7
   },
-  "dataHash": "sha256:c4b921ae0c501f79e71c04fcaaa2694467e3c30be147e05c267a63f9df6394d1",
+  "dataHash": "sha256:8c029f499ada18d083fd6edec6437771faf8b0cad3844652a08bfeeeabfceb0f",
   "rules": [
     {
       "id": "ae-social-welfare",
@@ -495,7 +495,7 @@
       "category": "benefit",
       "agency": "Canada Revenue Agency",
       "summary": "Tax-free monthly payment to families with children under 18 — one of the most generous child benefits in the world.",
-      "sourceUrl": "https://www.canada.ca/en/services/benefits/family/child-benefit.html",
+      "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit.html",
       "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html",
       "officialQuote": {
         "text": "Up to ~C$619/month per child under 6 (indexed; phases down with income). Apply as soon as the child is born or starts living with you",
@@ -688,7 +688,7 @@
       "agency": "Service Canada",
       "summary": "Temporary income replacement if you lose your job, can't work (sickness, caregiving, parental), between jobs or upgrading skills.",
       "sourceUrl": "https://www.canada.ca/en/services/benefits/ei.html",
-      "applyUrl": "https://www.canada.ca/en/services/benefits/ei/ei-apply.html",
+      "applyUrl": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html",
       "officialQuote": {
         "text": "About 55% of insurable earnings, up to a weekly maximum. Apply as soon as employment ends — delays reduce benefits",
         "verbatim": false,
@@ -701,7 +701,7 @@
       "status": "verified",
       "nextStep": {
         "action": "Get your Record of Employment from the employer.",
-        "url": "https://www.canada.ca/en/services/benefits/ei/ei-apply.html"
+        "url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html"
       },
       "steps": [
         "Get your Record of Employment from the employer.",
@@ -737,8 +737,8 @@
       "category": "pension",
       "agency": "Employment and Social Development Canada",
       "summary": "Extra monthly payment on top of OAS for low-income seniors — the most commonly missed Canadian senior benefit.",
-      "sourceUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/guaranteed-income-supplement.html",
-      "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/guaranteed-income-supplement.html",
+      "sourceUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html",
+      "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
       "officialQuote": {
         "text": "Up to ~C$1,086/month for a single low-income senior. Renew annually by filing taxes; apply when you start OAS",
         "verbatim": false,
@@ -751,7 +751,7 @@
       "status": "verified",
       "nextStep": {
         "action": "Confirm you receive (or qualify for) OAS.",
-        "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/guaranteed-income-supplement.html"
+        "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html"
       },
       "steps": [
         "Confirm you receive (or qualify for) OAS.",
@@ -783,29 +783,29 @@
         "name": "Canada",
         "region": "CA"
       },
-      "title": "GST/HST Credit",
+      "title": "Canada Groceries and Essentials Benefit (formerly GST/HST credit)",
       "category": "tax-credit",
       "agency": "Canada Revenue Agency",
-      "summary": "Tax-free quarterly payment that offsets sales tax for low- and modest-income people. Automatically assessed when you file taxes.",
-      "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/gsthstc.html",
-      "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/gsthstc.html",
+      "summary": "Tax-free quarterly payment for low- and modest-income people. It replaced the GST/HST credit in July 2026 with the same eligibility and payment structure, and is assessed automatically when you file taxes.",
+      "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html",
+      "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html",
       "officialQuote": {
-        "text": "Up to ~C$519/year (single) plus per-child amounts; paid quarterly. File your tax return each year — even with zero income",
+        "text": "Up to C$679/year (single), C$890 (couple) plus C$234 per child under 19; paid quarterly (July 2026 - June 2027 maxima). File your tax return each year — even with zero income",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Up to ~C$519/year (single) plus per-child amounts; paid quarterly",
+      "amount": "Up to C$679/year (single), C$890 (couple) plus C$234 per child under 19; paid quarterly (July 2026 - June 2027 maxima)",
       "deadlines": "File your tax return each year — even with zero income",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-22",
       "status": "verified",
       "nextStep": {
         "action": "File your annual tax return (mandatory, even with no income).",
-        "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/gsthstc.html"
+        "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
       },
       "steps": [
         "File your annual tax return (mandatory, even with no income).",
-        "The credit is assessed automatically and paid quarterly.",
+        "The benefit is assessed automatically and paid quarterly.",
         "Confirm direct-deposit details in CRA My Account."
       ],
       "documents": [
@@ -1294,7 +1294,7 @@
       "category": "benefit",
       "agency": "Caisse d'Allocations Familiales (CAF)",
       "summary": "Minimum income for residents 25+ (or younger parents) with little or no income — tops up earnings if you work.",
-      "sourceUrl": "https://www.service-public.fr/particuliers/vosdroits/F19978",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/N19775",
       "applyUrl": "https://wwwd.caf.fr/",
       "officialQuote": {
         "text": "Up to ~€650/month for a single person without income (2025 scale). Apply any time; reviewed quarterly",
@@ -2008,7 +2008,7 @@
       "agency": "Nigeria Deposit Insurance Corporation (NDIC)",
       "summary": "If your bank fails, NDIC insures deposits up to ₦5 million and can locate your other accounts via your BVN and pay automatically. Dormant-account balances across banks are also traceable.",
       "sourceUrl": "https://ndic.gov.ng",
-      "applyUrl": "https://ndic.gov.ng/claims",
+      "applyUrl": "https://ndic.gov.ng/your-claims",
       "officialQuote": {
         "text": "Up to ₦5,000,000 per depositor per bank (insured deposits); full unclaimed balances claimable. No deadline for insured deposits of failed banks",
         "verbatim": false,
@@ -2021,11 +2021,11 @@
       "status": "verified",
       "nextStep": {
         "action": "Check whether your bank is on the NDIC list of failed/liquidated banks.",
-        "url": "https://ndic.gov.ng/claims"
+        "url": "https://ndic.gov.ng/your-claims"
       },
       "steps": [
         "Check whether your bank is on the NDIC list of failed/liquidated banks.",
-        "File a claim at ndic.gov.ng/claims or via the NDIC app with your BVN.",
+        "File a claim at ndic.gov.ng/your-claims or via the NDIC app with your BVN.",
         "NDIC verifies and pays the insured sum directly to your account."
       ],
       "documents": [
@@ -2701,7 +2701,7 @@
       "agency": "US Department of Health & Human Services",
       "summary": "Low-cost health coverage for children in families with income too high for Medicaid but too low to afford private insurance.",
       "sourceUrl": "https://www.insurekidsnow.gov/",
-      "applyUrl": "https://www.insurekidsnow.gov/coverage/index.html",
+      "applyUrl": "https://www.insurekidsnow.gov/coverage",
       "officialQuote": {
         "text": "Free or low-cost premiums and copays by state. Apply any time",
         "verbatim": false,
@@ -2714,7 +2714,7 @@
       "status": "verified",
       "nextStep": {
         "action": "Confirm your state's CHIP income limits.",
-        "url": "https://www.insurekidsnow.gov/coverage/index.html"
+        "url": "https://www.insurekidsnow.gov/coverage"
       },
       "steps": [
         "Confirm your state's CHIP income limits.",
@@ -2892,8 +2892,8 @@
       "category": "housing",
       "agency": "US Department of Housing and Urban Development",
       "summary": "Rental subsidy that lets very low-income families rent on the private market, paying about 30% of income toward rent.",
-      "sourceUrl": "https://www.hud.gov/topics/housing_choice_voucher_program",
-      "applyUrl": "https://www.hud.gov/topics/rental_assistance/phn_contact_tools",
+      "sourceUrl": "https://www.hud.gov/helping-americans/housing-choice-vouchers",
+      "applyUrl": "https://www.hud.gov/contactus/public-housing-contacts",
       "officialQuote": {
         "text": "Pays the rent above ~30% of your income. Waitlists open intermittently — apply when your local PHA list opens",
         "verbatim": false,
@@ -2906,7 +2906,7 @@
       "status": "verified",
       "nextStep": {
         "action": "Find your local Public Housing Agency (PHA).",
-        "url": "https://www.hud.gov/topics/rental_assistance/phn_contact_tools"
+        "url": "https://www.hud.gov/contactus/public-housing-contacts"
       },
       "steps": [
         "Find your local Public Housing Agency (PHA).",
@@ -2940,7 +2940,7 @@
       "agency": "Administration for Children and Families (HHS)",
       "summary": "Help paying heating and cooling bills, and emergency help avoiding shutoffs, for low-income households.",
       "sourceUrl": "https://www.acf.hhs.gov/ocs/programs/liheap",
-      "applyUrl": "https://www.acf.hhs.gov/ocs/liheap-state-and-territory-contact-listing",
+      "applyUrl": "https://acf.gov/ocs/data/map/liheap-map-state-and-territory-contact-listing",
       "officialQuote": {
         "text": "One-time or seasonal payments to your utility — varies by state. Windows vary by state; crisis assistance available year-round in most states",
         "verbatim": false,
@@ -2953,7 +2953,7 @@
       "status": "verified",
       "nextStep": {
         "action": "Find your state LIHEAP office (contact listing link).",
-        "url": "https://www.acf.hhs.gov/ocs/liheap-state-and-territory-contact-listing"
+        "url": "https://acf.gov/ocs/data/map/liheap-map-state-and-territory-contact-listing"
       },
       "steps": [
         "Find your state LIHEAP office (contact listing link).",
@@ -2989,8 +2989,8 @@
       "category": "healthcare",
       "agency": "Centers for Medicare & Medicaid Services",
       "summary": "Free or very low-cost health coverage for low-income adults, children, pregnant women, elderly and people with disabilities.",
-      "sourceUrl": "https://www.medicaid.gov/medicaid/eligibility/index.html",
-      "applyUrl": "https://www.healthcare.gov/medicaid/",
+      "sourceUrl": "https://www.medicaid.gov/medicaid/eligibility-policy",
+      "applyUrl": "https://www.healthcare.gov/medicaid-chip",
       "officialQuote": {
         "text": "Free or near-free coverage (small copays in some states). Apply any time — no enrollment window",
         "verbatim": false,
@@ -3003,7 +3003,7 @@
       "status": "verified",
       "nextStep": {
         "action": "Check whether your state expanded Medicaid (income limits differ).",
-        "url": "https://www.healthcare.gov/medicaid/"
+        "url": "https://www.healthcare.gov/medicaid-chip"
       },
       "steps": [
         "Check whether your state expanded Medicaid (income limits differ).",
@@ -3040,8 +3040,8 @@
       "category": "compensation",
       "agency": "US Securities and Exchange Commission",
       "summary": "Money from SEC enforcement actions distributed to harmed investors — often automatically, sometimes via claim.",
-      "sourceUrl": "https://www.sec.gov/enforcement-litigation/fair-funds",
-      "applyUrl": "https://www.sec.gov/enforcement-litigation/fair-funds",
+      "sourceUrl": "https://www.sec.gov/enforcement-litigation/distributions-harmed-investors",
+      "applyUrl": "https://www.sec.gov/enforcement-litigation/distributions-harmed-investors",
       "officialQuote": {
         "text": "Varies by case and your transaction volume. Case-specific; distribution plans are published per fund",
         "verbatim": false,
@@ -3054,7 +3054,7 @@
       "status": "verified",
       "nextStep": {
         "action": "Check the Fair Funds list for cases matching your investments.",
-        "url": "https://www.sec.gov/enforcement-litigation/fair-funds"
+        "url": "https://www.sec.gov/enforcement-litigation/distributions-harmed-investors"
       },
       "steps": [
         "Check the Fair Funds list for cases matching your investments.",
@@ -3238,8 +3238,8 @@
       "category": "benefit",
       "agency": "Administration for Children and Families (HHS)",
       "summary": "Time-limited cash assistance and work support for families with children in need.",
-      "sourceUrl": "https://www.acf.hhs.gov/ofa/programs/helping-families-achieve-self-sufficiency/tanf",
-      "applyUrl": "https://www.acf.hhs.gov/ofa/help-for-families-find-support",
+      "sourceUrl": "https://acf.gov/ofa/programs-services/tanf",
+      "applyUrl": "https://acf.gov/ofa/programs-services/TANF/state",
       "officialQuote": {
         "text": "Monthly cash grant — varies by state and family size. Apply through your state human services agency",
         "verbatim": false,
@@ -3252,7 +3252,7 @@
       "status": "verified",
       "nextStep": {
         "action": "Contact your state TANF office (family support link).",
-        "url": "https://www.acf.hhs.gov/ofa/help-for-families-find-support"
+        "url": "https://acf.gov/ofa/programs-services/TANF/state"
       },
       "steps": [
         "Contact your state TANF office (family support link).",
