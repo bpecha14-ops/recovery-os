@@ -557,7 +557,9 @@ describe("audit report integrity and the honest pending state", () => {
     expect(audit).toMatch(/permissions:\s*\n\s*contents: write/);
     expect(audit).toMatch(/run-benefits-audit\.mjs --dry-run/);
     expect(audit).toMatch(/actions\/upload-artifact@v4/);
-    expect(audit).toMatch(/git diff --quiet -- data\/audits\//);
+    // The first report is an untracked file: `git diff --quiet` never sees it.
+    expect(audit).toMatch(/git status --porcelain -- data\/audits\//);
+    expect(audit).not.toMatch(/git diff --quiet -- data\/audits\//);
     expect(audit).not.toMatch(/gsk_[A-Za-z0-9]{8,}|stripe/i);
     const health = read(".github/workflows/check-sources.yml");
     expect(health).toMatch(/cron: "17 4 \* \* 1"/);

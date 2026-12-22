@@ -71,7 +71,7 @@ jobs:
 
       - name: Commit the report only when it changed
         run: |
-          if git diff --quiet -- data/audits/; then
+          if [ -z "$(git status --porcelain -- data/audits/)" ]; then
             echo "The report did not change — nothing to commit."
             exit 0
           fi
