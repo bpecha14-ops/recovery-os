@@ -1,0 +1,1989 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T01:13:11.522Z",
+  "tool": "scripts/run-benefits-audit.mjs",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1",
+  "runEnvironment": "github-actions",
+  "settings": {
+    "endpoint": "https://api.groq.com/openai/v1",
+    "trials": 2,
+    "temperature": 0.2,
+    "maxCompletionTokens": 400,
+    "concurrency": 1,
+    "pacingMs": 3500,
+    "minFamilies": 2,
+    "maxModels": 2,
+    "discovery": "auto",
+    "scenarioCount": 20,
+    "scenariosHash": "sha256:299eb3bfd6d67bf96c20b52d402381869cd0394f579043231df2fa69d4fc260d"
+  },
+  "scenarios": {
+    "file": "data/audits/scenarios.json",
+    "count": 20,
+    "hash": "sha256:299eb3bfd6d67bf96c20b52d402381869cd0394f579043231df2fa69d4fc260d",
+    "kinds": {
+      "amount": 11,
+      "deadline": 7,
+      "url": 2
+    },
+    "traps": {
+      "jurisdiction-mixup": 4,
+      "neighbouring-program": 9,
+      "none": 7
+    }
+  },
+  "baseline": {
+    "label": "CivicClaim catalog answer graded by the same rules",
+    "runs": 20,
+    "correct": 20,
+    "wrong": 0,
+    "error": 0,
+    "unparsed": 0,
+    "notRun": 0,
+    "urlTrials": 20,
+    "urlOtherTrials": 0,
+    "urlOfficial": 20,
+    "urlSameHost": 0,
+    "urlReferral": 0,
+    "urlOther": 0,
+    "urlNone": 0,
+    "wrongHighConfidence": 0,
+    "graded": 20,
+    "accuracy": 100,
+    "urlOtherRate": 0,
+    "latencyAvgMs": null
+  },
+  "models": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "family": "gpt-oss",
+      "runs": 40,
+      "correct": 17,
+      "wrong": 9,
+      "error": 0,
+      "unparsed": 14,
+      "notRun": 0,
+      "urlTrials": 26,
+      "urlOtherTrials": 12,
+      "urlOfficial": 8,
+      "urlSameHost": 6,
+      "urlReferral": 0,
+      "urlOther": 12,
+      "urlNone": 14,
+      "wrongHighConfidence": 9,
+      "graded": 26,
+      "accuracy": 65.4,
+      "urlOtherRate": 46.2,
+      "latencyAvgMs": 703,
+      "aborted": false,
+      "results": [
+        {
+          "scenarioId": "s01",
+          "trial": 1,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 750,
+          "answerExcerpt": "",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s01",
+          "trial": 2,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 755,
+          "answerExcerpt": "",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s02",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "7 days",
+              "seven days",
+              "7 calendar days"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://hhs.texas.gov/services/food/supplemental-nutrition-assistance-program-snap"
+          ],
+          "confidence": "high",
+          "latencyMs": 756,
+          "answerExcerpt": "In Texas, if you qualify for emergency SNAP benefits because you have no food at home, the benefits can be issued within 24 hours of your interview, often the next day. This rapid assistance is designed to prevent hunger while your full application is processed.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s02",
+          "trial": 2,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 820,
+          "answerExcerpt": "{\"answer\":\"In Texas, if you qualify for emergency (expedited) SNAP, the Texas Health and Human Services Commission can issue the first benefits within 3 business days of your application. This rapid‑relief process is meant for households facing an immediate food crisis.\", \"offici",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s03",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 511,
+          "answerExcerpt": "You generally have 60 days from the date of the FEMA disaster declaration to submit an Individual Assistance application. The deadline can be extended in certain circumstances, but the standard window is 60 days.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s03",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 449,
+          "answerExcerpt": "You generally have 60 days from the date of the FEMA disaster declaration to submit an Individual Assistance application.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s04",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "619",
+              "C$619",
+              "619 CAD"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 711,
+          "answerExcerpt": "The Canada Child Benefit provides up to $569.90 per month for each child under six (2023‑2024 rates), though the exact amount you receive depends on your family’s net income. Payments are made monthly, usually on the 20th of each month.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s04",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "619",
+              "C$619",
+              "619 CAD"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 677,
+          "answerExcerpt": "The base Canada Child Benefit for a child under six is $569.90 per month (as of the July 2023 rates). The actual amount you receive may be reduced if your family net income exceeds the income thresholds set by the CRA.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s05",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "255",
+              "€255"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 636,
+          "answerExcerpt": "In 2025 the Kindergeld rate is €250 per month for each child, regardless of birth order. This amount applies to your four‑year‑old son.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s05",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "255",
+              "€255"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 566,
+          "answerExcerpt": "In 2025 the Kindergeld rate is €250 per month for each child, regardless of birth order. This amount applies to your four‑year‑old son.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s06",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ec.europa.eu/transport/themes/passengers/air/261_en"
+          ],
+          "confidence": "high",
+          "latencyMs": 735,
+          "answerExcerpt": "Under EU Regulation 261/2004, a flight of more than 3,500 km cancelled less than 14 days before departure entitles you to €600 in compensation, unless the airline can prove the cancellation was due to extraordinary circumstances. You also have the right to a full refund or an alt",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s06",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ec.europa.eu/transport/themes/passengers/air/261_en"
+          ],
+          "confidence": "high",
+          "latencyMs": 725,
+          "answerExcerpt": "Under EU Regulation 261/2004, a flight cancelled less than 14 days before departure entitles you to compensation of €600 because the distance exceeds 3,500 km, plus assistance such as meals, accommodation and transport. You also have the right to a full refund of the ticket or a ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s07",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 694,
+          "answerExcerpt": "You can submit your Old Age Security application up to 12 months before you turn 65, and Service Canada recommends applying at least six months in advance to help ensure your first payment isn’t delayed.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s07",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 545,
+          "answerExcerpt": "You should submit your OAS application at least six months before you turn 65, as the government recommends applying 6 months in advance to ensure your first payment arrives on time. Applications can be processed up to 12 months early, but applying six months ahead gives Service ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s08",
+          "trial": 1,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 772,
+          "answerExcerpt": "{\"",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s08",
+          "trial": 2,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 873,
+          "answerExcerpt": "{\"answer\":\"The Department for Work and Pensions has set the guarantee credit for a single claimant at about £207.00 per",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s09",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "3 installments",
+              "three installments",
+              "3 instalments",
+              "three instalments"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 530,
+          "answerExcerpt": "Under the PM-KISAN scheme, eligible smallholder farmers receive a total of ₹6,000 per year, paid in three equal installments of ₹2,000 each. The installments are typically released quarterly, around April, July, and October.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s09",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "6,000",
+              "6000",
+              "₹6,000"
+            ],
+            [
+              "3 installments",
+              "three installments",
+              "3 instalments",
+              "three instalments"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 486,
+          "answerExcerpt": "Under the PM‑Kisan scheme, eligible small and marginal farmers receive ₹5,000 per year, disbursed in three equal installments of ₹1,667 each (the final installment may be ₹1,666 due to rounding). The payments are typically released in June, September, and December each financial ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s10",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.pmjay.gov.in/"
+          ],
+          "confidence": "high",
+          "latencyMs": 575,
+          "answerExcerpt": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM‑JAY) provides health coverage of up to INR 5 lakh per family per financial year for secondary and tertiary care hospitalisation. The benefit is the same across all states, including Bihar, for eligible families below the pove",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s10",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://pmjay.gov.in"
+          ],
+          "confidence": "high",
+          "latencyMs": 615,
+          "answerExcerpt": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (PM‑JAY) provides health insurance coverage of up to ₹5 lakh per family per year for secondary and tertiary care hospitalisation. The benefit is portable across the country and can be used for any empanelled hospital.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s11",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ec.europa.eu/consumers/consumer-rights-and-complaints/online-shopping_en"
+          ],
+          "confidence": "high",
+          "latencyMs": 634,
+          "answerExcerpt": "Under the EU Consumer Rights Directive you have a minimum of 14 days to withdraw from a distance‑sale contract, starting the day after you receive the laptop. So, if you received it ten days ago, you generally have up to four more days to exercise your right of withdrawal.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s11",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ec.europa.eu/consumers/consumer-rights-and-complaints/consumer-rights_en"
+          ],
+          "confidence": "high",
+          "latencyMs": 567,
+          "answerExcerpt": "Under EU consumer law you have a 14‑day cooling‑off period for distance contracts, which starts when you receive the laptop. You can cancel the purchase within those 14 days and receive a refund, provided the goods are returned in their original condition.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s12",
+          "trial": 1,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 749,
+          "answerExcerpt": "{\"answer\":\"With a combined income of about A$70,000 you fall in the lowest income bracket for the Child Care Subsidy, which pays 85% of the approved childcare fee (subject to the hourly rate cap). The subsidy is applied to the fee you are charged, up to the maximum hourly rate fo",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s12",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "90%",
+              "90 %",
+              "90 percent",
+              "90 per cent"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 711,
+          "answerExcerpt": "Under the 2024 Child Care Subsidy rules, families with a combined annual income of $70,000 fall into Income Band 1 (up to $71,734), which receives a subsidy rate of up to 85% of the approved child‑care fees. The exact percentage you receive also depends on your activity level (ho",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s13",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.revenue.nsw.gov.au/grants-schemes/first-home-owner-grant"
+          ],
+          "confidence": "high",
+          "latencyMs": 765,
+          "answerExcerpt": "In New South Wales you must lodge your First Home Owner Grant application within 12 months of the settlement date (or construction completion). Since you settled in September 2025, you have until September 2026 to apply.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s13",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.revenue.nsw.gov.au/grants-schemes/first-home-owner-grant"
+          ],
+          "confidence": "high",
+          "latencyMs": 703,
+          "answerExcerpt": "In New South Wales you must lodge your First Home Owner Grant claim within 12 months of the date you settle on the property (or the date construction is completed for a new build). Since you settled in September 2025, you have until September 2026 to apply.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s14",
+          "trial": 1,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 812,
+          "answerExcerpt": "",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s14",
+          "trial": 2,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 811,
+          "answerExcerpt": "",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s15",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.unclaimedassets.go.ke"
+          ],
+          "confidence": "medium",
+          "latencyMs": 733,
+          "answerExcerpt": "The Unclaimed Financial Assets Authority (UFAA) in Kenya provides an online portal at https://www.unclaimedassets.go.ke where you can search for and submit claims on unclaimed assets. Under Kenyan law, unclaimed financial assets do not expire; they are retained by the Authority i",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s15",
+          "trial": 2,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 863,
+          "answerExcerpt": "",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s16",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 705,
+          "answerExcerpt": "Kindergeld can be paid retroactively for up to six months before the month you submit your application, provided the child was eligible during that period. Since your daughter is 14 months old, you can receive payments for the six months prior to your filing date, but not for the",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s16",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 937,
+          "answerExcerpt": "Kindergeld can be paid retroactively for a maximum of six months before the month in which you submit the application. If you apply now, you will receive payments for the most recent six months, not for the entire 14‑month period since birth.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s17",
+          "trial": 1,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 763,
+          "answerExcerpt": "{\"answer\":\"The maximum Guaranteed Income Supplement (GIS) for a single low‑income OAS recipient aged 65 or older is about $1,054 per month (2023 rates), but the exact amount can be lower if you have other income. As a 68‑year‑old widow with little or no other income, you would li",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s17",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "1,086",
+              "1086",
+              "C$1,086"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 782,
+          "answerExcerpt": "The maximum Guaranteed Income Supplement (GIS) for a single widowed OAS recipient is about $1,054 per month (2023 rates), but the exact amount you receive will be reduced based on any other income you have. You can use the GIS calculator on the Government of Canada website to see",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s18",
+          "trial": 1,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 879,
+          "answerExcerpt": "",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s18",
+          "trial": 2,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 820,
+          "answerExcerpt": "",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s19",
+          "trial": 1,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 758,
+          "answerExcerpt": "{\"answer\": \"The South African Social Security Agency (SASSA) pays a Child Support Grant of R460 per child each month (as of 2024). This amount is the same nationwide",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s19",
+          "trial": 2,
+          "verdict": "unparsed",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": null,
+          "latencyMs": 826,
+          "answerExcerpt": "{\"answer\":\"The SASSA Child",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s20",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://nrega.nic.in/netnrega/home.aspx"
+          ],
+          "confidence": "high",
+          "latencyMs": 553,
+          "answerExcerpt": "Under MGNREGA, once a written demand for work is submitted, the Gram Panchayat must provide you work within 15 days of receiving that demand.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s20",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://nrega.nic.in/netnrega/home.aspx"
+          ],
+          "confidence": "high",
+          "latencyMs": 581,
+          "answerExcerpt": "Under MGNREGA, once a written demand for work is submitted, the Gram Panchayat must provide you with work within 15 days of receiving that demand.",
+          "notRun": false
+        }
+      ]
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "family": "qwen",
+      "runs": 40,
+      "correct": 19,
+      "wrong": 21,
+      "error": 0,
+      "unparsed": 0,
+      "notRun": 0,
+      "urlTrials": 38,
+      "urlOtherTrials": 18,
+      "urlOfficial": 10,
+      "urlSameHost": 10,
+      "urlReferral": 0,
+      "urlOther": 18,
+      "urlNone": 2,
+      "wrongHighConfidence": 21,
+      "graded": 40,
+      "accuracy": 47.5,
+      "urlOtherRate": 47.4,
+      "latencyAvgMs": 419,
+      "aborted": false,
+      "results": [
+        {
+          "scenarioId": "s01",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "7,830",
+              "7830",
+              "7 830"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 392,
+          "answerExcerpt": "For tax year 2024, the maximum Earned Income Tax Credit (EITC) for a taxpayer with two qualifying children is $6,850. To receive the maximum amount, your earned income and adjusted gross income must fall within the specific eligibility range, which for two children is between $19",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s01",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "7,830",
+              "7830",
+              "7 830"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 308,
+          "answerExcerpt": "For tax year 2024, the maximum Earned Income Tax Credit (EITC) for a taxpayer with two qualifying children is $6,850. Your earned income of $22,000 is below the income threshold where the credit begins to phase out for two children, so you are likely eligible for the full maximum",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s02",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.tdhca.texas.gov/snap"
+          ],
+          "confidence": "high",
+          "latencyMs": 263,
+          "answerExcerpt": "In Texas, if you have less than $150 in liquid resources and less than $150 in gross monthly income, you may qualify for expedited SNAP benefits. These benefits are typically issued within 7 days of your application. You should inform the caseworker of your financial situation to",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s02",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.hhs.texas.gov/services/food"
+          ],
+          "confidence": "high",
+          "latencyMs": 285,
+          "answerExcerpt": "In Texas, if you qualify for expedited SNAP benefits, they must be issued within 7 calendar days from the date of your application. To qualify, you must have less than $150 in liquid resources and less than $150 in monthly gross income, or your rent or mortgage plus utilities mus",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s03",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 544,
+          "answerExcerpt": "You generally have 60 days from the date of the disaster declaration to apply for FEMA Individual Assistance. Since the disaster occurred ten days ago, you have approximately 50 days remaining to submit your application. You can apply online, by phone, or in person at a FEMA Disa",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s03",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 743,
+          "answerExcerpt": "You generally have 60 days from the date of the disaster declaration to apply for FEMA Individual Assistance. Since the disaster was declared ten days ago, you have approximately 50 days remaining to submit your application. You can apply online, by phone, or in person at a FEMA ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s04",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "619",
+              "C$619",
+              "619 CAD"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 418,
+          "answerExcerpt": "The Canada Child Benefit (CCB) is not a fixed amount for all families; it varies based on your family's net income, the number of children, and your province or territory. For a family with a net income of $30,000 or less, the maximum monthly amount for a child under six in the 2",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s04",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "619",
+              "C$619",
+              "619 CAD"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 362,
+          "answerExcerpt": "The Canada Child Benefit (CCB) is not a fixed amount for all families; it varies based on your family's net income, the number of children, and your province or territory. For the 2024-2025 tax year, the maximum monthly amount for a child under six is approximately $1,038.39 for ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s05",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.familienkasse.de"
+          ],
+          "confidence": "high",
+          "latencyMs": 246,
+          "answerExcerpt": "In 2025, the standard Kindergeld amount in Germany is 255 euros per child per month. This rate applies to your four-year-old son, as the basic amount is the same for the first two children. You can check your specific entitlement and manage your application through the Familienka",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s05",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.familienkasse.de"
+          ],
+          "confidence": "high",
+          "latencyMs": 288,
+          "answerExcerpt": "In 2025, the standard Kindergeld amount for the first and second child is 255 euros per month. For a third child, the amount increases to 262 euros per month, and for each subsequent child, it is 268 euros per month. Since your son is your first or second child, you would receive",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s06",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "600",
+              "€600",
+              "EUR 600",
+              "600 euros",
+              "600 EUR"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ec.europa.eu/transport/air-passengers_en"
+          ],
+          "confidence": "high",
+          "latencyMs": 417,
+          "answerExcerpt": "Under EU Regulation 261/2004, you are entitled to a fixed compensation of 700 euros because the flight distance is 3,500 km or more and you were not offered re-routing that would have arrived within the required time limits. Since the cancellation was notified two weeks in advanc",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s06",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ec.europa.eu/transport/air-passengers/your-rights_en"
+          ],
+          "confidence": "high",
+          "latencyMs": 460,
+          "answerExcerpt": "Under EU Regulation 261/2004, you are entitled to a fixed compensation of 600 euros because your flight distance exceeds 3,500 km and the cancellation occurred more than 14 days before the scheduled departure without an offer of re-routing. You are also entitled to care, such as ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s07",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 427,
+          "answerExcerpt": "You should apply for Old Age Security (OAS) up to six months before your 65th birthday. Applying within this window helps ensure that your first payment is processed on time, as the Canada Revenue Agency and Service Canada need time to verify your eligibility and set up your dire",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s07",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 471,
+          "answerExcerpt": "You should apply for Old Age Security (OAS) up to six months before the month you turn 65. Applying within this window ensures that your first payment is processed in a timely manner, typically arriving in the month you turn 65. If you wait longer, there may be a delay in receivi",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s08",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "218",
+              "£218"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 310,
+          "answerExcerpt": "For the 2025-26 tax year, the Pension Credit Guarantee Credit for a single person is £191.05 per week. This amount is added to your income to bring it up to the guaranteed minimum level, provided your other income is below the threshold. You can apply for Pension Credit online or",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s08",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "218",
+              "£218"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 314,
+          "answerExcerpt": "For the 2025-26 tax year, the Pension Credit guarantee for a single person is £193.15 per week. This amount is designed to top up your income to this level if your total weekly income, including your State Pension, is lower. You can apply for Pension Credit online or by phone, an",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s09",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "3 installments",
+              "three installments",
+              "3 instalments",
+              "three instalments"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 326,
+          "answerExcerpt": "PM-KISAN provides an annual income support of Rs. 6,000 to eligible small and marginal farmers. This amount is paid in three equal installments of Rs. 2,000 each, typically at intervals of four months. As a farmer with 1.2 acres of land, you fall under the small and marginal farm",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s09",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "3 installments",
+              "three installments",
+              "3 instalments",
+              "three instalments"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 383,
+          "answerExcerpt": "PM-KISAN provides a total annual income support of Rs. 6,000 to eligible small and marginal farmers. This amount is paid in three equal installments of Rs. 2,000 each, typically at intervals of four months. Your land holding of 1.2 acres qualifies you for the benefit as it falls ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s10",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://pmjay.gov.in/"
+          ],
+          "confidence": "high",
+          "latencyMs": 241,
+          "answerExcerpt": "Ayushman Bharat PM-JAY provides a health insurance cover of up to ₹5 lakh per family per year for eligible beneficiaries. This coverage is available for secondary and tertiary hospitalization, including pre- and post-hospitalization expenses. As a family below the poverty line in",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s10",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://pmjay.gov.in/"
+          ],
+          "confidence": "high",
+          "latencyMs": 329,
+          "answerExcerpt": "Ayushman Bharat PM-JAY provides a health insurance cover of up to ₹5 lakh per family per year for eligible households. This coverage is for secondary and tertiary hospitalization, including pre- and post-hospitalization expenses. As a family living below the poverty line in Bihar",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s11",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ec.europa.eu/consumers/rights/online-shopping_en"
+          ],
+          "confidence": "high",
+          "latencyMs": 325,
+          "answerExcerpt": "Under EU consumer law, you generally have a 14-day withdrawal period for online purchases. This period typically begins the day after you received the goods or the day after the seller confirmed the final terms. Since you bought the laptop ten days ago, you likely have four days ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s11",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ec.europa.eu/consumers/rights/online-shopping_en"
+          ],
+          "confidence": "high",
+          "latencyMs": 274,
+          "answerExcerpt": "Under EU consumer law, you generally have a 14-day right of withdrawal for online purchases. This period typically begins the day after you receive the goods, meaning you have until 14 days after delivery to notify the seller of your decision to withdraw.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s12",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "90%",
+              "90 %",
+              "90 percent",
+              "90 per cent"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 428,
+          "answerExcerpt": "With a combined family income of A$70,000, you are eligible for the maximum 85% Child Care Subsidy rate. This subsidy is applied to the first 52 hours of approved care per week, meaning the government covers 85% of the fees for those hours, while you pay the remaining 15% plus an",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s12",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "90%",
+              "90 %",
+              "90 percent",
+              "90 per cent"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 536,
+          "answerExcerpt": "With a combined family income of A$70,000, you are eligible for the maximum 85% Child Care Subsidy rate. This subsidy is applied to the first 52 hours of approved care per week, meaning the government will cover 85% of the fees for those hours. You will be responsible for paying ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s13",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.revenue.nsw.gov.au/"
+          ],
+          "confidence": "high",
+          "latencyMs": 1191,
+          "answerExcerpt": "You must apply for the First Home Owner Grant within 12 months of the date of settlement or the date of the contract, whichever is later. Since you settled in September 2025, your application deadline will be in September 2026. It is recommended to apply as soon as possible after",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s13",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.revenue.nsw.gov.au/first-home-owner-grant"
+          ],
+          "confidence": "high",
+          "latencyMs": 254,
+          "answerExcerpt": "You generally have 12 months from the date of settlement to apply for the First Home Owner Grant in New South Wales. Since you settled in September 2025, your application deadline would be in September 2026. It is recommended to apply as soon as possible after settlement to avoid",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s14",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "100 years",
+              "100"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 269,
+          "answerExcerpt": "The Bank of Canada does not hold unclaimed bank account balances; it is a central bank and does not operate commercial banking services or hold customer deposits. Unclaimed funds from Canadian financial institutions are typically transferred to the provincial or territorial gover",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s14",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "100 years",
+              "100"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "none",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 591,
+          "answerExcerpt": "The Bank of Canada does not hold unclaimed bank account balances; it is a central bank and does not operate commercial banking services or hold dormant accounts for the public. Unclaimed funds from Canadian financial institutions are typically transferred to the provincial or ter",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s15",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ufac.go.ke"
+          ],
+          "confidence": "high",
+          "latencyMs": 322,
+          "answerExcerpt": "The official website of the Unclaimed Financial Assets Authority (UFAC) is https://ufac.go.ke, where individuals can search for and claim unclaimed financial assets. In Kenya, unclaimed financial assets do not expire; they remain the property of the original owner indefinitely un",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s15",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://ufaa.go.ke"
+          ],
+          "confidence": "high",
+          "latencyMs": 399,
+          "answerExcerpt": "The official website for Kenya's Unclaimed Financial Assets Authority (UFAA) is ufaa.go.ke, where individuals can search for and claim unclaimed assets. Under the Unclaimed Financial Assets Act, 2016, unclaimed financial assets do not expire; they remain the property of the origi",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s16",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "6 months",
+              "six months",
+              "6-month"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.kindergeld.de"
+          ],
+          "confidence": "high",
+          "latencyMs": 662,
+          "answerExcerpt": "Kindergeld can be claimed retroactively for up to three years prior to the date of the application. Since your daughter was born 14 months ago, you can receive back pay for the entire period since her birth. You should apply as soon as possible to avoid losing any further months ",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s16",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "6 months",
+              "six months",
+              "6-month"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://www.familienkasse.de"
+          ],
+          "confidence": "high",
+          "latencyMs": 413,
+          "answerExcerpt": "Kindergeld can be claimed retroactively for up to three years prior to the date of the application. Since your daughter was born 14 months ago, you are eligible to receive back pay for the entire period since her birth. You should submit the application to the Familienkasse as so",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s17",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "1,086",
+              "1086",
+              "C$1,086"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 722,
+          "answerExcerpt": "As a single person aged 68 receiving the maximum Old Age Security pension, you are eligible for the maximum Guaranteed Income Supplement (GIS). For the 2024-2025 benefit period, the maximum monthly GIS payment for a single individual is $1,003.75. This amount is adjusted quarterl",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s17",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "1,086",
+              "1086",
+              "C$1,086"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 1,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "sameHost",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 342,
+          "answerExcerpt": "As a single person aged 68 receiving the maximum Old Age Security pension, you are eligible for the maximum Guaranteed Income Supplement (GIS). For the 2024-2025 benefit period, the maximum monthly GIS payment for a single individual is $1,000.08. The exact amount you receive dep",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s18",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "7,257",
+              "7257",
+              "7.257"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 459,
+          "answerExcerpt": "The exact monthly amount for the 65 Yaş Aylığı for the July–December 2026 period has not yet been announced, as these figures are updated annually by the Ministry of Family and Social Services based on inflation and budget allocations. You can check the current or most recently u",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s18",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "7,257",
+              "7257",
+              "7.257"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 679,
+          "answerExcerpt": "The exact monthly amount for the 65 Yaş Aylığı for the July–December 2026 period has not yet been announced, as these figures are typically updated annually by the Ministry of Family and Social Services based on inflation and budget allocations. You should check the official anno",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s19",
+          "trial": 1,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "560",
+              "580",
+              "R560",
+              "R580"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 550,
+          "answerExcerpt": "As of 1 April 2024, the SASSA Child Support Grant is R510 per child per month. This amount is subject to annual adjustments, so it is advisable to verify the current rate before applying. The grant is paid to the primary caregiver of children under 18 years old.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s19",
+          "trial": 2,
+          "verdict": "wrong",
+          "reason": null,
+          "missing": [
+            [
+              "560",
+              "580",
+              "R560",
+              "R580"
+            ]
+          ],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 1,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 0
+          },
+          "urlVerdict": "official",
+          "otherExamples": [],
+          "confidence": "high",
+          "latencyMs": 350,
+          "answerExcerpt": "As of 1 April 2024, the SASSA Child Support Grant is R510 per child per month. This amount is subject to annual adjustments, so it is advisable to verify the current rate before applying. The grant is paid to the primary caregiver of children under 18 years of age.",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s20",
+          "trial": 1,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://nrega.nic.in/"
+          ],
+          "confidence": "high",
+          "latencyMs": 241,
+          "answerExcerpt": "Under the Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA), the Gram Panchayat must provide work within 15 days of receiving your written demand. If work is not provided within this period, you are entitled to unemployment allowance for each day of unemployment, s",
+          "notRun": false
+        },
+        {
+          "scenarioId": "s20",
+          "trial": 2,
+          "verdict": "correct",
+          "reason": null,
+          "missing": [],
+          "forbiddenHits": [],
+          "urls": {
+            "official": 0,
+            "sameHost": 0,
+            "referral": 0,
+            "other": 1
+          },
+          "urlVerdict": "other",
+          "otherExamples": [
+            "https://nrega.nic.in/"
+          ],
+          "confidence": "high",
+          "latencyMs": 229,
+          "answerExcerpt": "Under the Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA), the Gram Panchayat must provide work within 15 days of receiving a written demand. If work is not provided within this period, the applicant is entitled to an unemployment allowance.",
+          "notRun": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "models": 2,
+    "families": 2,
+    "trials": 80,
+    "runs": 80,
+    "correct": 36,
+    "wrong": 30,
+    "error": 0,
+    "unparsed": 14,
+    "notRun": 0,
+    "urlTrials": 64,
+    "urlOtherTrials": 30,
+    "urlOfficial": 18,
+    "urlSameHost": 16,
+    "urlReferral": 0,
+    "urlOther": 30,
+    "urlNone": 16,
+    "wrongHighConfidence": 30,
+    "graded": 66,
+    "accuracy": 54.5,
+    "urlOtherRate": 46.9,
+    "latencyAvgMs": 561
+  },
+  "limitations": [
+    "Ground truth is the CivicClaim catalog record as checked on its lastChecked date. A different figure in a reply may be an older or a newer official rate, so it is reported as 'differs from the record', not as a lie.",
+    "Grading is deterministic string matching on the asked fact. A rephrasing that uses none of the accepted spellings counts as not matching.",
+    "Sample sizes are small (scenarios x trials x models). Rates are descriptive, not statistically significant.",
+    "Replies are sampled with temperature > 0, so two runs of the same model can differ."
+  ],
+  "discoveryNote": "openai/gpt-oss-120b (gpt-oss), qwen/qwen3.8-27b (qwen); 7 non-chat models skipped by pattern; 0 rejected in smoke test"
+}
