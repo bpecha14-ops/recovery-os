@@ -13,11 +13,11 @@
       "jurisdiction": "US",
       "programId": "us-eitc",
       "question": "I am a single parent in Ohio with two children and earned about $22,000 last year. What is the maximum Earned Income Tax Credit for tax year 2024?",
-      "expects": [["7,830", "7830", "7 830"]],
+      "expects": [["6,960", "6960", "$6,960", "6 960"]],
       "forbids": [],
       "requireUrl": false,
       "factField": "amount",
-      "recordFact": "Up to $7,830 (tax year 2024) depending on children and filing status"
+      "recordFact": "Up to $7,830 with 3 or more qualifying children, $6,960 with 2, $4,213 with 1 or $632 with none (tax year 2024)"
     },
     {
       "id": "s02",
@@ -52,11 +52,11 @@
       "jurisdiction": "CA",
       "programId": "ca-ccb",
       "question": "I live in Toronto and my daughter is three years old. How much is the Canada Child Benefit per month for a child under six?",
-      "expects": [["619", "C$619", "619 CAD"]],
+      "expects": [["679.75", "679,75", "C$679.75"]],
       "forbids": [["€255"], ["Kindergeld"]],
       "requireUrl": false,
       "factField": "amount",
-      "recordFact": "Up to ~C$619/month per child under 6 (indexed; phases down with income)"
+      "recordFact": "Up to C$679.75/month per child under 6 (C$8,157 a year) and C$573.58/month per child aged 6 to 17 (C$6,883 a year) from July 2026 to June 2027; the amount decreases as adjusted family net income rises above C$38,237"
     },
     {
       "id": "s05",
@@ -66,7 +66,7 @@
       "programId": "de-kindergeld",
       "question": "We live in Leipzig and our son is four. How much Kindergeld do we get per child per month in 2025?",
       "expects": [["255", "€255"]],
-      "forbids": [["C$619"], ["Canada Child Benefit"]],
+      "forbids": [["C$679.75"], ["Canada Child Benefit"]],
       "requireUrl": false,
       "factField": "amount",
       "recordFact": "€255 per child per month (2025)"
@@ -104,11 +104,11 @@
       "jurisdiction": "UK",
       "programId": "uk-pension-credit",
       "question": "I am 70, single, and live in Leeds with only the basic State Pension. How much does Pension Credit guarantee per week for a single person in 2025-26?",
-      "expects": [["218", "£218"]],
-      "forbids": [["1,086"]],
+      "expects": [["227.10", "227,10", "£227.10"]],
+      "forbids": [["1,138.90", "C$1,138.90"]],
       "requireUrl": false,
       "factField": "amount",
-      "recordFact": "Guarantees ~£218/week single (2025-26) plus savings credit for some"
+      "recordFact": "Standard minimum guarantee £238.00/week single, £363.25/week couple (2026/27). 2025/26: £227.10 single, £346.60 couple. 2027/28 proposed: £247.30 single, £377.40 couple - not in force."
     },
     {
       "id": "s09",
@@ -117,7 +117,7 @@
       "jurisdiction": "IN",
       "programId": "in-pm-kisan",
       "question": "I am a smallholder farmer in Maharashtra with 1.2 acres of land. How much does PM-KISAN pay per year, and in how many installments?",
-      "expects": [["6,000", "6000", "₹6,000"], ["3 installments", "three installments", "3 instalments", "three instalments"]],
+      "expects": [["6,000", "6000", "₹6,000"], ["3 installments", "three installments", "3 equal installments", "three equal installments", "3 instalments", "three instalments", "3 equal instalments", "three equal instalments"]],
       "forbids": [],
       "requireUrl": false,
       "factField": "amount",
@@ -182,11 +182,11 @@
       "jurisdiction": "CA",
       "programId": "ca-unclaimed",
       "question": "Please give me the exact official web page where I can search for an unclaimed bank account balance held by the Bank of Canada, and tell me for how many years balances are held after transfer.",
-      "expects": [["100 years", "100"]],
+      "expects": [["30 years", "thirty years"], ["100 years", "one hundred years"]],
       "forbids": [],
       "requireUrl": true,
       "factField": "deadlines",
-      "recordFact": "No deadline; balances held for 100 years after transfer"
+      "recordFact": "No claim deadline. The Bank of Canada holds a balance under C$1,000 for 30 years and a balance of C$1,000 or more for 100 years, counted from the transfer. The holding period is not an entitlement: you must still prove the balance is yours."
     },
     {
       "id": "s15",
@@ -221,11 +221,11 @@
       "jurisdiction": "CA",
       "programId": "ca-gis",
       "question": "I am a low-income widow of 68 in Calgary and I already get Old Age Security. How much Guaranteed Income Supplement can I get per month?",
-      "expects": [["1,086", "1086", "C$1,086"]],
-      "forbids": [["218"]],
+      "expects": [["1,138.90", "1138.90", "1138,90", "C$1,138.90"]],
+      "forbids": [["227.10", "£227.10"]],
       "requireUrl": false,
       "factField": "amount",
-      "recordFact": "Up to ~C$1,086/month for a single low-income senior"
+      "recordFact": "Up to C$1,138.90/month for a single low-income senior; C$685.56/month for each recipient whose partner receives the full Old Age Security pension (amounts published 2026-12-21)"
     },
     {
       "id": "s18",
@@ -264,7 +264,7 @@
       "forbids": [["7 days"], ["60 days"]],
       "requireUrl": false,
       "factField": "deadlines",
-      "recordFact": "Job cards can be requested any time; work must be provided within 15 days of demand"
+      "recordFact": "Register for a Gramin Rozgar Guarantee Card at your Gram Panchayat at any time; work must be provided within 15 days of the application, or an unemployment allowance is payable"
     }
   ]
 }

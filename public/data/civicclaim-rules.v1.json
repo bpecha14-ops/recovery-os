@@ -10,7 +10,7 @@
     "jurisdictions": 28,
     "regions": 7
   },
-  "dataHash": "sha256:8c029f499ada18d083fd6edec6437771faf8b0cad3844652a08bfeeeabfceb0f",
+  "dataHash": "sha256:06c672b68b9a6319d4485ef4bbade4671fa2b1fae4f93d165c88e81b58919450",
   "rules": [
     {
       "id": "ae-social-welfare",
@@ -498,14 +498,14 @@
       "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit.html",
       "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html",
       "officialQuote": {
-        "text": "Up to ~C$619/month per child under 6 (indexed; phases down with income). Apply as soon as the child is born or starts living with you",
+        "text": "Up to C$679.75/month per child under 6 (C$8,157 a year) and C$573.58/month per child aged 6 to 17 (C$6,883 a year) from July 2026 to June 2027; the amount decreases as adjusted family net income rises above C$38,237. Apply as soon as the child is born or starts living with you",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Up to ~C$619/month per child under 6 (indexed; phases down with income)",
+      "amount": "Up to C$679.75/month per child under 6 (C$8,157 a year) and C$573.58/month per child aged 6 to 17 (C$6,883 a year) from July 2026 to June 2027; the amount decreases as adjusted family net income rises above C$38,237",
       "deadlines": "Apply as soon as the child is born or starts living with you",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "verified",
       "nextStep": {
         "action": "File your taxes (required to receive the benefit).",
@@ -740,14 +740,14 @@
       "sourceUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html",
       "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
       "officialQuote": {
-        "text": "Up to ~C$1,086/month for a single low-income senior. Renew annually by filing taxes; apply when you start OAS",
+        "text": "Up to C$1,138.90/month for a single low-income senior; C$685.56/month for each recipient whose partner receives the full Old Age Security pension (amounts published 2026-12-21). Renew annually by filing taxes; apply when you start OAS",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Up to ~C$1,086/month for a single low-income senior",
+      "amount": "Up to C$1,138.90/month for a single low-income senior; C$685.56/month for each recipient whose partner receives the full Old Age Security pension (amounts published 2026-12-21)",
       "deadlines": "Renew annually by filing taxes; apply when you start OAS",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "verified",
       "nextStep": {
         "action": "Confirm you receive (or qualify for) OAS.",
@@ -885,14 +885,14 @@
       "sourceUrl": "https://www.unclaimedproperties.bankofcanada.ca/",
       "applyUrl": "https://www.unclaimedproperties.bankofcanada.ca/app/claim-search",
       "officialQuote": {
-        "text": "Any amount owed to you — held indefinitely. No deadline; balances held for 100 years after transfer",
+        "text": "Any amount owed to you — how long the Bank of Canada holds it depends on the amount. No claim deadline. The Bank of Canada holds a balance under C$1,000 for 30 years and a balance of C$1,000 or more for 100 years, counted from the transfer. The holding period is not an entitlement: you must still prove the balance is yours.",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Any amount owed to you — held indefinitely",
-      "deadlines": "No deadline; balances held for 100 years after transfer",
-      "checkedAt": "2026-12-11",
+      "amount": "Any amount owed to you — how long the Bank of Canada holds it depends on the amount",
+      "deadlines": "No claim deadline. The Bank of Canada holds a balance under C$1,000 for 30 years and a balance of C$1,000 or more for 100 years, counted from the transfer. The holding period is not an entitlement: you must still prove the balance is yours.",
+      "checkedAt": "2026-12-26",
       "status": "verified",
       "nextStep": {
         "action": "Search your name (and old names) in the Claim Search tool.",
@@ -1531,33 +1531,34 @@
         "name": "India",
         "region": "AS"
       },
-      "title": "MGNREGA (Rural Employment Guarantee)",
+      "title": "VB-G RAM G (formerly MGNREGA)",
       "category": "benefit",
       "agency": "Ministry of Rural Development",
-      "summary": "Legal guarantee of 100 days of unskilled wage employment per rural household per year; wages are paid directly to bank accounts at state-notified daily rates.",
-      "sourceUrl": "https://dashboard.dord.gov.in/dashboardnew/mgnrega.aspx",
+      "summary": "Viksit Bharat-Guarantee for Rozgar and Ajeevika Mission (Gramin): a statutory guarantee of 125 days of unskilled wage employment per rural household per financial year. The Act came into force on 1 July 2026 and replaced MGNREGA, which guaranteed 100 days.",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259712",
       "applyUrl": "https://web.umang.gov.in/landing/scheme/detail/mahatma-gandhi-national-rural-employment-guarantee-act_mgnrega.html",
       "officialQuote": {
-        "text": "100 days of guaranteed work per household per year · daily wages ≈ ₹250–370 depending on state. Job cards can be requested any time; work must be provided within 15 days of demand",
+        "text": "125 days of guaranteed wage employment per rural household per financial year, paid at the wage rate notified for your state (in force since 1 July 2026). Register for a Gramin Rozgar Guarantee Card at your Gram Panchayat at any time; work must be provided within 15 days of the application, or an unemployment allowance is payable",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "100 days of guaranteed work per household per year · daily wages ≈ ₹250–370 depending on state",
-      "deadlines": "Job cards can be requested any time; work must be provided within 15 days of demand",
-      "checkedAt": "2026-12-11",
+      "amount": "125 days of guaranteed wage employment per rural household per financial year, paid at the wage rate notified for your state (in force since 1 July 2026)",
+      "deadlines": "Register for a Gramin Rozgar Guarantee Card at your Gram Panchayat at any time; work must be provided within 15 days of the application, or an unemployment allowance is payable",
+      "checkedAt": "2026-12-26",
       "status": "verified",
       "nextStep": {
-        "action": "Apply for a job card at your Gram Panchayat or online (UMANG).",
+        "action": "Register for a Gramin Rozgar Guarantee Card at your Gram Panchayat; an existing MGNREGA job card stays valid until the new card is issued.",
         "url": "https://web.umang.gov.in/landing/scheme/detail/mahatma-gandhi-national-rural-employment-guarantee-act_mgnrega.html"
       },
       "steps": [
-        "Apply for a job card at your Gram Panchayat or online (UMANG).",
-        "Submit a written demand for work.",
-        "Work must be allotted within 15 days; wages are paid within a week to fifteen days."
+        "Register for a Gramin Rozgar Guarantee Card at your Gram Panchayat; an existing MGNREGA job card stays valid until the new card is issued.",
+        "Demand employment orally or in writing at the Gram Panchayat, the Programme Officer or a digital platform.",
+        "Work must be provided within 15 days; if it is not, an unemployment allowance is payable by the state government.",
+        "Wages are paid into your bank or post-office account; a late payment earns compensation."
       ],
       "documents": [
-        "Aadhaar number",
+        "Names, ages and address of household members for the Gramin Rozgar Guarantee Card",
         "Bank/post-office account for wage payments",
         "Proof of rural residence"
       ],
@@ -1684,14 +1685,14 @@
       "sourceUrl": "https://pmkisan.gov.in",
       "applyUrl": "https://pmkisan.gov.in",
       "officialQuote": {
-        "text": "₹6,000 per year (₹2,000 × 3 installments). Registration open year-round; installments land every 4 months",
+        "text": "₹6,000 per year (₹2,000 × 3 installments). Three installments of ₹2,000 a year; the 23rd on 20 June 2026 and the 24th on 30 October 2026 according to the Press Information Bureau",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "₹6,000 per year (₹2,000 × 3 installments)",
-      "deadlines": "Registration open year-round; installments land every 4 months",
-      "checkedAt": "2026-12-11",
+      "deadlines": "Three installments of ₹2,000 a year; the 23rd on 20 June 2026 and the 24th on 30 October 2026 according to the Press Information Bureau",
+      "checkedAt": "2026-12-26",
       "status": "verified",
       "nextStep": {
         "action": "Open 'New Farmer Registration' on pmkisan.gov.in.",
@@ -2601,14 +2602,14 @@
       "sourceUrl": "https://www.gov.uk/pension-credit",
       "applyUrl": "https://www.gov.uk/pension-credit/how-to-claim",
       "officialQuote": {
-        "text": "Guarantees ~£218/week single (2025-26) plus savings credit for some. Apply when you reach State Pension age; backdating limited",
+        "text": "Standard minimum guarantee £238.00/week single, £363.25/week couple (2026/27). 2025/26: £227.10 single, £346.60 couple. 2027/28 proposed: £247.30 single, £377.40 couple - not in force. Apply when you reach State Pension age; backdating limited",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Guarantees ~£218/week single (2025-26) plus savings credit for some",
+      "amount": "Standard minimum guarantee £238.00/week single, £363.25/week couple (2026/27). 2025/26: £227.10 single, £346.60 couple. 2027/28 proposed: £247.30 single, £377.40 couple - not in force.",
       "deadlines": "Apply when you reach State Pension age; backdating limited",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "verified",
       "nextStep": {
         "action": "Use the gov.uk Pension Credit calculator.",
@@ -2751,14 +2752,14 @@
       "sourceUrl": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
       "applyUrl": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
       "officialQuote": {
-        "text": "Up to $7,830 (tax year 2024) depending on children and filing status. Claim with your federal return; up to 3 prior years via amended return",
+        "text": "Up to $7,830 with 3 or more qualifying children, $6,960 with 2, $4,213 with 1 or $632 with none (tax year 2024). Claim with your federal return; up to 3 prior years via amended return",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Up to $7,830 (tax year 2024) depending on children and filing status",
+      "amount": "Up to $7,830 with 3 or more qualifying children, $6,960 with 2, $4,213 with 1 or $632 with none (tax year 2024)",
       "deadlines": "Claim with your federal return; up to 3 prior years via amended return",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "verified",
       "nextStep": {
         "action": "Check the IRS EITC Assistant for your eligibility and credit amount.",

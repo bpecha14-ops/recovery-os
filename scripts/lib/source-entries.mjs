@@ -1,6 +1,6 @@
 // Collects every official link the data layer ships — no hardcoded URL
 // list. Three sources, all read live from `src/lib`:
-//   1. verified programs  — sourceUrl + applyUrl, each with lastChecked
+//   1. programs            — sourceUrl + applyUrl, each with lastChecked
 //   2. World Library       — the unclaimed-money registry, one entry per source
 //   3. data-source catalog — the open data registry on /data
 // The returned entries are what scripts/check-sources.mjs requests and what
@@ -59,10 +59,12 @@ export async function collectSourceEntries() {
       programPath: programPath(p),
       checkedAt: p.verification?.lastChecked ?? null,
     };
-    if (p.verification?.status !== "verified") {
-      errors.push(`program ${p.id} is not verified — excluded from export and health`);
+    if (p.verification?.status !== "verified" && p.verification?.status !== "needs-review") {
+      errors.push(`program ${p.id} has an unknown verification status — excluded from export and health`);
       continue;
     }
+    // A needs-review record keeps its links here: people are sent to the
+    // official page to check the facts, so that page is still health-checked.
     push({ ...base, id: `program:${p.id}:source`, kind: "program-source", title: p.name, operator: p.agency, url: p.sourceUrl });
     push({ ...base, id: `program:${p.id}:apply`, kind: "program-apply", title: `${p.name} — application page`, operator: p.agency, url: p.applyUrl });
   }

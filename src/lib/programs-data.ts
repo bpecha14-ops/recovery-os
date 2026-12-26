@@ -5,10 +5,24 @@
  * Verification model: "verified" — key facts cross-checked against the
  * primary government source on lastChecked; the source URL and the check
  * date ship with every record so anyone can re-confirm.
+ * "needs-review" — a key fact could not be confirmed on the official page.
+ * The record keeps its official link so people can check for themselves,
+ * but it is left out of every verified output (rule pack, widget, audit
+ * baseline) instead of being published as a fact.
  * Amounts are always shown together with the source so users can confirm.
  */
 
 import { type RegionCode } from "./data-sources";
+import {
+  ccbAmount,
+  eitcAmount,
+  gisAmount,
+  pensionCreditAmount,
+  pmKisanDeadlines,
+  ruralEmploymentAmount,
+  ruralEmploymentDeadlines,
+  unclaimedBalanceDeadlines,
+} from "./reference-values";
 
 // Slim registry (regions, sources, stats) now lives in ./data-sources.ts
 // so the overview page never ships this fat programs array.
@@ -26,7 +40,7 @@ export type ProgramCategory =
   | "unclaimed"
   | "disaster";
 
-export type VerificationStatus = "verified";
+export type VerificationStatus = "verified" | "needs-review";
 
 export interface EligibilityRule {
   /** residency statuses that qualify; "any" = no residency restriction */
@@ -60,7 +74,8 @@ export interface Program {
   documents: string[];
   steps: string[];
   criteria: EligibilityRule;
-  verification: { status: VerificationStatus; lastChecked: string };
+  /** `reason` is required for "needs-review": what could not be confirmed, and where. */
+  verification: { status: VerificationStatus; lastChecked: string; reason?: string };
   updatedNote: string;
 }
 
@@ -208,7 +223,7 @@ export const PROGRAMS: Program[] = [
     agency: "Internal Revenue Service",
     sourceUrl: "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
     applyUrl: "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
-    amount: "Up to $7,830 (tax year 2024) depending on children and filing status",
+    amount: eitcAmount(),
     deadlines: "Claim with your federal return; up to 3 prior years via amended return",
     documents: ["Social Security numbers", "W-2s or self-employment records", "Prior-year returns if amending"],
     steps: [
@@ -222,8 +237,9 @@ export const PROGRAMS: Program[] = [
       employment: ["employed", "unemployed"],
       income: "low",
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Take-up gap (IRS estimate: 1 in 5) cross-checked with IRS EITC Central, Nov 2026.",
+    verification: { status: "verified", lastChecked: D("2026-12-26") },
+    updatedNote:
+      "2026-12-26: 2024 maximum credit by number of qualifying children read in the IRS EITC tables (3 or more $7,830, 2 $6,960, 1 $4,213, none $632). The earlier line gave only the top figure, which applies to 3 or more qualifying children. A child living with you does not by itself make them a qualifying child - see the IRS qualifying-child rules. The take-up estimate (about 1 in 5) was last cross-checked in Nov 2026.",
   },
   {
     id: "us-aca-ptc",
@@ -513,7 +529,7 @@ export const PROGRAMS: Program[] = [
     agency: "Canada Revenue Agency",
     sourceUrl: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit.html",
     applyUrl: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html",
-    amount: "Up to ~C$619/month per child under 6 (indexed; phases down with income)",
+    amount: ccbAmount(),
     deadlines: "Apply as soon as the child is born or starts living with you",
     documents: ["Social Insurance Number", "Child's birth certificate", "CRA My Account access"],
     steps: [
@@ -526,8 +542,9 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "any",
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Record re-verified 2026-12; current-year max pending re-check. Links re-checked 2026-12-22: the old address returns 404, replaced with the current official page.",
+    verification: { status: "verified", lastChecked: D("2026-12-26") },
+    updatedNote:
+      "2026-12-26: maximum amounts for July 2026 to June 2027 read on the Canada Revenue Agency page (under 6: C$8,157 a year, C$679.75 a month; 6 to 17: C$6,883 a year, C$573.58 a month; reduction above C$38,237 adjusted family net income). The earlier C$619 a month figure was a previous payment year. Links re-checked 2026-12-22.",
   },
   {
     id: "ca-gsthst",
@@ -596,7 +613,7 @@ export const PROGRAMS: Program[] = [
     agency: "Employment and Social Development Canada",
     sourceUrl: "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html",
     applyUrl: "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
-    amount: "Up to ~C$1,086/month for a single low-income senior",
+    amount: gisAmount(),
     deadlines: "Renew annually by filing taxes; apply when you start OAS",
     documents: ["SIN", "OAS number", "Income information"],
     steps: [
@@ -610,8 +627,9 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Record re-verified 2026-12. Links re-checked 2026-12-22: the old address returns 404, replaced with the current official page.",
+    verification: { status: "verified", lastChecked: D("2026-12-26") },
+    updatedNote:
+      "2026-12-26: monthly maxima read on the Employment and Social Development Canada page (single C$1,138.90; C$685.56 for each recipient whose partner receives the full OAS pension; page dated 2026-12-21). The earlier C$1,086 figure was out of date. GIS amounts are reviewed quarterly, so confirm the current quarter on the official page. Links re-checked 2026-12-22.",
   },
   {
     id: "ca-cwb",
@@ -735,8 +753,8 @@ export const PROGRAMS: Program[] = [
     agency: "Bank of Canada, Unclaimed Properties Office",
     sourceUrl: "https://www.unclaimedproperties.bankofcanada.ca/",
     applyUrl: "https://www.unclaimedproperties.bankofcanada.ca/app/claim-search",
-    amount: "Any amount owed to you — held indefinitely",
-    deadlines: "No deadline; balances held for 100 years after transfer",
+    amount: "Any amount owed to you — how long the Bank of Canada holds it depends on the amount",
+    deadlines: unclaimedBalanceDeadlines(),
     documents: ["Proof of identity", "Proof of connection to the account"],
     steps: [
       "Search your name (and old names) in the Claim Search tool.",
@@ -744,8 +762,9 @@ export const PROGRAMS: Program[] = [
       "Upload identity documentation as instructed.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "C$1.6B / 3.6M records cross-checked with BoC data, Nov 2026.",
+    verification: { status: "verified", lastChecked: D("2026-12-26") },
+    updatedNote:
+      "2026-12-26: holding periods read on the Financial Consumer Agency of Canada page (under C$1,000: 30 years; C$1,000 or more: 100 years, counted from the transfer). The earlier line said every balance is held 100 years, which is true only for balances of C$1,000 or more. The C$1.6B / 3.6M record totals were last cross-checked in Nov 2026 and were not re-read on 2026-12-26.",
   },
 
   // ---------------------------------------------------------------- Europe
@@ -944,7 +963,7 @@ export const PROGRAMS: Program[] = [
     agency: "HM Government (gov.uk)",
     sourceUrl: "https://www.gov.uk/pension-credit",
     applyUrl: "https://www.gov.uk/pension-credit/how-to-claim",
-    amount: "Guarantees ~£218/week single (2025-26) plus savings credit for some",
+    amount: pensionCreditAmount(),
     deadlines: "Apply when you reach State Pension age; backdating limited",
     documents: ["National Insurance number", "Income and pension details", "Housing costs"],
     steps: [
@@ -958,8 +977,9 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Record re-verified 2026-12.",
+    verification: { status: "verified", lastChecked: D("2026-12-26") },
+    updatedNote:
+      "2026-12-26: standard minimum guarantee read in the GOV.UK benefit and pension rates publications (2025/26 £227.10 single, £346.60 couple; 2026/27 £238.00 single, £363.25 couple; 2027/28 proposed £247.30 single, £377.40 couple, not in force). The earlier ~£218 figure, labelled 2025/26, was not the 2025/26 rate.",
   },
   {
     id: "uk-mylostaccount",
@@ -1513,7 +1533,7 @@ export const PROGRAMS: Program[] = [
     sourceUrl: "https://pmkisan.gov.in",
     applyUrl: "https://pmkisan.gov.in",
     amount: "₹6,000 per year (₹2,000 × 3 installments)",
-    deadlines: "Registration open year-round; installments land every 4 months",
+    deadlines: pmKisanDeadlines(),
     documents: [
       "Aadhaar number",
       "Land records (khatauni/khasra) proving cultivable landholding",
@@ -1529,8 +1549,9 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen"],
       situations: ["farmer"],
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Scheme terms confirmed on the official pmkisan.gov.in portal.",
+    verification: { status: "verified", lastChecked: D("2026-12-26") },
+    updatedNote:
+      "2026-12-26: ₹6,000 a year in three equal installments of ₹2,000 read in the Press Information Bureau releases on the 23rd (20 June 2026) and 24th (30 October 2026) installments. The pmkisan.gov.in portal did not answer from the checking network on that date, so the deadlines line cites the PIB releases instead of a year-round registration window.",
   },
   {
     id: "in-pm-jay",
@@ -1571,32 +1592,34 @@ export const PROGRAMS: Program[] = [
     country: "India",
     jurisdiction: "National / state-administered",
     category: "benefit",
-    name: "MGNREGA (Rural Employment Guarantee)",
+    name: "VB-G RAM G (formerly MGNREGA)",
     summary:
-      "Legal guarantee of 100 days of unskilled wage employment per rural household per year; wages are paid directly to bank accounts at state-notified daily rates.",
+      "Viksit Bharat-Guarantee for Rozgar and Ajeevika Mission (Gramin): a statutory guarantee of 125 days of unskilled wage employment per rural household per financial year. The Act came into force on 1 July 2026 and replaced MGNREGA, which guaranteed 100 days.",
     agency: "Ministry of Rural Development",
-    sourceUrl: "https://dashboard.dord.gov.in/dashboardnew/mgnrega.aspx",
+    sourceUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259712",
     applyUrl:
       "https://web.umang.gov.in/landing/scheme/detail/mahatma-gandhi-national-rural-employment-guarantee-act_mgnrega.html",
-    amount: "100 days of guaranteed work per household per year · daily wages ≈ ₹250–370 depending on state",
-    deadlines: "Job cards can be requested any time; work must be provided within 15 days of demand",
+    amount: ruralEmploymentAmount(),
+    deadlines: ruralEmploymentDeadlines(),
     documents: [
-      "Aadhaar number",
+      "Names, ages and address of household members for the Gramin Rozgar Guarantee Card",
       "Bank/post-office account for wage payments",
       "Proof of rural residence",
     ],
     steps: [
-      "Apply for a job card at your Gram Panchayat or online (UMANG).",
-      "Submit a written demand for work.",
-      "Work must be allotted within 15 days; wages are paid within a week to fifteen days.",
+      "Register for a Gramin Rozgar Guarantee Card at your Gram Panchayat; an existing MGNREGA job card stays valid until the new card is issued.",
+      "Demand employment orally or in writing at the Gram Panchayat, the Programme Officer or a digital platform.",
+      "Work must be provided within 15 days; if it is not, an unemployment allowance is payable by the state government.",
+      "Wages are paid into your bank or post-office account; a late payment earns compensation.",
     ],
     criteria: {
       residency: ["citizen"],
       income: "low",
       employment: ["unemployed"],
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Live FY 2026-27 wage data from the official MGNREGA dashboard.",
+    verification: { status: "verified", lastChecked: D("2026-12-26") },
+    updatedNote:
+      "2026-12-26: scheme name, 125 days, the start date of 1 July 2026 and the 15-day rule read in the Press Information Bureau backgrounder on the VB-G RAM G Act, 2025 (11 May 2026) and the Ministry of Rural Development release of 31 July 2026. The previous record still described MGNREGA with 100 days and a wage range that was not re-verified, so the range was removed. The UMANG application link could not be opened from the checking network on 2026-12-26.",
   },
   {
     id: "in-nsap-ignoaps",

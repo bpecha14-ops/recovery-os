@@ -53,8 +53,9 @@ export function SourceChip({
 
 /* ------------------------------------------------------------------ */
 /* FreshnessBadge — Primary Gov Source Verified (teal), with the      */
-/* month of the last source re-check. Expired content is hidden        */
-/* entirely upstream — never badged red.                               */
+/* month of the last source re-check. A record whose official page     */
+/* could not be confirmed says so (amber) instead of claiming a        */
+/* verification it does not have.                                      */
 /* ------------------------------------------------------------------ */
 
 export function FreshnessBadge({ program }: { program: Program }) {
@@ -64,15 +65,22 @@ export function FreshnessBadge({ program }: { program: Program }) {
     "en-US",
     { month: "short" },
   );
+  const underReview = program.verification.status === "needs-review";
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full border border-cf-teal/30 bg-cf-teal/10 px-2.5 py-0.5 text-[11px] font-medium text-cf-teal"
+      className={
+        underReview
+          ? "inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300"
+          : "inline-flex items-center gap-1.5 rounded-full border border-cf-teal/30 bg-cf-teal/10 px-2.5 py-0.5 text-[11px] font-medium text-cf-teal"
+      }
     >
       <span
-        className="h-1.5 w-1.5 rounded-full bg-cf-teal"
+        className={`h-1.5 w-1.5 rounded-full ${underReview ? "bg-amber-400" : "bg-cf-teal"}`}
         aria-hidden="true"
       />
-      {`Primary Gov Source Verified · ${monthName} ${y}`}
+      {underReview
+        ? `Source under review · checked ${monthName} ${y}`
+        : `Primary Gov Source Verified · ${monthName} ${y}`}
     </span>
   );
 }

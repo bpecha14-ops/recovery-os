@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T02:49:52.498Z",
+  "generatedAt": "2026-12-26T05:57:48.522Z",
   "tool": "scripts/check-sources.mjs",
-  "runEnvironment": "github-actions",
+  "runEnvironment": "local",
   "settings": {
     "concurrency": 4,
     "timeoutMs": 12000,
@@ -10,70 +10,70 @@
   },
   "summary": {
     "total": 254,
-    "reachable": 170,
-    "ok": 134,
-    "redirect": 36,
-    "botBlocked": 32,
+    "reachable": 113,
+    "ok": 83,
+    "redirect": 30,
+    "botBlocked": 83,
     "notFound": 0,
     "clientError": 0,
     "serverError": 0,
     "broken": 0,
-    "unreachable": 52,
-    "changedHashes": 9,
+    "unreachable": 58,
+    "changedHashes": 38,
     "stale": 0,
     "withCheckDate": 148,
     "byStatus": {
-      "ok": 134,
-      "redirect": 36,
-      "bot-blocked": 32,
+      "ok": 83,
+      "redirect": 30,
+      "bot-blocked": 83,
       "not-found": 0,
       "client-error": 0,
       "server-error": 0,
-      "unreachable": 52
+      "unreachable": 58
     },
     "byKind": {
       "catalog-source": {
         "total": 41,
-        "ok": 21,
-        "redirect": 6,
-        "bot-blocked": 5,
+        "ok": 12,
+        "redirect": 3,
+        "bot-blocked": 14,
         "not-found": 0,
         "client-error": 0,
         "server-error": 0,
-        "unreachable": 9
+        "unreachable": 12
       },
       "program-apply": {
         "total": 74,
-        "ok": 37,
-        "redirect": 9,
-        "bot-blocked": 11,
-        "not-found": 0,
-        "client-error": 0,
-        "server-error": 0,
-        "unreachable": 17
-      },
-      "program-source": {
-        "total": 74,
-        "ok": 38,
-        "redirect": 11,
-        "bot-blocked": 10,
+        "ok": 22,
+        "redirect": 10,
+        "bot-blocked": 27,
         "not-found": 0,
         "client-error": 0,
         "server-error": 0,
         "unreachable": 15
       },
-      "registry-source": {
-        "total": 65,
-        "ok": 38,
-        "redirect": 10,
-        "bot-blocked": 6,
+      "program-source": {
+        "total": 74,
+        "ok": 22,
+        "redirect": 7,
+        "bot-blocked": 29,
         "not-found": 0,
         "client-error": 0,
         "server-error": 0,
-        "unreachable": 11
+        "unreachable": 16
+      },
+      "registry-source": {
+        "total": 65,
+        "ok": 27,
+        "redirect": 10,
+        "bot-blocked": 13,
+        "not-found": 0,
+        "client-error": 0,
+        "server-error": 0,
+        "unreachable": 15
       }
     },
-    "uniqueUrls": 185
+    "uniqueUrls": 186
   },
   "entries": [
     {
@@ -85,19 +85,13 @@
       "url": "https://leap.gov.gh",
       "programPath": null,
       "checkedAt": null,
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
-      "finalUrl": "https://leap.mogcsp.gov.gh/",
-      "redirects": [
-        {
-          "from": "https://leap.gov.gh",
-          "status": 301,
-          "to": "https://leap.mogcsp.gov.gh/"
-        }
-      ],
-      "contentHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
-      "previousHash": null,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
+      "finalUrl": null,
+      "redirects": [],
+      "contentHash": null,
+      "previousHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
       "hashChanged": false
     },
     {
@@ -200,7 +194,7 @@
       "programPath": null,
       "checkedAt": null,
       "status": "unreachable",
-      "reason": "timeout",
+      "reason": "tls",
       "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
@@ -259,12 +253,12 @@
       "url": "https://www.myscheme.gov.in",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "c44adebcee082d6f0ac3b3a39c5afabf4cdcaa1967d347585b1e448735524351",
+      "contentHash": null,
       "previousHash": "c44adebcee082d6f0ac3b3a39c5afabf4cdcaa1967d347585b1e448735524351",
       "hashChanged": false
     },
@@ -278,7 +272,7 @@
       "programPath": null,
       "checkedAt": null,
       "status": "unreachable",
-      "reason": "tls",
+      "reason": "timeout",
       "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
@@ -295,12 +289,12 @@
       "url": "https://www.dic.go.jp/english/",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "6ca8c09f3476a5ae0a33904c2518c761a900b8325643bdf0ef94bc6953e44328",
+      "contentHash": null,
       "previousHash": "6ca8c09f3476a5ae0a33904c2518c761a900b8325643bdf0ef94bc6953e44328",
       "hashChanged": false
     },
@@ -319,7 +313,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
-      "previousHash": null,
+      "previousHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
       "hashChanged": false
     },
     {
@@ -336,9 +330,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "c9be759336e2c0b836d3eba1e49d09dcfc64905ca5695759e9bb3dcf0a717170",
+      "contentHash": "bd6b1d1863231b2657c3a4719494f60c15eb501f1895076fd7e87bd3e24f39a5",
       "previousHash": "c9be759336e2c0b836d3eba1e49d09dcfc64905ca5695759e9bb3dcf0a717170",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "catalog:as-ph-dswd",
@@ -349,12 +343,12 @@
       "url": "https://pantawid.dswd.gov.ph",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "c0911d7cfdd9c8bcec0f011ba4de12e6ec23eeff393db916ed7bd0bf95d98989",
+      "contentHash": null,
       "previousHash": "c0911d7cfdd9c8bcec0f011ba4de12e6ec23eeff393db916ed7bd0bf95d98989",
       "hashChanged": false
     },
@@ -385,12 +379,12 @@
       "url": "https://vouchers.cdc.gov.sg",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "e37a498d49a757820fa604619ea8794be55fb7c0561f5792f9990ad1313ff5cd",
+      "contentHash": null,
       "previousHash": "e37a498d49a757820fa604619ea8794be55fb7c0561f5792f9990ad1313ff5cd",
       "hashChanged": false
     },
@@ -403,12 +397,12 @@
       "url": "https://www.govbenefits.gov.sg",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "823839a057f4921aa908380719621053abbcd7d83c3487ef7bdb0d609784c6d0",
+      "contentHash": null,
       "previousHash": "823839a057f4921aa908380719621053abbcd7d83c3487ef7bdb0d609784c6d0",
       "hashChanged": false
     },
@@ -475,12 +469,12 @@
       "url": "https://data.gov.au/",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "441e81069f2b5c17244b5dc316ea1f165bd4fcb48e5578ebb07da744b57f762f",
+      "contentHash": null,
       "previousHash": "441e81069f2b5c17244b5dc316ea1f165bd4fcb48e5578ebb07da744b57f762f",
       "hashChanged": false
     },
@@ -529,9 +523,9 @@
       "url": "https://unclaimedproperties.bankofcanada.ca/",
       "programPath": null,
       "checkedAt": null,
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": "https://www.unclaimedproperties.bankofcanada.ca/",
       "redirects": [
         {
@@ -540,7 +534,7 @@
           "to": "https://www.unclaimedproperties.bankofcanada.ca/"
         }
       ],
-      "contentHash": "8275171238150d0661a5d681259fb5a31e06bc2fa5f80f15fba062aef3028e60",
+      "contentHash": null,
       "previousHash": "8275171238150d0661a5d681259fb5a31e06bc2fa5f80f15fba062aef3028e60",
       "hashChanged": false
     },
@@ -564,9 +558,9 @@
           "to": "https://open.canada.ca/en/using-open-data"
         }
       ],
-      "contentHash": "6c5254eabbb4a1b7fdc2c401af46fc9f5291c73501d9a985fa669c30cc19e696",
-      "previousHash": null,
-      "hashChanged": false
+      "contentHash": "2adb7c4fcf9964c60fb03d9d2ebbe6adf27ae15a13c46adc08d9f5e650b46706",
+      "previousHash": "6c5254eabbb4a1b7fdc2c401af46fc9f5291c73501d9a985fa669c30cc19e696",
+      "hashChanged": true
     },
     {
       "id": "catalog:eu-data",
@@ -582,9 +576,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "1d06307157d13be5fa2f32db206bdb619f91254a1599536fc941bb66c1f9c17e",
+      "contentHash": "880de2c43e80fc8b60f79ac7aee96661c4f611ee53072405e8b8cb6eab0b9d80",
       "previousHash": "1d06307157d13be5fa2f32db206bdb619f91254a1599536fc941bb66c1f9c17e",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "catalog:eu-your-europe",
@@ -636,8 +630,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
-      "previousHash": "4b34e505fe95968e40d515c497c6bbd66ab9013747937c1cfcdfe24ddda089fe",
+      "contentHash": "9d52241d92523b43e1b029d2c4d9bd26856889edbd88e2b7137850895db8309a",
+      "previousHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
       "hashChanged": true
     },
     {
@@ -665,9 +659,9 @@
           "to": "https://www.btl.gov.il/Pages/default.aspx"
         }
       ],
-      "contentHash": "8d07bb0ce6fad45a0a6d2a57d7b729cee7c3fb3fe4f40ff6a1d4a3c96b924a21",
+      "contentHash": "93a9176478f9a6e34b398003408b7b8c4a585c5efb9ce62cac5ec0473853a5d2",
       "previousHash": "8d07bb0ce6fad45a0a6d2a57d7b729cee7c3fb3fe4f40ff6a1d4a3c96b924a21",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "catalog:me-sa-citizensaccount",
@@ -696,13 +690,13 @@
       "url": "https://www.aile.gov.tr",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
       "hashChanged": false
     },
     {
@@ -732,13 +726,13 @@
       "url": "https://access.nyc.gov/about/",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "2b8cd1a23f62fb0d422302afb208f1af19b4b0243bc51310a5a82027068fddad",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "2b8cd1a23f62fb0d422302afb208f1af19b4b0243bc51310a5a82027068fddad",
       "hashChanged": false
     },
     {
@@ -768,19 +762,13 @@
       "url": "https://www.fema.gov/about/openfema",
       "programPath": null,
       "checkedAt": null,
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
-      "finalUrl": "https://www.fema.gov/about/reports-and-data/openfema",
-      "redirects": [
-        {
-          "from": "https://www.fema.gov/about/openfema",
-          "status": 301,
-          "to": "https://www.fema.gov/about/reports-and-data/openfema"
-        }
-      ],
-      "contentHash": "a3f561f36f92fe521cd1b4fa37a3ec449061d60ee0b32063b62536661f45eed2",
-      "previousHash": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "redirects": [],
+      "contentHash": null,
+      "previousHash": "a3f561f36f92fe521cd1b4fa37a3ec449061d60ee0b32063b62536661f45eed2",
       "hashChanged": false
     },
     {
@@ -803,8 +791,8 @@
           "to": "https://www.ftc.gov/enforcement/refunds"
         }
       ],
-      "contentHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
-      "previousHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
+      "contentHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
+      "previousHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
       "hashChanged": true
     },
     {
@@ -834,13 +822,13 @@
       "url": "https://unclaimed.org/",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "bfc34a562a47d9d530b5767fa488665c4b8720e9b331975d8262ab8cbf7e1f18",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "bfc34a562a47d9d530b5767fa488665c4b8720e9b331975d8262ab8cbf7e1f18",
       "hashChanged": false
     },
     {
@@ -875,9 +863,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "3575b8e887ae719873f9f7d628a9834a7df8c8807be6445d1b7da48b3eaf710a",
+      "contentHash": "de3b5d8fdaf4276e50cb9d5d06a3b35665910887051569600013f08e6fe14c59",
       "previousHash": "3575b8e887ae719873f9f7d628a9834a7df8c8807be6445d1b7da48b3eaf710a",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:ae-social-welfare:source",
@@ -888,13 +876,13 @@
       "url": "https://u.ae/en/information-and-services/social-affairs/social-welfare/social-welfare-programmes",
       "programPath": "/programs/united-arab-emirates/ae-social-welfare",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "cbf705c76da10cd0e2dff0bf328aae07a6e019e26c12e11ec1553d2495de2942",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "cbf705c76da10cd0e2dff0bf328aae07a6e019e26c12e11ec1553d2495de2942",
       "hashChanged": false
     },
     {
@@ -906,9 +894,9 @@
       "url": "https://www.servicesaustralia.gov.au/age-pension/eligibility",
       "programPath": "/programs/australia/au-age-pension",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -924,9 +912,9 @@
       "url": "https://www.servicesaustralia.gov.au/age-pension",
       "programPath": "/programs/australia/au-age-pension",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -996,9 +984,9 @@
       "url": "https://www.servicesaustralia.gov.au/child-care-subsidy",
       "programPath": "/programs/australia/au-ccs",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -1050,9 +1038,9 @@
       "url": "https://www.servicesaustralia.gov.au/family-tax-benefit/how-to-claim",
       "programPath": "/programs/australia/au-ftb",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -1086,9 +1074,9 @@
       "url": "https://www.servicesaustralia.gov.au/jobseeker-payment/how-to-claim",
       "programPath": "/programs/australia/au-jobseeker",
       "checkedAt": "2026-12-11",
-      "status": "bot-blocked",
-      "reason": "http-403",
-      "httpStatus": 403,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -1104,9 +1092,9 @@
       "url": "https://www.servicesaustralia.gov.au/jobseeker-payment",
       "programPath": "/programs/australia/au-jobseeker",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -1195,7 +1183,7 @@
       "programPath": "/programs/bangladesh/bd-old-age-allowance",
       "checkedAt": "2026-12-11",
       "status": "unreachable",
-      "reason": "timeout",
+      "reason": "tls",
       "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
@@ -1213,7 +1201,7 @@
       "programPath": "/programs/bangladesh/bd-old-age-allowance",
       "checkedAt": "2026-12-11",
       "status": "unreachable",
-      "reason": "timeout",
+      "reason": "tls",
       "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
@@ -1229,15 +1217,21 @@
       "jurisdiction": "Canada",
       "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html",
       "programPath": "/programs/canada/ca-ccb",
-      "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
+      "checkedAt": "2026-12-26",
+      "status": "redirect",
+      "reason": "redirect-1",
       "httpStatus": 200,
-      "finalUrl": null,
-      "redirects": [],
-      "contentHash": "ef605c5f942870ebb8b756f789c5e6a1fe0168783c2f6fb41dd984e83a1fc201",
+      "finalUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit.html",
+      "redirects": [
+        {
+          "from": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html",
+          "status": 301,
+          "to": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit.html"
+        }
+      ],
+      "contentHash": "bf1eb6521a9b2bc906c4c5dce62b8dacc5359ee149baabdc1f0090370de866bf",
       "previousHash": "ef605c5f942870ebb8b756f789c5e6a1fe0168783c2f6fb41dd984e83a1fc201",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:ca-ccb:source",
@@ -1247,7 +1241,7 @@
       "jurisdiction": "Canada",
       "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit.html",
       "programPath": "/programs/canada/ca-ccb",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "ok",
       "reason": null,
       "httpStatus": 200,
@@ -1433,7 +1427,7 @@
       "jurisdiction": "Canada",
       "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
       "programPath": "/programs/canada/ca-gis",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "ok",
       "reason": null,
       "httpStatus": 200,
@@ -1451,7 +1445,7 @@
       "jurisdiction": "Canada",
       "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html",
       "programPath": "/programs/canada/ca-gis",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "ok",
       "reason": null,
       "httpStatus": 200,
@@ -1547,13 +1541,13 @@
       "jurisdiction": "Canada",
       "url": "https://www.unclaimedproperties.bankofcanada.ca/app/claim-search",
       "programPath": "/programs/canada/ca-unclaimed",
-      "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "checkedAt": "2026-12-26",
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8275171238150d0661a5d681259fb5a31e06bc2fa5f80f15fba062aef3028e60",
+      "contentHash": null,
       "previousHash": "8275171238150d0661a5d681259fb5a31e06bc2fa5f80f15fba062aef3028e60",
       "hashChanged": false
     },
@@ -1565,13 +1559,13 @@
       "jurisdiction": "Canada",
       "url": "https://www.unclaimedproperties.bankofcanada.ca/",
       "programPath": "/programs/canada/ca-unclaimed",
-      "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "checkedAt": "2026-12-26",
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8275171238150d0661a5d681259fb5a31e06bc2fa5f80f15fba062aef3028e60",
+      "contentHash": null,
       "previousHash": "8275171238150d0661a5d681259fb5a31e06bc2fa5f80f15fba062aef3028e60",
       "hashChanged": false
     },
@@ -1625,8 +1619,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
-      "previousHash": "4b34e505fe95968e40d515c497c6bbd66ab9013747937c1cfcdfe24ddda089fe",
+      "contentHash": "9d52241d92523b43e1b029d2c4d9bd26856889edbd88e2b7137850895db8309a",
+      "previousHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
       "hashChanged": true
     },
     {
@@ -1643,8 +1637,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
-      "previousHash": "4b34e505fe95968e40d515c497c6bbd66ab9013747937c1cfcdfe24ddda089fe",
+      "contentHash": "9d52241d92523b43e1b029d2c4d9bd26856889edbd88e2b7137850895db8309a",
+      "previousHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
       "hashChanged": true
     },
     {
@@ -1661,8 +1655,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
-      "previousHash": "4b34e505fe95968e40d515c497c6bbd66ab9013747937c1cfcdfe24ddda089fe",
+      "contentHash": "9d52241d92523b43e1b029d2c4d9bd26856889edbd88e2b7137850895db8309a",
+      "previousHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
       "hashChanged": true
     },
     {
@@ -1679,8 +1673,8 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
-      "previousHash": "4b34e505fe95968e40d515c497c6bbd66ab9013747937c1cfcdfe24ddda089fe",
+      "contentHash": "9d52241d92523b43e1b029d2c4d9bd26856889edbd88e2b7137850895db8309a",
+      "previousHash": "8135561a27f12db2d1747f80cffb0250f520d5a8a16870e3a118f1ff1c0e7a09",
       "hashChanged": true
     },
     {
@@ -1763,9 +1757,9 @@
           "to": "https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_en.htm"
         }
       ],
-      "contentHash": "45cc8035387c3ab64dcb49e4e0fb2199b71e6dd6bd5c180a9b01fb9cee0e5dff",
+      "contentHash": "bd0c3c599076048e33a9bc3540d422efa478179d1a91878bbbc56103e4a858e2",
       "previousHash": "45cc8035387c3ab64dcb49e4e0fb2199b71e6dd6bd5c180a9b01fb9cee0e5dff",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:eu-ehic:apply",
@@ -1860,24 +1854,44 @@
       "url": "https://wwwd.caf.fr/",
       "programPath": "/programs/france/fr-apl",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "empty-page",
-      "httpStatus": 200,
-      "finalUrl": "https://wwwd.caf.fr/wps/portal/caffr/login/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_RzNHD2MDYwMLIP9jQwCjX1MvUIdnQ0MXE31wwkpiAJKG-AAjgZA_VGElBTkRhikOyoqAgBWh8td/dz/d5/L2dBISEvZ0FBIS9nQSEh/",
+      "status": "redirect",
+      "reason": "redirect-limit",
+      "httpStatus": 303,
+      "finalUrl": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03c2e19db1cc852444099f93ba74a578c84",
       "redirects": [
         {
           "from": "https://wwwd.caf.fr/",
-          "status": 302,
-          "to": "https://wwwd.caf.fr/wps/portal/caffr"
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c4445102631be7f6482582ebf4700b4e68a"
         },
         {
-          "from": "https://wwwd.caf.fr/wps/portal/caffr",
-          "status": 302,
-          "to": "https://wwwd.caf.fr/wps/portal/caffr/login/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_RzNHD2MDYwMLIP9jQwCjX1MvUIdnQ0MXE31wwkpiAJKG-AAjgZA_VGElBTkRhikOyoqAgBWh8td/dz/d5/L2dBISEvZ0FBIS9nQSEh/"
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c4445102631be7f6482582ebf4700b4e68a",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03c460045e76ba4f0c28d250ec7e90a6d95"
+        },
+        {
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03c460045e76ba4f0c28d250ec7e90a6d95",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c4454aabacccc90b71f62b286a424b26515"
+        },
+        {
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c4454aabacccc90b71f62b286a424b26515",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03cf0049b4800c2727779e71855165a1fd6"
+        },
+        {
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03cf0049b4800c2727779e71855165a1fd6",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c440a6f82d6a61c63d0516c60b25d3e6771"
+        },
+        {
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c440a6f82d6a61c63d0516c60b25d3e6771",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03c2e19db1cc852444099f93ba74a578c84"
         }
       ],
-      "contentHash": null,
-      "previousHash": "d02c46faf02896ac047dfef388155568bc8b50eb43f841f538902b225626c925",
+      "contentHash": "d02c46faf02896ac047dfef388155568bc8b50eb43f841f538902b225626c925",
+      "previousHash": null,
       "hashChanged": false
     },
     {
@@ -1918,24 +1932,44 @@
       "url": "https://wwwd.caf.fr/",
       "programPath": "/programs/france/fr-rsa",
       "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "empty-page",
-      "httpStatus": 200,
-      "finalUrl": "https://wwwd.caf.fr/wps/portal/caffr/login/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_RzNHD2MDYwMLIP9jQwCjX1MvUIdnQ0MXE31wwkpiAJKG-AAjgZA_VGElBTkRhikOyoqAgBWh8td/dz/d5/L2dBISEvZ0FBIS9nQSEh/",
+      "status": "redirect",
+      "reason": "redirect-limit",
+      "httpStatus": 303,
+      "finalUrl": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03c2e19db1cc852444099f93ba74a578c84",
       "redirects": [
         {
           "from": "https://wwwd.caf.fr/",
-          "status": 302,
-          "to": "https://wwwd.caf.fr/wps/portal/caffr"
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c4445102631be7f6482582ebf4700b4e68a"
         },
         {
-          "from": "https://wwwd.caf.fr/wps/portal/caffr",
-          "status": 302,
-          "to": "https://wwwd.caf.fr/wps/portal/caffr/login/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_RzNHD2MDYwMLIP9jQwCjX1MvUIdnQ0MXE31wwkpiAJKG-AAjgZA_VGElBTkRhikOyoqAgBWh8td/dz/d5/L2dBISEvZ0FBIS9nQSEh/"
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c4445102631be7f6482582ebf4700b4e68a",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03c460045e76ba4f0c28d250ec7e90a6d95"
+        },
+        {
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03c460045e76ba4f0c28d250ec7e90a6d95",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c4454aabacccc90b71f62b286a424b26515"
+        },
+        {
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c4454aabacccc90b71f62b286a424b26515",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03cf0049b4800c2727779e71855165a1fd6"
+        },
+        {
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03cf0049b4800c2727779e71855165a1fd6",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c440a6f82d6a61c63d0516c60b25d3e6771"
+        },
+        {
+          "from": "https://wwwd.caf.fr/WafDetection.html?_event_transid=a3176ccfb7d7dc68065d7fce1c320c440a6f82d6a61c63d0516c60b25d3e6771",
+          "status": 303,
+          "to": "https://wwwd.caf.fr/WafDetection.html?_event_transid=257726c2e338e80863fc93eb85c5b03c2e19db1cc852444099f93ba74a578c84"
         }
       ],
-      "contentHash": null,
-      "previousHash": "d02c46faf02896ac047dfef388155568bc8b50eb43f841f538902b225626c925",
+      "contentHash": "d02c46faf02896ac047dfef388155568bc8b50eb43f841f538902b225626c925",
+      "previousHash": null,
       "hashChanged": false
     },
     {
@@ -1965,19 +1999,13 @@
       "url": "https://leap.gov.gh",
       "programPath": "/programs/ghana/gh-leap",
       "checkedAt": "2026-12-11",
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
-      "finalUrl": "https://leap.mogcsp.gov.gh/",
-      "redirects": [
-        {
-          "from": "https://leap.gov.gh",
-          "status": 301,
-          "to": "https://leap.mogcsp.gov.gh/"
-        }
-      ],
-      "contentHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
-      "previousHash": null,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
+      "finalUrl": null,
+      "redirects": [],
+      "contentHash": null,
+      "previousHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
       "hashChanged": false
     },
     {
@@ -1989,19 +2017,13 @@
       "url": "https://leap.gov.gh",
       "programPath": "/programs/ghana/gh-leap",
       "checkedAt": "2026-12-11",
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
-      "finalUrl": "https://leap.mogcsp.gov.gh/",
-      "redirects": [
-        {
-          "from": "https://leap.gov.gh",
-          "status": 301,
-          "to": "https://leap.mogcsp.gov.gh/"
-        }
-      ],
-      "contentHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
-      "previousHash": null,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
+      "finalUrl": null,
+      "redirects": [],
+      "contentHash": null,
+      "previousHash": "8fb0199b8a67b3ecce0e50f1da023befe019ba31499207b89ecd42ab347eec79",
       "hashChanged": false
     },
     {
@@ -2060,9 +2082,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "256987bc6c3fa28c296ae3218f8d6217c58d7c68dbc2e8d08f37d65c0f1dac23",
+      "contentHash": "c9a6c18286317468df0526c3ecf7394d428a638a58e10cb45a4e1bfb26af07ee",
       "previousHash": "256987bc6c3fa28c296ae3218f8d6217c58d7c68dbc2e8d08f37d65c0f1dac23",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:il-income-support:source",
@@ -2096,9 +2118,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "256987bc6c3fa28c296ae3218f8d6217c58d7c68dbc2e8d08f37d65c0f1dac23",
+      "contentHash": "c9a6c18286317468df0526c3ecf7394d428a638a58e10cb45a4e1bfb26af07ee",
       "previousHash": "256987bc6c3fa28c296ae3218f8d6217c58d7c68dbc2e8d08f37d65c0f1dac23",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:il-old-age-pension:source",
@@ -2121,33 +2143,33 @@
     {
       "id": "program:in-mgnrega:apply",
       "kind": "program-apply",
-      "title": "MGNREGA (Rural Employment Guarantee) — application page",
+      "title": "VB-G RAM G (formerly MGNREGA) — application page",
       "operator": "Ministry of Rural Development",
       "jurisdiction": "India",
       "url": "https://web.umang.gov.in/landing/scheme/detail/mahatma-gandhi-national-rural-employment-guarantee-act_mgnrega.html",
       "programPath": "/programs/india/in-mgnrega",
-      "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "checkedAt": "2026-12-26",
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "5f58058d7278fd3195f35f3d170dfd1afa377107401124fb77640f45f7c47135",
+      "contentHash": null,
       "previousHash": "5f58058d7278fd3195f35f3d170dfd1afa377107401124fb77640f45f7c47135",
       "hashChanged": false
     },
     {
       "id": "program:in-mgnrega:source",
       "kind": "program-source",
-      "title": "MGNREGA (Rural Employment Guarantee)",
+      "title": "VB-G RAM G (formerly MGNREGA)",
       "operator": "Ministry of Rural Development",
       "jurisdiction": "India",
-      "url": "https://dashboard.dord.gov.in/dashboardnew/mgnrega.aspx",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259712",
       "programPath": "/programs/india/in-mgnrega",
-      "checkedAt": "2026-12-11",
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "checkedAt": "2026-12-26",
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
       "contentHash": null,
@@ -2181,12 +2203,12 @@
       "url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
       "programPath": "/programs/india/in-nsap-ignoaps",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "0d3b86ea7c702a5a02ad736dc02b041bc5f5c096b455e346efece44f29ca1386",
+      "contentHash": null,
       "previousHash": "0d3b86ea7c702a5a02ad736dc02b041bc5f5c096b455e346efece44f29ca1386",
       "hashChanged": false
     },
@@ -2222,9 +2244,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8d04cfb9b1585269e36572bd51c0d72254535ee7c36f69dbcf88567c0bf5e5cf",
+      "contentHash": "473ad6062c0516cbb4a4a65517a05b0fba077918ec78f1e406d8e79b80adf4c1",
       "previousHash": "8d04cfb9b1585269e36572bd51c0d72254535ee7c36f69dbcf88567c0bf5e5cf",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:in-pm-kisan:apply",
@@ -2234,9 +2256,9 @@
       "jurisdiction": "India",
       "url": "https://pmkisan.gov.in",
       "programPath": "/programs/india/in-pm-kisan",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "unreachable",
-      "reason": "tls",
+      "reason": "timeout",
       "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
@@ -2252,9 +2274,9 @@
       "jurisdiction": "India",
       "url": "https://pmkisan.gov.in",
       "programPath": "/programs/india/in-pm-kisan",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "unreachable",
-      "reason": "tls",
+      "reason": "timeout",
       "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
@@ -2271,12 +2293,12 @@
       "url": "https://www.dic.go.jp",
       "programPath": "/programs/japan/jp-dormant-deposits",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "1ec55c9e3c2c2e7d4068d3b3274773a376ba822f05955a5323806d7c1f78b6f4",
+      "contentHash": null,
       "previousHash": "1ec55c9e3c2c2e7d4068d3b3274773a376ba822f05955a5323806d7c1f78b6f4",
       "hashChanged": false
     },
@@ -2289,12 +2311,12 @@
       "url": "https://www.dic.go.jp/english/",
       "programPath": "/programs/japan/jp-dormant-deposits",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "6ca8c09f3476a5ae0a33904c2518c761a900b8325643bdf0ef94bc6953e44328",
+      "contentHash": null,
       "previousHash": "6ca8c09f3476a5ae0a33904c2518c761a900b8325643bdf0ef94bc6953e44328",
       "hashChanged": false
     },
@@ -2385,7 +2407,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
-      "previousHash": null,
+      "previousHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
       "hashChanged": false
     },
     {
@@ -2403,7 +2425,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
-      "previousHash": null,
+      "previousHash": "703688974b3f789ad6ec023575785d3dd62cface50bb84817a54ad5e0833aed5",
       "hashChanged": false
     },
     {
@@ -2449,9 +2471,9 @@
           "to": "https://maroc.ma/ar"
         }
       ],
-      "contentHash": "299439f6a7348c22c065b1fbb96179dd1276eeb83d7edc2d1fda69caec781664",
+      "contentHash": "9a2d1a4393e4d954e921da0f909d493e0c7422a2ac4fbb6822e5b28e0e3ae135",
       "previousHash": "299439f6a7348c22c065b1fbb96179dd1276eeb83d7edc2d1fda69caec781664",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:my-egumis:apply",
@@ -2467,9 +2489,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "c9be759336e2c0b836d3eba1e49d09dcfc64905ca5695759e9bb3dcf0a717170",
+      "contentHash": "bd6b1d1863231b2657c3a4719494f60c15eb501f1895076fd7e87bd3e24f39a5",
       "previousHash": "c9be759336e2c0b836d3eba1e49d09dcfc64905ca5695759e9bb3dcf0a717170",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:my-egumis:source",
@@ -2485,9 +2507,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "c9be759336e2c0b836d3eba1e49d09dcfc64905ca5695759e9bb3dcf0a717170",
+      "contentHash": "bd6b1d1863231b2657c3a4719494f60c15eb501f1895076fd7e87bd3e24f39a5",
       "previousHash": "c9be759336e2c0b836d3eba1e49d09dcfc64905ca5695759e9bb3dcf0a717170",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "program:ng-ndic:apply",
@@ -2522,7 +2544,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "1575571c706fd5142cd05651f4e8c5e4ce1aa000880ebb9da799ee0ac1efd051",
-      "previousHash": null,
+      "previousHash": "1575571c706fd5142cd05651f4e8c5e4ce1aa000880ebb9da799ee0ac1efd051",
       "hashChanged": false
     },
     {
@@ -2534,13 +2556,13 @@
       "url": "https://www.dswd.gov.ph",
       "programPath": "/programs/philippines/ph-4ps",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "c62728f0274e04022e76988667efade84f93b0df99758eb437f8c3e021007bbf",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "c62728f0274e04022e76988667efade84f93b0df99758eb437f8c3e021007bbf",
       "hashChanged": false
     },
     {
@@ -2552,12 +2574,12 @@
       "url": "https://pantawid.dswd.gov.ph",
       "programPath": "/programs/philippines/ph-4ps",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "c0911d7cfdd9c8bcec0f011ba4de12e6ec23eeff393db916ed7bd0bf95d98989",
+      "contentHash": null,
       "previousHash": "c0911d7cfdd9c8bcec0f011ba4de12e6ec23eeff393db916ed7bd0bf95d98989",
       "hashChanged": false
     },
@@ -2570,13 +2592,13 @@
       "url": "https://www.treasury.gov.ph",
       "programPath": "/programs/philippines/ph-unclaimed-treasury",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
+      "status": "bot-blocked",
+      "reason": "challenge-page",
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
       "hashChanged": false
     },
     {
@@ -2588,13 +2610,13 @@
       "url": "https://www.treasury.gov.ph",
       "programPath": "/programs/philippines/ph-unclaimed-treasury",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
+      "status": "bot-blocked",
+      "reason": "challenge-page",
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
       "hashChanged": false
     },
     {
@@ -2720,12 +2742,12 @@
       "url": "https://www.govbenefits.gov.sg",
       "programPath": "/programs/singapore/sg-assurance-package",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "823839a057f4921aa908380719621053abbcd7d83c3487ef7bdb0d609784c6d0",
+      "contentHash": null,
       "previousHash": "823839a057f4921aa908380719621053abbcd7d83c3487ef7bdb0d609784c6d0",
       "hashChanged": false
     },
@@ -2738,18 +2760,12 @@
       "url": "https://www.govbenefits.gov.sg/government-benefits-schemes/assurance-package",
       "programPath": "/programs/singapore/sg-assurance-package",
       "checkedAt": "2026-12-11",
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
-      "finalUrl": "https://www.govbenefits.gov.sg/government-benefits-schemes/assurance-package/",
-      "redirects": [
-        {
-          "from": "https://www.govbenefits.gov.sg/government-benefits-schemes/assurance-package",
-          "status": 301,
-          "to": "https://www.govbenefits.gov.sg/government-benefits-schemes/assurance-package/"
-        }
-      ],
-      "contentHash": "d5bfa04998558dd2e429d70ae4aa343e9885a006816219d3d940ee3cad5c1477",
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "redirects": [],
+      "contentHash": null,
       "previousHash": "d5bfa04998558dd2e429d70ae4aa343e9885a006816219d3d940ee3cad5c1477",
       "hashChanged": false
     },
@@ -2762,12 +2778,12 @@
       "url": "https://vouchers.cdc.gov.sg",
       "programPath": "/programs/singapore/sg-cdc-vouchers",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "e37a498d49a757820fa604619ea8794be55fb7c0561f5792f9990ad1313ff5cd",
+      "contentHash": null,
       "previousHash": "e37a498d49a757820fa604619ea8794be55fb7c0561f5792f9990ad1313ff5cd",
       "hashChanged": false
     },
@@ -2780,12 +2796,12 @@
       "url": "https://vouchers.cdc.gov.sg",
       "programPath": "/programs/singapore/sg-cdc-vouchers",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "e37a498d49a757820fa604619ea8794be55fb7c0561f5792f9990ad1313ff5cd",
+      "contentHash": null,
       "previousHash": "e37a498d49a757820fa604619ea8794be55fb7c0561f5792f9990ad1313ff5cd",
       "hashChanged": false
     },
@@ -2798,12 +2814,12 @@
       "url": "https://www.govbenefits.gov.sg",
       "programPath": "/programs/singapore/sg-gst-voucher",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "823839a057f4921aa908380719621053abbcd7d83c3487ef7bdb0d609784c6d0",
+      "contentHash": null,
       "previousHash": "823839a057f4921aa908380719621053abbcd7d83c3487ef7bdb0d609784c6d0",
       "hashChanged": false
     },
@@ -2816,18 +2832,12 @@
       "url": "https://www.govbenefits.gov.sg/government-benefits-schemes/gst-voucher",
       "programPath": "/programs/singapore/sg-gst-voucher",
       "checkedAt": "2026-12-11",
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
-      "finalUrl": "https://www.govbenefits.gov.sg/government-benefits-schemes/gst-voucher/",
-      "redirects": [
-        {
-          "from": "https://www.govbenefits.gov.sg/government-benefits-schemes/gst-voucher",
-          "status": 301,
-          "to": "https://www.govbenefits.gov.sg/government-benefits-schemes/gst-voucher/"
-        }
-      ],
-      "contentHash": "2397f25ce4b903d5f1e76bbe46596519e9c8d48303d06bcb0a8dcd5222cf32a7",
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "redirects": [],
+      "contentHash": null,
       "previousHash": "2397f25ce4b903d5f1e76bbe46596519e9c8d48303d06bcb0a8dcd5222cf32a7",
       "hashChanged": false
     },
@@ -2881,9 +2891,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "295c6001f5e904bfdc88bbba922a4c2f251a8443ebdd0bea975c541992427a35",
-      "previousHash": null,
-      "hashChanged": false
+      "contentHash": "b05666a1e49f398a716859e7e62551cfdc35ad54174b44ec81c3bedef4bfce13",
+      "previousHash": "295c6001f5e904bfdc88bbba922a4c2f251a8443ebdd0bea975c541992427a35",
+      "hashChanged": true
     },
     {
       "id": "program:tr-65-age-pension:source",
@@ -2894,13 +2904,13 @@
       "url": "https://www.aile.gov.tr",
       "programPath": "/programs/t-rkiye/tr-65-age-pension",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
       "hashChanged": false
     },
     {
@@ -2917,9 +2927,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "295c6001f5e904bfdc88bbba922a4c2f251a8443ebdd0bea975c541992427a35",
-      "previousHash": null,
-      "hashChanged": false
+      "contentHash": "b05666a1e49f398a716859e7e62551cfdc35ad54174b44ec81c3bedef4bfce13",
+      "previousHash": "295c6001f5e904bfdc88bbba922a4c2f251a8443ebdd0bea975c541992427a35",
+      "hashChanged": true
     },
     {
       "id": "program:tr-disability-allowance:source",
@@ -2930,13 +2940,13 @@
       "url": "https://www.aile.gov.tr",
       "programPath": "/programs/t-rkiye/tr-disability-allowance",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "64989518398c753c92aa4f68ee27f57459ce8ba1a2d2ca317798f29ac42e237b",
       "hashChanged": false
     },
     {
@@ -2983,7 +2993,7 @@
       "jurisdiction": "United Kingdom",
       "url": "https://www.gov.uk/pension-credit/how-to-claim",
       "programPath": "/programs/united-kingdom/uk-pension-credit",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "ok",
       "reason": null,
       "httpStatus": 200,
@@ -3001,7 +3011,7 @@
       "jurisdiction": "United Kingdom",
       "url": "https://www.gov.uk/pension-credit",
       "programPath": "/programs/united-kingdom/uk-pension-credit",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "ok",
       "reason": null,
       "httpStatus": 200,
@@ -3020,13 +3030,13 @@
       "url": "https://www.healthcare.gov/",
       "programPath": "/programs/united-states/us-aca-ptc",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
       "hashChanged": false
     },
     {
@@ -3038,13 +3048,13 @@
       "url": "https://www.healthcare.gov/lower-costs/",
       "programPath": "/programs/united-states/us-aca-ptc",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
       "hashChanged": false
     },
     {
@@ -3056,13 +3066,13 @@
       "url": "https://www.insurekidsnow.gov/coverage",
       "programPath": "/programs/united-states/us-chip",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "fd369242563509b5c93c622bbab7ff01b667bfacfccc8d183a8dd40dd2668ecc",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "fd369242563509b5c93c622bbab7ff01b667bfacfccc8d183a8dd40dd2668ecc",
       "hashChanged": false
     },
     {
@@ -3074,13 +3084,13 @@
       "url": "https://www.insurekidsnow.gov/",
       "programPath": "/programs/united-states/us-chip",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8c41427b8af231674e40b16612863250db36b63c6ea454ba68ceee473557f30a",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "8c41427b8af231674e40b16612863250db36b63c6ea454ba68ceee473557f30a",
       "hashChanged": false
     },
     {
@@ -3091,7 +3101,7 @@
       "jurisdiction": "United States",
       "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
       "programPath": "/programs/united-states/us-eitc",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "ok",
       "reason": null,
       "httpStatus": 200,
@@ -3109,7 +3119,7 @@
       "jurisdiction": "United States",
       "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
       "programPath": "/programs/united-states/us-eitc",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-26",
       "status": "ok",
       "reason": null,
       "httpStatus": 200,
@@ -3128,13 +3138,13 @@
       "url": "https://www.disasterassistance.gov/",
       "programPath": "/programs/united-states/us-fema-ia",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "b0d7b601d4cb67ab8b2095e98a140021e75731124627da9b3674b6c28a6f597b",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "b0d7b601d4cb67ab8b2095e98a140021e75731124627da9b3674b6c28a6f597b",
       "hashChanged": false
     },
     {
@@ -3146,13 +3156,13 @@
       "url": "https://www.fema.gov/assistance/individual",
       "programPath": "/programs/united-states/us-fema-ia",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "2b1d57fc4e64428bcd6f22dd685c7cd8cf8b456350e8f903c8d75974b43d9489",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "2b1d57fc4e64428bcd6f22dd685c7cd8cf8b456350e8f903c8d75974b43d9489",
       "hashChanged": false
     },
     {
@@ -3175,8 +3185,8 @@
           "to": "https://www.ftc.gov/enforcement/refunds"
         }
       ],
-      "contentHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
-      "previousHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
+      "contentHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
+      "previousHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
       "hashChanged": true
     },
     {
@@ -3199,8 +3209,8 @@
           "to": "https://www.ftc.gov/enforcement/refunds"
         }
       ],
-      "contentHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
-      "previousHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
+      "contentHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
+      "previousHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
       "hashChanged": true
     },
     {
@@ -3212,13 +3222,13 @@
       "url": "https://www.hud.gov/contactus/public-housing-contacts",
       "programPath": "/programs/united-states/us-hud-voucher",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "146f8db175656bd8d293cbc7ee59f23713b2067b697822a883344b52f06b6292",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "146f8db175656bd8d293cbc7ee59f23713b2067b697822a883344b52f06b6292",
       "hashChanged": false
     },
     {
@@ -3230,13 +3240,13 @@
       "url": "https://www.hud.gov/helping-americans/housing-choice-vouchers",
       "programPath": "/programs/united-states/us-hud-voucher",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "9a91f6331bf8ddc801fae722a4931c6abc73e5d15e64b54fdddddbd2c03e3ad3",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "9a91f6331bf8ddc801fae722a4931c6abc73e5d15e64b54fdddddbd2c03e3ad3",
       "hashChanged": false
     },
     {
@@ -3248,12 +3258,12 @@
       "url": "https://acf.gov/ocs/data/map/liheap-map-state-and-territory-contact-listing",
       "programPath": "/programs/united-states/us-liheap",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "ba0df2b2f20afd8ef1626d5490ed7df983592f42cde80f5744986fe17f449e54",
+      "contentHash": null,
       "previousHash": "ba0df2b2f20afd8ef1626d5490ed7df983592f42cde80f5744986fe17f449e54",
       "hashChanged": false
     },
@@ -3266,18 +3276,12 @@
       "url": "https://www.acf.hhs.gov/ocs/programs/liheap",
       "programPath": "/programs/united-states/us-liheap",
       "checkedAt": "2026-12-11",
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
-      "finalUrl": "https://acf.gov/ocs/programs/liheap",
-      "redirects": [
-        {
-          "from": "https://www.acf.hhs.gov/ocs/programs/liheap",
-          "status": 301,
-          "to": "https://acf.gov/ocs/programs/liheap"
-        }
-      ],
-      "contentHash": "5bbc3f7e4ea4ef5d451446c2d144e438033d854a9e67261e8ddec0a312e149bb",
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "redirects": [],
+      "contentHash": null,
       "previousHash": "5bbc3f7e4ea4ef5d451446c2d144e438033d854a9e67261e8ddec0a312e149bb",
       "hashChanged": false
     },
@@ -3290,19 +3294,13 @@
       "url": "https://www.healthcare.gov/medicaid-chip",
       "programPath": "/programs/united-states/us-medicaid",
       "checkedAt": "2026-12-11",
-      "status": "redirect",
-      "reason": "redirect-1",
-      "httpStatus": 200,
-      "finalUrl": "https://www.healthcare.gov/medicaid-chip/",
-      "redirects": [
-        {
-          "from": "https://www.healthcare.gov/medicaid-chip",
-          "status": 301,
-          "to": "https://www.healthcare.gov/medicaid-chip/"
-        }
-      ],
-      "contentHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
-      "previousHash": null,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "redirects": [],
+      "contentHash": null,
+      "previousHash": "22ea536476b33d92a32171f564d3fc6accfcfb011dfdc7d350cbefa313b8722d",
       "hashChanged": false
     },
     {
@@ -3314,13 +3312,13 @@
       "url": "https://www.medicaid.gov/medicaid/eligibility-policy",
       "programPath": "/programs/united-states/us-medicaid",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "439894d00a3993e805428197e81c413f15d53402a366ef02e1765163b3e7df8f",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "439894d00a3993e805428197e81c413f15d53402a366ef02e1765163b3e7df8f",
       "hashChanged": false
     },
     {
@@ -3476,12 +3474,12 @@
       "url": "https://acf.gov/ofa/programs-services/TANF/state",
       "programPath": "/programs/united-states/us-tanf",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "d5a15f8170c6bb0fbad741f100918ebfb8731f4865a80ffaf9bd26be9487ef71",
+      "contentHash": null,
       "previousHash": "d5a15f8170c6bb0fbad741f100918ebfb8731f4865a80ffaf9bd26be9487ef71",
       "hashChanged": false
     },
@@ -3494,12 +3492,12 @@
       "url": "https://acf.gov/ofa/programs-services/tanf",
       "programPath": "/programs/united-states/us-tanf",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "adf23cf200f599b5947c45ea3fcfee6242b29a41344c9bfd088af4b6a85acddc",
+      "contentHash": null,
       "previousHash": "adf23cf200f599b5947c45ea3fcfee6242b29a41344c9bfd088af4b6a85acddc",
       "hashChanged": false
     },
@@ -3536,13 +3534,13 @@
       "url": "https://unclaimed.org/",
       "programPath": "/programs/united-states/us-unclaimed",
       "checkedAt": "2026-12-11",
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "bfc34a562a47d9d530b5767fa488665c4b8720e9b331975d8262ab8cbf7e1f18",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "bfc34a562a47d9d530b5767fa488665c4b8720e9b331975d8262ab8cbf7e1f18",
       "hashChanged": false
     },
     {
@@ -3663,7 +3661,7 @@
       "programPath": "/programs/south-africa/za-sassa-srd",
       "checkedAt": "2026-12-11",
       "status": "unreachable",
-      "reason": "tls",
+      "reason": "timeout",
       "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
@@ -3745,9 +3743,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "69637dadfb3348f22aba8190ee838506f1bf1e351f43fcd4e0296606031d59a9",
+      "contentHash": "407f1f3b0cbca0f12ec848f5e41dd1a39581e637f16191b8ef9dbbe591d68969",
       "previousHash": "69637dadfb3348f22aba8190ee838506f1bf1e351f43fcd4e0296606031d59a9",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:BE:be-cdc",
@@ -3758,13 +3756,13 @@
       "url": "https://finances.belgium.be/fr/pai/avoirs-dormants",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "be87165c607e1577666ebe796436154dbae93d28e71240e7b42d1988ac6baced",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "be87165c607e1577666ebe796436154dbae93d28e71240e7b42d1988ac6baced",
       "hashChanged": false
     },
     {
@@ -3794,17 +3792,11 @@
       "url": "https://valoresareceber.bcb.gov.br",
       "programPath": null,
       "checkedAt": null,
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
-      "finalUrl": "https://www.bcb.gov.br/meubc/valores-a-receber?modalAberto=cuidado-com-golpes-modal",
-      "redirects": [
-        {
-          "from": "https://valoresareceber.bcb.gov.br",
-          "status": 302,
-          "to": "https://www.bcb.gov.br/meubc/valores-a-receber?modalAberto=cuidado-com-golpes-modal"
-        }
-      ],
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "redirects": [],
       "contentHash": null,
       "previousHash": null,
       "hashChanged": false
@@ -3842,12 +3834,12 @@
       "url": "https://www.unclaimedproperties.bankofcanada.ca",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "8275171238150d0661a5d681259fb5a31e06bc2fa5f80f15fba062aef3028e60",
+      "contentHash": null,
       "previousHash": "8275171238150d0661a5d681259fb5a31e06bc2fa5f80f15fba062aef3028e60",
       "hashChanged": false
     },
@@ -3896,13 +3888,13 @@
       "url": "https://www.superfinanciera.gov.co",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "33997bd4b42f827814f57105e48578c8cd0775709d51fb3315afd0f83eb1230a",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "33997bd4b42f827814f57105e48578c8cd0775709d51fb3315afd0f83eb1230a",
       "hashChanged": false
     },
     {
@@ -3919,9 +3911,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "18b6160cb2d89bdd22e124b3fe07b2c526829c4d876a23a80831a0913fa1c4fe",
+      "contentHash": "46bb884539cb5ad44f451b2a2e7b6451f420b6b3afc3ba5b607cc752bc37ffaa",
       "previousHash": "18b6160cb2d89bdd22e124b3fe07b2c526829c4d876a23a80831a0913fa1c4fe",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:DE:de-heirs",
@@ -3932,12 +3924,12 @@
       "url": "https://www.justiz.de",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "dad5a712cb3494452f45d473c1b58563d5d1f5f3dd6a6e783e556969f1cff4a5",
+      "contentHash": null,
       "previousHash": "dad5a712cb3494452f45d473c1b58563d5d1f5f3dd6a6e783e556969f1cff4a5",
       "hashChanged": false
     },
@@ -3973,9 +3965,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "e24e3464de982702c477793d575bf73dd6e9c6323874cd9e17284ee2b1a7dc19",
+      "contentHash": "d3bcf0549520d578ead262f509f16555ba79e855f87ed64434c50f0f6d3f13c6",
       "previousHash": "e24e3464de982702c477793d575bf73dd6e9c6323874cd9e17284ee2b1a7dc19",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:ES:es-banks",
@@ -3997,9 +3989,9 @@
           "to": "https://clientebancario.bde.es/pcb/es/"
         }
       ],
-      "contentHash": "ab164638667b756f99139333f8aeaf811c7a73bbbf18f822e5a3783ceba327e1",
+      "contentHash": "fb686b10cbf825410d6d0072096dfa1318b6fdc5ba7f150790a7eed8978a489d",
       "previousHash": "ab164638667b756f99139333f8aeaf811c7a73bbbf18f822e5a3783ceba327e1",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:FR:fr-ciclade",
@@ -4010,13 +4002,13 @@
       "url": "https://ciclade.caissedesdepots.fr",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "3ff8e6ab3de0ee267b3d441457dad9a36b0df4bc6ac06d9acdb0f3a069c939d2",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "3ff8e6ab3de0ee267b3d441457dad9a36b0df4bc6ac06d9acdb0f3a069c939d2",
       "hashChanged": false
     },
     {
@@ -4063,9 +4055,9 @@
           "to": "https://www.hkma.gov.hk/eng"
         }
       ],
-      "contentHash": "b8b4f1333ccb205f045e90cfa9608510bd3122b417bf63482ea42066fb35e191",
+      "contentHash": "cf348e303154adb82f62e8358b8a62df249083ec48d8f63054132231b5604a92",
       "previousHash": "b8b4f1333ccb205f045e90cfa9608510bd3122b417bf63482ea42066fb35e191",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:HK:hk-mpf",
@@ -4076,13 +4068,13 @@
       "url": "https://www.mpfa.org.hk",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "9bdbfa7cd3bb0b77bfdf62b83293120661bc18207351e0c94697337dfe0293b3",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "9bdbfa7cd3bb0b77bfdf62b83293120661bc18207351e0c94697337dfe0293b3",
       "hashChanged": false
     },
     {
@@ -4099,9 +4091,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "85199bd7dc41dd6eb0f75613cee75de1e5829fcee911848b18b851c0b6222149",
-      "previousHash": null,
-      "hashChanged": false
+      "contentHash": "7bc67637d1e104ca1b31397a2fd5cda9716f58d65da15280fa13b17b1e0c4472",
+      "previousHash": "85199bd7dc41dd6eb0f75613cee75de1e5829fcee911848b18b851c0b6222149",
+      "hashChanged": true
     },
     {
       "id": "registry:IE:ie-dormant",
@@ -4200,9 +4192,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "3465e42d1154a9ae8ca77036e3669982c1b91ca9d372dc63e36b416474b8c53f",
+      "contentHash": "66f2ee5d655cdf69f912fa7f38cff6b0992b8830819dcbb58cf9bc735b18f421",
       "previousHash": "3465e42d1154a9ae8ca77036e3669982c1b91ca9d372dc63e36b416474b8c53f",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:IT:it-mef",
@@ -4218,9 +4210,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "1ab03a30be0bcf72f585cdd83f32496a3bf75bed2446a90945cfcc1633c45c69",
+      "contentHash": "9ae29c482ce9f1e25d345cc72d0dcb488658937fb46192e12a271496f2ec962c",
       "previousHash": "1ab03a30be0bcf72f585cdd83f32496a3bf75bed2446a90945cfcc1633c45c69",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:JO:jo-jodic",
@@ -4249,12 +4241,12 @@
       "url": "https://www.dic.go.jp",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "1ec55c9e3c2c2e7d4068d3b3274773a376ba822f05955a5323806d7c1f78b6f4",
+      "contentHash": null,
       "previousHash": "1ec55c9e3c2c2e7d4068d3b3274773a376ba822f05955a5323806d7c1f78b6f4",
       "hashChanged": false
     },
@@ -4267,12 +4259,12 @@
       "url": "https://www.dic.go.jp",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "1ec55c9e3c2c2e7d4068d3b3274773a376ba822f05955a5323806d7c1f78b6f4",
+      "contentHash": null,
       "previousHash": "1ec55c9e3c2c2e7d4068d3b3274773a376ba822f05955a5323806d7c1f78b6f4",
       "hashChanged": false
     },
@@ -4338,9 +4330,9 @@
           "to": "https://www.maqasa.com/en/"
         }
       ],
-      "contentHash": "193f6e3309632f3e5b885489a985377ac20154f33133a116217bbd1671b672fd",
+      "contentHash": "c3b86160741dba204e5136b128974fbbe47bdb4a52a8b86ec4077dde90d276a7",
       "previousHash": "193f6e3309632f3e5b885489a985377ac20154f33133a116217bbd1671b672fd",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:LB:lb-bdl",
@@ -4369,13 +4361,13 @@
       "url": "https://www.cdg.ma",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "timeout",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "c88e2119a1d198b8ca78d7b768abec79482dfa99c6e32ca20d21e101ecb08df8",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "c88e2119a1d198b8ca78d7b768abec79482dfa99c6e32ca20d21e101ecb08df8",
       "hashChanged": false
     },
     {
@@ -4387,13 +4379,13 @@
       "url": "https://www.condusef.gob.mx",
       "programPath": null,
       "checkedAt": null,
-      "status": "unreachable",
-      "reason": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "reason": null,
+      "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": null,
-      "previousHash": "5e0fbe1c8f481e2995c6608d8143e75f8c7b91f604dc635d0b59792624ca143a",
+      "contentHash": "5e0fbe1c8f481e2995c6608d8143e75f8c7b91f604dc635d0b59792624ca143a",
+      "previousHash": null,
       "hashChanged": false
     },
     {
@@ -4428,9 +4420,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "0ecdf746c0569328a65c9e4870095aa5c8d5805099fa3713405e748dd0a679fb",
+      "contentHash": "c60a83df3e812a4b41010d4e2395a6856b61d50b4667e5bd0139dcc687165784",
       "previousHash": "0ecdf746c0569328a65c9e4870095aa5c8d5805099fa3713405e748dd0a679fb",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:NG:ng-ndic",
@@ -4447,7 +4439,7 @@
       "finalUrl": null,
       "redirects": [],
       "contentHash": "1575571c706fd5142cd05651f4e8c5e4ce1aa000880ebb9da799ee0ac1efd051",
-      "previousHash": null,
+      "previousHash": "1575571c706fd5142cd05651f4e8c5e4ce1aa000880ebb9da799ee0ac1efd051",
       "hashChanged": false
     },
     {
@@ -4464,9 +4456,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "f38996437b063f89d1b42f676490962184d9e326ecfec110f93890ba1b4c15bc",
+      "contentHash": "b9aa73a07d2a3a099158c5981c854aec3f76272d03e1da8822306fde34ef4090",
       "previousHash": "f38996437b063f89d1b42f676490962184d9e326ecfec110f93890ba1b4c15bc",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:OM:om-cbo",
@@ -4477,12 +4469,12 @@
       "url": "https://cbo.gov.om",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "unreachable",
+      "reason": "tls",
+      "httpStatus": null,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "6f3e4e24d4955476415b458c5191be6d10bf57fecd666f964e3a37c65ef36e02",
+      "contentHash": null,
       "previousHash": "6f3e4e24d4955476415b458c5191be6d10bf57fecd666f964e3a37c65ef36e02",
       "hashChanged": false
     },
@@ -4495,13 +4487,13 @@
       "url": "https://www.treasury.gov.ph",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
+      "status": "bot-blocked",
+      "reason": "challenge-page",
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "657e5e06f60ebf7421476a40e060ae68066cccbda5295d35ea690f389778d91d",
       "hashChanged": false
     },
     {
@@ -4620,9 +4612,9 @@
           "to": "https://www.bct.gov.tn/bct/siteprod/index.jsp"
         }
       ],
-      "contentHash": "67265caa40b8a1b6bb33e26ab421890db4df4e58344e80c7c7cc4ab2152aa295",
+      "contentHash": "2fffce33b32d027cc4d0cb03cf05f6b892f5a896f49e97c27859afc7a32b801f",
       "previousHash": "67265caa40b8a1b6bb33e26ab421890db4df4e58344e80c7c7cc4ab2152aa295",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:TN:tn-cmf",
@@ -4757,9 +4749,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "2c9668d7fbf13ef084c0b218365235f4d50d1fccda874b217aaaccff0edcfe61",
+      "contentHash": "eedf25ca4f838eae9e900a090dcb878726dd88941a60fcb61733798042dcb70a",
       "previousHash": "2c9668d7fbf13ef084c0b218365235f4d50d1fccda874b217aaaccff0edcfe61",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:UK:uk-pensions",
@@ -4817,8 +4809,8 @@
           "to": "https://www.ftc.gov/enforcement/refunds"
         }
       ],
-      "contentHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
-      "previousHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
+      "contentHash": "f67c5183c1bcb451ad88fe9e6d82fea8ffdde3b644153473bceddcebad8c90d4",
+      "previousHash": "1e26bae91a9f4a1cf46d23f61680b95ac0d4a154c97ee2b284da10faa09c4b8a",
       "hashChanged": true
     },
     {
@@ -4848,13 +4840,13 @@
       "url": "https://www.hud.gov",
       "programPath": null,
       "checkedAt": null,
-      "status": "ok",
-      "reason": null,
-      "httpStatus": 200,
+      "status": "bot-blocked",
+      "reason": "http-403",
+      "httpStatus": 403,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "d608793dbf9de7e937f04b6314c2f9e716871c6bf7ca956732dacdebad1513b0",
-      "previousHash": null,
+      "contentHash": null,
+      "previousHash": "d608793dbf9de7e937f04b6314c2f9e716871c6bf7ca956732dacdebad1513b0",
       "hashChanged": false
     },
     {
@@ -4889,9 +4881,9 @@
       "httpStatus": 200,
       "finalUrl": null,
       "redirects": [],
-      "contentHash": "e0d1c13c9c90baf295cbbc07280492c541777fd011164f39f3a0037d26b4083b",
+      "contentHash": "847f4fba2aac393d4b7d7f8b8fcad7914fb03614d777661be20c1bc12d001970",
       "previousHash": "e0d1c13c9c90baf295cbbc07280492c541777fd011164f39f3a0037d26b4083b",
-      "hashChanged": false
+      "hashChanged": true
     },
     {
       "id": "registry:US:us-sec",

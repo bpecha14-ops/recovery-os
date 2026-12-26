@@ -9,6 +9,11 @@
 // a rule without an https official source, a check date, a status of
 // "verified", a verified fact statement and a next step is invalid.
 //
+// A record whose key facts could not be confirmed on the official page is
+// marked "needs-review" in the data layer. It is never published as a
+// rule: it is listed in `underReview` with the reason, so the export is
+// complete about what it withholds.
+//
 //   node scripts/export-rules.mjs             regenerate if different
 //   node scripts/export-rules.mjs --check     exit 1 when the committed files
 //                                             differ from the data layer
@@ -50,7 +55,8 @@ export const SCHEMA = {
     "Open rule pack of verified statutory benefits and compensation programs. " +
     "No source, no result: every rule carries an https official source, a check date, " +
     "status 'verified', a verified fact statement and a concrete next step. A record " +
-    "that cannot meet this schema is not published.",
+    "that cannot meet this schema is not published; a record whose facts could not be " +
+    "confirmed on the official page is listed in 'underReview' with the reason.",
   type: "object",
   additionalProperties: false,
   required: ["$schema", "name", "version", "license", "licenseUrl", "attribution", "counts", "dataHash", "rules"],
@@ -77,8 +83,30 @@ export const SCHEMA = {
       minItems: 1,
       items: { $ref: "#/$defs/rule" },
     },
+    underReview: {
+      description:
+        "Records withheld from 'rules' because a key fact could not be confirmed on the " +
+      "official page. Present only when there is at least one.",
+      type: "array",
+      minItems: 1,
+      items: { $ref: "#/$defs/underReviewEntry" },
+    },
   },
   $defs: {
+    underReviewEntry: {
+      type: "object",
+      additionalProperties: false,
+      required: ["id", "title", "jurisdiction", "reason", "sourceUrl", "path"],
+      properties: {
+        id: { type: "string", pattern: "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        title: { type: "string", minLength: 4 },
+        jurisdiction: { $ref: "#/$defs/jurisdiction" },
+        reason: { type: "string", minLength: 20 },
+        lastChecked: { type: "string", format: "date" },
+        sourceUrl: { type: "string", pattern: "^https://" },
+        path: { type: "string", pattern: "^/programs/[a-z0-9-]+/[a-z0-9-]+$" },
+      },
+    },
     jurisdiction: {
       type: "object",
       additionalProperties: false,
@@ -163,9 +191,28 @@ export async function buildRulePack() {
   }
   const today = new Date().toISOString().slice(0, 10);
   const seen = new Set();
-  const rules = PROGRAMS.map((p) => {
+  const underReview = [];
+  const rules = PROGRAMS.flatMap((p) => {
     const code = juris.byCountry.get(p.country);
     if (!code) fail(`${p.id}: no jurisdiction code`);
+    if (seen.has(p.id)) fail(`duplicate id ${p.id}`);
+    seen.add(p.id);
+    if (p.verification?.status === "needs-review") {
+      const reason = typeof p.verification.reason === "string" ? p.verification.reason.trim() : "";
+      if (!reason) fail(`${p.id}: needs-review without a reason`);
+      if (!/^https:\/\//.test(p.sourceUrl ?? "")) fail(`${p.id}: sourceUrl is not https`);
+      const path = `/programs/${p.country.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}/${p.id}`;
+      underReview.push({
+        id: p.id,
+        title: p.name,
+        jurisdiction: { code, name: p.country, region: p.region },
+        reason,
+        lastChecked: p.verification.lastChecked,
+        sourceUrl: p.sourceUrl,
+        path,
+      });
+      return [];
+    }
     if (p.verification?.status !== "verified") fail(`${p.id}: not verified — not exported`);
     if (!/^https:\/\//.test(p.sourceUrl ?? "")) fail(`${p.id}: sourceUrl is not https`);
     if (!/^https:\/\//.test(p.applyUrl ?? "")) fail(`${p.id}: applyUrl is not https`);
@@ -174,8 +221,6 @@ export async function buildRulePack() {
     if (checkedAt > today) fail(`${p.id}: check date is in the future (${checkedAt})`);
     const first = (p.steps ?? []).find((s) => typeof s === "string" && s.trim().length >= 10);
     if (!first) fail(`${p.id}: no next step`);
-    if (seen.has(p.id)) fail(`duplicate id ${p.id}`);
-    seen.add(p.id);
     return {
       id: p.id,
       jurisdiction: { code, name: p.country, region: p.region },
@@ -202,6 +247,7 @@ export async function buildRulePack() {
       path: `/programs/${p.country.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}/${p.id}`,
     };
   }).sort((a, b) => a.id.localeCompare(b.id));
+  underReview.sort((a, b) => a.id.localeCompare(b.id));
 
   const rulesJson = JSON.stringify(rules);
   return {
@@ -218,6 +264,7 @@ export async function buildRulePack() {
     },
     dataHash: `sha256:${createHash("sha256").update(rulesJson).digest("hex")}`,
     rules,
+    ...(underReview.length ? { underReview } : {}),
   };
 }
 
@@ -248,6 +295,7 @@ async function main() {
   ];
   for (const [file, state] of results) console.log(`${state.padEnd(8)} ${file.slice(ROOT.length + 1)}`);
   console.log(`rules ${pack.counts.rules} · jurisdictions ${pack.counts.jurisdictions} · regions ${pack.counts.regions} · ${pack.dataHash}`);
+  if (pack.underReview) console.log(`under review (not exported as rules): ${pack.underReview.map((r) => r.id).join(", ")}`);
   if (mode === "check" && results.some(([, state]) => state === "stale")) {
     console.error("export-rules: committed export differs from the data layer — run `node scripts/export-rules.mjs`");
     process.exitCode = 1;

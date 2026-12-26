@@ -30,6 +30,17 @@ export interface RulePackRule {
   path: string;
 }
 
+/** A record withheld from `rules` because a key fact could not be confirmed on the official page. */
+export interface RulePackUnderReviewEntry {
+  id: string;
+  title: string;
+  jurisdiction: { code: string; name: string; region: string };
+  reason: string;
+  lastChecked?: string;
+  sourceUrl: string;
+  path: string;
+}
+
 export interface RulePack {
   $schema: string;
   name: string;
@@ -37,9 +48,11 @@ export interface RulePack {
   license: string;
   licenseUrl: string;
   attribution: string;
+  /** `rules` counts verified records only; withheld ones are listed in `underReview`. */
   counts: { rules: number; jurisdictions: number; regions: number };
   dataHash: string;
   rules: RulePackRule[];
+  underReview?: RulePackUnderReviewEntry[];
 }
 
 /** The committed export, or null when it has not been generated yet. */

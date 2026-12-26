@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://civicclaim.tech/schemas/civicclaim-rules.v1.schema.json",
   "title": "CivicClaim Rules v1",
-  "description": "Open rule pack of verified statutory benefits and compensation programs. No source, no result: every rule carries an https official source, a check date, status 'verified', a verified fact statement and a concrete next step. A record that cannot meet this schema is not published.",
+  "description": "Open rule pack of verified statutory benefits and compensation programs. No source, no result: every rule carries an https official source, a check date, status 'verified', a verified fact statement and a concrete next step. A record that cannot meet this schema is not published; a record whose facts could not be confirmed on the official page is listed in 'underReview' with the reason.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -71,9 +71,58 @@
       "items": {
         "$ref": "#/$defs/rule"
       }
+    },
+    "underReview": {
+      "description": "Records withheld from 'rules' because a key fact could not be confirmed on the official page. Present only when there is at least one.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/underReviewEntry"
+      }
     }
   },
   "$defs": {
+    "underReviewEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "jurisdiction",
+        "reason",
+        "sourceUrl",
+        "path"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4
+        },
+        "jurisdiction": {
+          "$ref": "#/$defs/jurisdiction"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 20
+        },
+        "lastChecked": {
+          "type": "string",
+          "format": "date"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/programs/[a-z0-9-]+/[a-z0-9-]+$"
+        }
+      }
+    },
     "jurisdiction": {
       "type": "object",
       "additionalProperties": false,

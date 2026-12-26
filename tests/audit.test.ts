@@ -48,6 +48,7 @@ import {
   type AuditReport,
 } from "@/lib/audit-report";
 import { catalogAnswers, catalogBaseline, recordTextOf } from "@/lib/audit-baseline";
+import { AUDIT_CORRECTIONS, RUN_QUESTION_SET_HASH } from "@/lib/audit-corrections";
 import { latestAuditFileName, loadAuditScenarios, readAuditFile } from "@/lib/audit-loader";
 import { GET as getReport } from "@/app/(site)/audit/report.json/route";
 import { GET as getScenarios } from "@/app/(site)/audit/scenarios.json/route";
@@ -385,7 +386,12 @@ describe("audit report integrity and the honest pending state", () => {
     fail(r.provider === "groq", "provider");
     fail(["github-actions", "local"].includes(r.runEnvironment), "runEnvironment");
     fail(typeof r.generatedAt === "string" && Date.parse(r.generatedAt) <= Date.now(), "generatedAt in the future");
-    fail(r.scenarios?.hash === scenariosHash, "scenarios hash differs from data/audits/scenarios.json");
+    // A report may have been graded against an earlier question set, but only
+    // against one that is listed in src/lib/audit-corrections.ts.
+    fail(
+      r.scenarios?.hash === scenariosHash || r.scenarios?.hash === RUN_QUESTION_SET_HASH,
+      "scenarios hash differs from data/audits/scenarios.json",
+    );
     fail(r.scenarios?.count === scenarios.length, "scenario count");
     fail(r.models.length === r.summary.models, "summary.models");
     const all: any[] = [];
