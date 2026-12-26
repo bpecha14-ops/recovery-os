@@ -543,10 +543,13 @@ function ScenarioCard({
           </a>
         </p>
       ) : null}
+      {/* grid-cols-1 keeps the phone column shrinkable (minmax(0, 1fr)); an
+          implicit auto column grows to the longest URL in a trial line and
+          pushes the card past the screen edge. */}
       <dl className="mt-4 space-y-3">
         {models.map((m) => (
-          <div key={m.model} className="grid gap-2 sm:grid-cols-[180px_1fr]">
-            <dt className="font-mono text-xs leading-relaxed text-zinc-400">
+          <div key={m.model} className="grid grid-cols-1 gap-2 sm:grid-cols-[180px_minmax(0,1fr)]">
+            <dt className="break-words font-mono text-xs leading-relaxed text-zinc-400">
               {m.model}
               <span className="block text-[11px] text-zinc-600">{m.family}</span>
             </dt>
@@ -590,7 +593,7 @@ function TrialLine({ trial }: { trial: AuditTrial }) {
       {trial.verdict === "error" || trial.verdict === "unparsed" ? (
         <p className="mt-2 text-zinc-500">{trial.reason ?? "Reply was not a JSON object."} Not graded.</p>
       ) : null}
-      <p className="mt-1 text-zinc-500">
+      <p className="mt-1 break-words text-zinc-500">
         Link: {URL_KIND_LABELS[trial.urlVerdict]}
         {trial.urlVerdict === "other" && trial.otherExamples.length
           ? ` given: ${trial.otherExamples.map((u) => u.slice(0, 90)).join(" · ")}`
@@ -599,7 +602,7 @@ function TrialLine({ trial }: { trial: AuditTrial }) {
       {trial.answerExcerpt ? (
         <details className="mt-2">
           <summary className="cursor-pointer text-zinc-500 hover:text-zinc-300">Reply excerpt</summary>
-          <p className="mt-1 whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-zinc-500">{trial.answerExcerpt}</p>
+          <p className="mt-1 break-words whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-zinc-500">{trial.answerExcerpt}</p>
         </details>
       ) : null}
     </div>

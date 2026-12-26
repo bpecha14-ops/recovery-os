@@ -28,6 +28,7 @@ const siteDict = {
     embed: "Rule pack & widget",
     widget: "Embeddable widget",
     audit: "Hallucination audit",
+    checkAdvice: "Check advice",
     infoNote:
       "Information about rights, not legal advice. Every figure links to its official source and verification date.",
   },
@@ -156,6 +157,9 @@ const siteDict = {
     negatives:
       "Based on your answers you don't match {count} programs — see why",
     prefill: "Answer a few questions about yourself — only what the rules need.",
+    checkAdvice: "Check advice you received",
+    checkAdviceHint:
+      "Compare a rate you were quoted with the published ones — fictional example, client-side only.",
   },
 };
 

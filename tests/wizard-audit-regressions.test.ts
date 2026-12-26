@@ -47,6 +47,13 @@ import {
 } from "@/lib/audit-corrections";
 import { loadAuditScenarios } from "@/lib/audit-loader";
 import { loadRulePack } from "@/lib/rule-pack";
+import {
+  BALANCE_EXAMPLES,
+  changedIndexes,
+  checkAdviceLines,
+  comparePensionCredit,
+  unclaimedConclusion,
+} from "@/lib/check-advice";
 
 const root = process.cwd();
 const wizardSource = readFileSync(
@@ -334,5 +341,92 @@ describe("/audit and /health state what the numbers mean", () => {
     expect(healthPage).toContain("needs-review");
     expect(healthPage).toMatch(/verifiedCount = PROGRAMS\.length - recordsNeedingReview\.length/);
     expect(healthPage).toContain('href="/audit#corrections"');
+  });
+});
+
+describe("/check-advice: two independent cards, arithmetic only", () => {
+  const component = readFileSync(join(root, "src/components/recovery/check-advice.tsx"), "utf8");
+  const layout = readFileSync(join(root, "src/app/check-advice/layout.tsx"), "utf8");
+
+  it("the fictional example: £230 is above the 2025/26 rate and below the current one", () => {
+    const pc = comparePensionCredit(230, "2025-26");
+    expect(pc.rows.map((r) => [r.label, r.relation])).toEqual([
+      ["2025/26", "above"],
+      ["2026/27", "below"],
+      ["2027/28", "below"],
+    ]);
+    expect(pc.rows[0].conclusion).toBe("£230.00 is £2.90 above £227.10");
+    expect(pc.rows[1].conclusion).toBe("£230.00 is £8.00 below £238.00");
+    expect(pc.rows[2].conclusion).toBe("£230.00 is £17.30 below £247.30");
+    expect(pc.rows[2].status).toBe("proposed, not in force");
+    expect(pc.advice.verdict).toBe("rules-out");
+    expect(pc.advice.text).toContain("The 2025/26 rate alone would rule you out");
+    expect(pc.currentText).toContain("up to £8.00 a week");
+    expect(pc.currentText).toContain("not an award");
+    expect(pc.whyOneRateIsNotEnough).toHaveLength(4);
+    expect(pc.whyOneRateIsNotEnough[1]).toContain("£238.00 + £86.05 = £324.05 a week");
+    expect(pc.whyOneRateIsNotEnough[3]).toMatch(/Only the Pension Service decides/);
+  });
+
+  it("changing the income shows exactly which comparison crossed a rate", () => {
+    const before = comparePensionCredit(230, "2025-26");
+    const after = comparePensionCredit(240, "2025-26");
+    const changed = changedIndexes(
+      before.rows.map((r) => r.conclusion),
+      after.rows.map((r) => r.conclusion),
+    );
+    // every comparison's wording moves with the income; only the 2026/27 one crosses a rate
+    expect(changed).toEqual([0, 1, 2]);
+    expect(after.rows.filter((r, i) => r.relation !== before.rows[i].relation).map((r) => r.id)).toEqual(["2026-27"]);
+    expect(after.advice.verdict).toBe("rules-out");
+    expect(comparePensionCredit(227.1, "2025-26").rows[0].relation).toBe("equal");
+    expect(comparePensionCredit(Number.NaN, "2025-26").income).toBe(0);
+  });
+
+  it("Bank of Canada: C$999 is held 30 years, C$1,000 100 years, unknown both", () => {
+    expect(unclaimedConclusion("below")).toMatchObject({ amount: 999, years: [30], headline: "Held for 30 years" });
+    expect(unclaimedConclusion("at-or-above")).toMatchObject({ amount: 1000, years: [100], headline: "Held for 100 years" });
+    expect(unclaimedConclusion("at-or-above").lines[1]).toContain("C$999) would be held for 30 years");
+    const unknown = unclaimedConclusion("unknown");
+    expect(unknown.amount).toBeNull();
+    expect(unknown.years).toEqual([30, 100]);
+    expect(unknown.lines[0]).toContain("both rules apply");
+    expect(BALANCE_EXAMPLES).toEqual({ below: 999, "at-or-above": 1000 });
+  });
+
+  it("the print summary names both cards as a fictional, client-side example", () => {
+    const lines = checkAdviceLines(comparePensionCredit(230, "2025-26"), unclaimedConclusion("below"), "Canada, Bank of Canada Unclaimed Balances");
+    expect(lines[0]).toMatch(/fictional example, client-side only/);
+    expect(lines.join("\n")).toContain("Card 1 — England, Pension Credit");
+    expect(lines.join("\n")).toContain("Card 2 — Canada, Bank of Canada Unclaimed Balances");
+    expect(lines.join("\n")).toContain("The two cards are independent");
+  });
+
+  it("the page is client-side only: no request, no beacon, no account field", () => {
+    expect(component).toContain("Fictional example / client-side only");
+    expect(component).toContain("window.print()");
+    expect(component).toContain("The cards are independent");
+    expect(component).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|track\(|logEvent\(|localStorage|sessionStorage|document\.cookie/);
+    // the only inputs are the weekly income and the amount examples: nothing can type an account number
+    const inputs = [...component.matchAll(/<input\b[^>]*>/g)].map((m) => m[0]);
+    // the amount examples are generated from one literal radio input, so two input tags exist in the source
+    expect(inputs.length).toBe(2);
+    for (const tag of inputs) expect(tag).toMatch(/type="(number|radio)"/);
+    expect(component).toContain("Never enter an account number");
+    expect(layout).not.toMatch(/PageViewTracker|AiGuide|LazyAiAssistant|AmbientBackground|InteractionFX/);
+    expect(layout).toContain("<SiteHeader />");
+    expect(layout).toContain("<SiteFooter />");
+  });
+
+  it("is linked from the wizard results, the footer and the sitemap, in both languages", () => {
+    expect(wizardSource).toContain('href="/check-advice"');
+    expect(wizardSource).toContain("site.wizardExtras.checkAdvice");
+    const footer = readFileSync(join(root, "src/components/civic/site-footer.tsx"), "utf8");
+    expect(footer).toContain('href="/check-advice"');
+    expect(readFileSync(join(root, "src/app/sitemap.ts"), "utf8")).toContain('"/check-advice"');
+    for (const key of ["site.wizardExtras.checkAdvice", "site.wizardExtras.checkAdviceHint", "site.footer.checkAdvice"]) {
+      expect(lookup(en, key), key).toBeTypeOf("string");
+      expect(lookup(dictionaries.ru!, key), key).toBeTypeOf("string");
+    }
   });
 });

@@ -84,6 +84,13 @@ export function SiteFooter() {
               <Link href="/audit" className="text-zinc-400 transition-colors hover:text-cf-cyan">
                 {t("site.footer.audit")}
               </Link>
+              <Link
+                href="/check-advice"
+                className="text-zinc-400 transition-colors hover:text-cf-cyan"
+                data-testid="footer-check-advice"
+              >
+                {t("site.footer.checkAdvice")}
+              </Link>
             </div>
             <div className="flex flex-col gap-3">
               <Link href="/contribute" className="text-zinc-400 transition-colors hover:text-cf-cyan">

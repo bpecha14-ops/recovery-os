@@ -94,17 +94,28 @@ const PIB_VBG_RELEASE: ReferenceSource = {
   readOn: REFERENCE_READ_ON,
 };
 
+const PC_WHAT_YOULL_GET: ReferenceSource = {
+  title: "GOV.UK — Pension Credit: What you'll get",
+  url: "https://www.gov.uk/pension-credit/what-youll-get",
+  readOn: REFERENCE_READ_ON,
+};
+
 /** Pension Credit standard minimum guarantee, pounds per week. */
 export const PENSION_CREDIT = {
   programId: "uk-pension-credit",
   applyUrl: "https://www.gov.uk/pension-credit/how-to-claim",
   overviewUrl: "https://www.gov.uk/pension-credit",
+  whatYoullGetUrl: PC_WHAT_YOULL_GET.url,
+  eligibilityUrl: "https://www.gov.uk/pension-credit/eligibility",
   periods: [
     { id: "2025-26", label: "2025/26", kind: "historical", single: 227.1, couple: 346.6 },
     { id: "2026-27", label: "2026/27", kind: "current", single: 238, couple: 363.25 },
     { id: "2027-28", label: "2027/28", kind: "proposed", single: 247.3, couple: 377.4 },
   ] as PeriodRate[],
-  sources: { "2025-26": PC_2026_27, "2026-27": PC_2026_27, "2027-28": PC_2027_28 } as Record<string, ReferenceSource>,
+  sources: { "2025-26": PC_2026_27, "2026-27": PC_WHAT_YOULL_GET, "2027-28": PC_2027_28 } as Record<string, ReferenceSource>,
+  /** Weekly amounts GOV.UK lists on top of the standard amount for certain responsibilities and costs (read on whatYoullGetUrl). */
+  extras: { severeDisability: 86.05, caringForAnotherAdult: 48.15, perChild: 69.98 },
+  extrasSource: PC_WHAT_YOULL_GET,
 };
 
 /** Bank of Canada unclaimed balances: how long the Bank holds a balance after a financial institution transfers it. */

@@ -717,6 +717,25 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
                       </Button>
                     </div>
 
+                    {/* /check-advice — a quoted rate against the published ones */}
+                    <Link
+                      href="/check-advice"
+                      data-testid="wizard-check-advice"
+                      className="mt-4 flex flex-col gap-1 rounded-xl border border-cf-line bg-cf-deep/40 p-4 transition-colors hover:border-cf-cyan/40 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                    >
+                      <span>
+                        <span className="text-sm font-medium text-zinc-100">
+                          {t("site.wizardExtras.checkAdvice")}
+                        </span>
+                        <span className="block text-xs leading-relaxed text-zinc-400">
+                          {t("site.wizardExtras.checkAdviceHint")}
+                        </span>
+                      </span>
+                      <span aria-hidden="true" className="shrink-0 text-cf-cyan">
+                        →
+                      </span>
+                    </Link>
+
                     {/* Persistent boundary note — information, not advice */}
                     <p className="mt-6 rounded-lg border border-amber-400/20 bg-amber-400/[0.05] p-3 text-xs leading-relaxed text-amber-200/80">
                       {t("site.wizardExtras.legalNote")}{" "}
