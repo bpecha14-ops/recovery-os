@@ -9,19 +9,29 @@ import {
   daysSince,
 } from "@/lib/source-health";
 import { loadSourceHealth } from "@/lib/source-health-loader";
+import { PROGRAMS } from "@/lib/programs-data";
+import { programHref } from "@/lib/rights-packages";
 import { SourceHealthTable, type HealthRow } from "@/components/civic/source-health-table";
 
 /**
- * /health — status of every official link the catalog ships, read from the
- * latest automated snapshot (data/source-health.json). All counts come from
- * the snapshot; when no run has been recorded the page says so instead of
- * showing numbers.
+ * /health — two separate checks, reported separately.
+ *
+ * 1. Link reachability: the status of every official link the catalog
+ *    ships, read from the latest automated snapshot
+ *    (data/source-health.json). All counts come from the snapshot; when no
+ *    run has been recorded the page says so instead of showing numbers.
+ * 2. Rule verification: whether a person read each record's amounts,
+ *    deadlines and rules on the official page. Counted from the data
+ *    layer on every render, never typed into this file.
+ *
+ * A link that answers proves nothing about the facts on it, so a green
+ * reachability count is never presented as verification.
  */
 
 export const metadata: Metadata = {
   title: "Source health",
   description:
-    "Automated status of every official link the CivicClaim catalog ships: which answered, which moved, which a WAF blocked and which need manual re-verification.",
+    "Two separate checks: whether every official link the CivicClaim catalog ships answered the automated request, and which program records a person has verified against the official page.",
   alternates: { canonical: "/health" },
 };
 
@@ -66,6 +76,15 @@ export default function SourceHealthPage() {
   const programCount = (kindCounts["program-source"] ?? 0) + (kindCounts["program-apply"] ?? 0);
   const catalogCount = kindCounts["catalog-source"] ?? 0;
 
+  // Rule verification, counted from the data layer on every render.
+  const recordsNeedingReview = PROGRAMS.filter((p) => p.verification.status === "needs-review");
+  const verifiedCount = PROGRAMS.length - recordsNeedingReview.length;
+  const countryCount = new Set(PROGRAMS.map((p) => p.country)).size;
+  const checkDates = PROGRAMS.map((p) => p.verification.lastChecked).sort();
+  const latestCheckDate = checkDates[checkDates.length - 1];
+  const oldestCheckDate = checkDates[0];
+  const latestCheckCount = checkDates.filter((d) => d === latestCheckDate).length;
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
       <p className="font-mono text-xs tracking-widest text-cf-gold">Infrastructure</p>
@@ -73,17 +92,20 @@ export default function SourceHealthPage() {
         Source health
       </h1>
       <p className="mt-4 max-w-3xl leading-relaxed text-zinc-400">
-        Every official link the catalog ships, requested by one automated client
-        and reported as found. The rule the catalog is built on is{" "}
-        <span className="text-zinc-200">no source, no result</span>: a record
-        whose official page is gone is pulled until a person re-verifies it.
-        This page shows where that stands.
+        Two different checks are reported here, and they are not the same
+        thing. <span className="text-zinc-200">Link reachability</span> is an
+        automated request to every official page the catalog links to.{" "}
+        <span className="text-zinc-200">Rule verification</span> is a person
+        reading the amounts, deadlines and eligibility rules on that page and
+        recording the date. A page that answers can still carry a changed
+        rate, so a reachable link never counts as a verified fact.
       </p>
 
       {!snap ? (
         <PendingBlock rows={rows.length} />
       ) : (
         <>
+          <h2 className="mt-10 text-lg font-semibold text-zinc-50">Link reachability</h2>
           <p className="mt-6 font-mono text-xs leading-relaxed text-zinc-500">
             Snapshot {fmtDate(snap.generatedAt)} · run:{" "}
             {snap.runEnvironment === "github-actions" ? "GitHub Actions" : "local run"}{" "}
@@ -115,7 +137,7 @@ export default function SourceHealthPage() {
 
           <section className="mt-12" aria-labelledby="review-heading">
             <h2 id="review-heading" className="text-lg font-semibold text-zinc-50">
-              Needs manual review ({needsReview.length})
+              Links that need manual review ({needsReview.length})
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
               These official links answered 404, 410, another 4xx or 5xx at the
@@ -172,8 +194,123 @@ export default function SourceHealthPage() {
         </>
       )}
 
+      <RuleVerification
+        total={PROGRAMS.length}
+        verified={verifiedCount}
+        countries={countryCount}
+        needsReview={recordsNeedingReview}
+        latestCheckDate={latestCheckDate}
+        latestCheckCount={latestCheckCount}
+        oldestCheckDate={oldestCheckDate}
+      />
+
       <Methodology hasSnapshot={Boolean(snap)} settings={snap?.settings} />
     </div>
+  );
+}
+
+function RuleVerification({
+  total,
+  verified,
+  countries,
+  needsReview,
+  latestCheckDate,
+  latestCheckCount,
+  oldestCheckDate,
+}: {
+  total: number;
+  verified: number;
+  countries: number;
+  needsReview: typeof PROGRAMS;
+  latestCheckDate: string;
+  latestCheckCount: number;
+  oldestCheckDate: string;
+}) {
+  return (
+    <section className="mt-12" aria-labelledby="rule-verification-heading" data-testid="rule-verification">
+      <h2 id="rule-verification-heading" className="text-lg font-semibold text-zinc-50">
+        Rule verification
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
+        Every program record carries a status set when a person reads its
+        official page:{" "}
+        <span className="text-emerald-300">verified</span> when the amounts,
+        deadlines and rules were confirmed there,{" "}
+        <span className="text-amber-300">needs review</span> when a key fact
+        could not be confirmed. A record marked needs review is left out of
+        the public rule pack until its page confirms it again. When a later
+        reading corrects a value that an earlier check accepted, the earlier
+        value stays on record and the correction is listed with it.
+      </p>
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Stat label="Program records" value={total} note={`${countries} countries`} />
+        <Stat
+          label="Verified"
+          value={verified}
+          note="amounts, deadlines and rules confirmed on the official page"
+          tone="ok"
+        />
+        <Stat
+          label="Needs review"
+          value={needsReview.length}
+          note={
+            needsReview.length === 0
+              ? "no record is withheld from the rule pack"
+              : "withheld from the rule pack until re-confirmed"
+          }
+          tone={needsReview.length === 0 ? "muted" : "warn"}
+        />
+        <Stat
+          label={`Last read ${latestCheckDate}`}
+          value={latestCheckCount}
+          note={`records confirmed on that date · oldest check ${oldestCheckDate}`}
+        />
+      </div>
+      {needsReview.length === 0 ? (
+        <p className="mt-4 rounded-xl border border-cf-line bg-cf-raised p-4 text-sm text-zinc-400">
+          No record is marked needs review. Each record&apos;s own page shows
+          its verification status and the date of the last check.
+        </p>
+      ) : (
+        <ul className="mt-4 space-y-2">
+          {needsReview.map((p) => (
+            <li
+              key={p.id}
+              className="flex flex-col gap-1 rounded-xl border border-cf-line bg-cf-raised p-4 text-sm sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+            >
+              <span>
+                <Link href={programHref(p)} className="font-medium text-zinc-100 hover:text-cf-cyan">
+                  {p.name}
+                </Link>
+                <span className="text-zinc-500"> · {p.country}</span>
+                {p.verification.reason ? (
+                  <span className="mt-1 block text-zinc-400">{p.verification.reason}</span>
+                ) : null}
+              </span>
+              <a
+                href={p.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 font-mono text-xs text-cf-cyan hover:underline"
+              >
+                official page
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+        Corrections made after an earlier check are listed on{" "}
+        <Link href="/audit#corrections" className="text-cf-cyan hover:underline">
+          /audit
+        </Link>
+        , and how a record is verified is described on{" "}
+        <Link href="/method" className="text-cf-cyan hover:underline">
+          /method
+        </Link>
+        .
+      </p>
+    </section>
   );
 }
 
@@ -215,7 +352,7 @@ function PendingBlock({ rows }: { rows: number }) {
       </p>
       <p className="mt-3 leading-relaxed text-zinc-300">
         No source-health snapshot has been committed yet, so this page shows no
-        statuses. The workflow{" "}
+        link statuses. The workflow{" "}
         <code className="font-mono text-cf-cyan">.github/workflows/check-sources.yml</code>{" "}
         checks every link in the data layer ({rows || 0} collected) weekly and
         commits <code className="font-mono text-cf-cyan">data/source-health.json</code>{" "}

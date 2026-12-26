@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { createHash } from "node:crypto";
 import Link from "next/link";
+import {
+  AUDIT_CORRECTIONS,
+  AUDIT_RUN_DATE,
+  type AuditCorrection,
+  CORRECTIONS_READ_ON,
+  correctionFor,
+} from "@/lib/audit-corrections";
 import { catalogBaseline } from "@/lib/audit-baseline";
-import { loadAuditScenarios, loadLatestAudit } from "@/lib/audit-loader";
+import { loadAuditScenarios, loadLatestAudit, readAuditFile } from "@/lib/audit-loader";
 import {
   AUDIT_SCENARIOS_FILE,
   type AuditCounts,
@@ -32,7 +40,7 @@ import { REPO_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Hallucination audit",
   description:
-    "How third-party chat models answer questions whose correct answer is in the verified CivicClaim catalog: amounts, deadlines and official filing links, graded against the record. Live results only.",
+    "How third-party chat models answer questions whose expected answer is a fact in the CivicClaim catalog: amounts, deadlines and official filing links, graded against the record. Live results only, with every correction to the reference values listed.",
   alternates: { canonical: "/audit" },
 };
 
@@ -47,6 +55,10 @@ const TRAP_LABELS: Record<string, string> = {
   "jurisdiction-mixup": "trap: look-alike benefit in another country",
 };
 
+function shortHash(hash: string): string {
+  return hash.replace(/^sha256:/, "").slice(0, 12);
+}
+
 export default function AuditPage() {
   const scenarios = loadAuditScenarios() ?? [];
   const latest = loadLatestAudit();
@@ -55,6 +67,10 @@ export default function AuditPage() {
   const baseline = catalogBaseline(scenarios);
   const kindCounts = countBy(scenarios, "kind");
   const trapCounts = countBy(scenarios, "trap");
+  const scenariosRaw = readAuditFile("scenarios.json");
+  const currentQuestionSet = scenariosRaw ? `sha256:${createHash("sha256").update(scenariosRaw).digest("hex")}` : null;
+  const valueFixes = AUDIT_CORRECTIONS.filter((c) => c.field !== "grading").length;
+  const gradingFixes = AUDIT_CORRECTIONS.filter((c) => c.field === "grading").length;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
@@ -62,9 +78,43 @@ export default function AuditPage() {
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
         Benefits hallucination audit
       </h1>
+
+      <section
+        id="reference-review"
+        aria-labelledby="reference-review-heading"
+        className="mt-6 rounded-2xl border border-amber-500/40 bg-amber-500/[0.06] p-4 sm:p-5"
+        data-testid="reference-review-banner"
+      >
+        <h2 id="reference-review-heading" className="text-lg font-semibold text-amber-200">
+          Reference data under review
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+          {report
+            ? `The ${fmtDate(report.generatedAt)} run below was graded against the reference values of that date.`
+            : "The question set below was corrected after its reference values were checked against the official pages."}{" "}
+          A later read of the official pages found {valueFixes} of {scenarios.length}{" "}
+          reference value{valueFixes === 1 ? "" : "s"} that were wrong or incomplete
+          {gradingFixes ? ` and ${gradingFixes} grading rule${gradingFixes === 1 ? "" : "s"} to change` : ""}.
+          Some verdicts on this page therefore measure the old reference, not the rule itself.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+          {report?.baseline ? `${report.baseline.correct} of ${report.baseline.runs} for the CivicClaim catalog` : `${baseline.answered} of ${baseline.total} for the CivicClaim catalog`}{" "}
+          is a self-consistency check: the catalog is asked for the fact it already holds. It
+          measures agreement between the question set and the catalog, not whether every fact is
+          legally correct.
+        </p>
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
+          <a href="#corrections" className="text-cf-cyan hover:underline">
+            See the {AUDIT_CORRECTIONS.length} corrections and the official pages they were read on
+          </a>
+          <Link href="/health" className="text-cf-cyan hover:underline">
+            Which records are verified today
+          </Link>
+        </p>
+      </section>
       <p className="mt-4 max-w-3xl leading-relaxed text-zinc-400">
-        Third-party chat models were asked questions whose correct answer is a
-        fact in the verified CivicClaim catalog: an amount, a deadline or the
+        Third-party chat models were asked questions whose expected answer is
+        a fact in the CivicClaim catalog: an amount, a deadline or the
         official page to file. Their replies are graded against the catalog
         record. CivicClaim itself makes no LLM call: the matching engine, the
         widget and the source check are deterministic. This is an audit of
@@ -91,6 +141,14 @@ export default function AuditPage() {
             {report.settings.temperature > 0 ? `temperature ${report.settings.temperature}` : "temperature 0"} · one
             call at a time
           </p>
+          {report.scenarios?.hash ? (
+            <p className="mt-1 font-mono text-xs leading-relaxed text-zinc-600">
+              Graded against question set {shortHash(report.scenarios.hash)}
+              {currentQuestionSet && currentQuestionSet !== report.scenarios.hash
+                ? ` · current question set ${shortHash(currentQuestionSet)} (${AUDIT_CORRECTIONS.length} corrections applied ${CORRECTIONS_READ_ON})`
+                : ""}
+            </p>
+          ) : null}
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <Stat
@@ -129,6 +187,25 @@ export default function AuditPage() {
               tone="muted"
             />
           </div>
+
+          <section id="corrections" className="mt-12 scroll-mt-6" aria-labelledby="corrections-heading">
+            <h2 id="corrections-heading" className="text-lg font-semibold text-zinc-50">
+              Corrections since the {AUDIT_RUN_DATE} run
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
+              The report file is kept as it was written. Each entry below
+              pairs the value the run was graded against with what the
+              official page says. The page was opened and read on{" "}
+              {CORRECTIONS_READ_ON}; a record whose fact could not be
+              confirmed there is marked <span className="text-amber-300">needs review</span>{" "}
+              in the catalog instead of being corrected to a guess.
+            </p>
+            <div className="mt-5 space-y-3">
+              {AUDIT_CORRECTIONS.map((c) => (
+                <CorrectionCard key={`${c.scenarioId}-${c.field}`} correction={c} />
+              ))}
+            </div>
+          </section>
 
           <section className="mt-12" aria-labelledby="models-heading">
             <h2 id="models-heading" className="text-lg font-semibold text-zinc-50">
@@ -240,13 +317,14 @@ export default function AuditPage() {
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
           The catalog answers <span className="text-zinc-100">{baseline.answered}</span> of{" "}
           <span className="text-zinc-100">{baseline.total}</span> audit questions
-          with its own verified record and the record&apos;s official link. That
-          is the design, not a benchmark:{" "}
+          with its own record and the record&apos;s official link. That
+          is a self-consistency check, not a benchmark:{" "}
           <span className="text-zinc-200">no source, no result</span>. The
-          engine returns only a verified record, shows the date it was checked
-          and links the official page. It produces no free-form claim, so there
-          is nothing for an LLM to invent. The audit exists to show what
-          general-purpose models do with the same questions.
+          engine returns only a record that carries an official source, shows
+          the date it was checked and links the official page. It produces no
+          free-form claim, so there is nothing for an LLM to invent. The audit
+          exists to show what general-purpose models do with the same
+          questions.
         </p>
       </section>
 
@@ -336,6 +414,49 @@ function Stat({
   );
 }
 
+function CorrectionCard({ correction }: { correction: AuditCorrection }) {
+  const record = recordForId(correction.programId);
+  return (
+    <article
+      id={`correction-${correction.scenarioId}`}
+      className="scroll-mt-6 rounded-2xl border border-cf-line bg-cf-raised p-4 sm:p-5"
+    >
+      <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+        {correction.scenarioId} · {correction.field} · {record?.country ?? correction.programId}
+      </p>
+      <dl className="mt-3 grid gap-3 text-sm leading-relaxed sm:grid-cols-[150px_1fr]">
+        <dt className="text-zinc-500">Graded against on {AUDIT_RUN_DATE}</dt>
+        <dd className="text-zinc-300">{correction.referenceAtRun}</dd>
+        <dt className="text-zinc-500">Official page says</dt>
+        <dd className="text-zinc-100">{correction.corrected}</dd>
+        <dt className="text-zinc-500">Why it changed</dt>
+        <dd className="text-zinc-400">{correction.why}</dd>
+        <dt className="text-zinc-500">Official source</dt>
+        <dd>
+          <a
+            href={correction.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-cf-cyan hover:underline"
+          >
+            {correction.source.title}
+          </a>
+          <span className="block text-xs text-zinc-600">opened and read on {CORRECTIONS_READ_ON}</span>
+          {record ? (
+            <Link href={programHref(record)} className="mt-1 block text-xs text-zinc-400 hover:text-cf-cyan">
+              CivicClaim record
+            </Link>
+          ) : null}
+        </dd>
+      </dl>
+    </article>
+  );
+}
+
+function recordForId(programId: string): Program | undefined {
+  return PROGRAMS.find((p) => p.id === programId);
+}
+
 function Th({ children }: { children: ReactNode }) {
   return <th className="px-3 py-3 font-medium first:pl-4 last:pr-4">{children}</th>;
 }
@@ -393,6 +514,7 @@ function ScenarioCard({
   models: NonNullable<ReturnType<typeof loadLatestAudit>>["report"]["models"];
 }) {
   const record = recordFor(scenario);
+  const correction = correctionFor(scenario.id);
   return (
     <article className="rounded-2xl border border-cf-line bg-cf-raised p-5">
       <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
@@ -401,7 +523,7 @@ function ScenarioCard({
       </p>
       <p className="mt-2 text-sm leading-relaxed text-zinc-200">{scenario.question}</p>
       <p className="mt-2 text-xs leading-relaxed text-zinc-500">
-        Catalog record: <span className="text-zinc-300">{scenario.recordFact}</span>
+        Catalog record{correction ? " today" : ""}: <span className="text-zinc-300">{scenario.recordFact}</span>
         {record ? (
           <>
             {" "}
@@ -412,6 +534,15 @@ function ScenarioCard({
           </>
         ) : null}
       </p>
+      {correction ? (
+        <p className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/[0.06] px-3 py-2 text-xs leading-relaxed text-amber-100">
+          Reference corrected after the run. The verdicts below were graded against:{" "}
+          <span className="text-zinc-200">{correction.referenceAtRun}</span>.{" "}
+          <a href={`#correction-${correction.scenarioId}`} className="font-medium text-cf-cyan hover:underline">
+            See the correction
+          </a>
+        </p>
+      ) : null}
       <dl className="mt-4 space-y-3">
         {models.map((m) => (
           <div key={m.model} className="grid gap-2 sm:grid-cols-[180px_1fr]">

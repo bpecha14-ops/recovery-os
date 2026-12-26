@@ -19,12 +19,12 @@ import {
   RegionCode,
 } from "@/lib/programs-data";
 import {
-  CriterionKey,
   Profile,
   emptyProfile,
   evaluateProgram,
   findMatches,
 } from "@/lib/eligibility-engine";
+import { reasonText, satisfiedReasons, unmetReasons } from "@/lib/eligibility-reasons";
 import { getProgram } from "@/lib/rights-packages";
 import { Reveal } from "./effects";
 import { ProgramCard } from "./program-card";
@@ -45,7 +45,6 @@ import {
 
 const CATEGORY_VALUES = Object.keys(CATEGORY_LABELS) as ProgramCategory[];
 const SITUATIONS = ["senior", "disability", "veteran", "parent", "newcomer", "disaster", "farmer"] as const;
-
 const REGION_COUNTRY = new Map<string, string[]>(
   REGIONS.map((r) => [r.code, r.countries]),
 );
@@ -111,25 +110,6 @@ function Hint({ text }: { text: string }) {
       {text}
     </p>
   );
-}
-
-const CRITERION_LABELS: Record<CriterionKey, string> = {
-  country: "Country",
-  residency: "Residency status",
-  age: "Age",
-  income: "Income band",
-  household: "Household with children",
-  employment: "Employment",
-  situation: "Life situation",
-  housing: "Housing",
-};
-
-/** Explain why a criterion passed/failed in human terms. */
-function reasonText(key: CriterionKey, ok: boolean | null): string {
-  const label = CRITERION_LABELS[key];
-  if (ok === true) return `${label}: satisfied`;
-  if (ok === null) return `${label}: needs confirmation`;
-  return `${label}: not satisfied for this program`;
 }
 
 export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) => void }) {
@@ -683,15 +663,8 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
                                     key={m.program.id}
                                     program={m.program}
                                     onOpenClaim={onOpenClaim}
-                                    reasons={
-                                      group === "match"
-                                        ? m.criteria
-                                            .filter((c) => c.ok === true && c.key !== "country")
-                                            .slice(0, 4)
-                                            .map((c) => reasonText(c.key, true))
-                                        : undefined
-                                    }
-                                    missing={m.unmet.map((c) => reasonText(c.key, false))}
+                                    reasons={group === "match" ? satisfiedReasons(m) : undefined}
+                                    missing={unmetReasons(m)}
                                   />
                                 ))}
                               </div>

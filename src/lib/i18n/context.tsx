@@ -19,32 +19,27 @@ import {
 } from "./config";
 import { dictionaries } from "./dictionaries";
 import { en } from "./dictionaries/en";
+import { humanizeKey, lookup } from "./lookup";
 
 type Vars = Record<string, string | number>;
 
 export interface I18nValue {
   locale: LocaleCode;
   setLocale: (locale: LocaleCode) => void;
-  /** Translate a dot-path key, e.g. t("hero.title"). Falls back to English,
-   *  then to the key itself. `{var}` placeholders interpolate from vars. */
+  /** Translate a dictionary path, e.g. t("hero.title") or
+   *  t("civic.wizard.qResidencyOptions['permanent-resident']"). Falls back
+   *  to English, then to a readable form of the last key segment — never to
+   *  the raw path. `{var}` placeholders interpolate from vars. */
   t: (path: string, vars?: Vars) => string;
   /** Fetch an array of structured items, e.g. tArr<{title: string}>("how.steps").
    *  Falls back to the English array. */
   tArr: <T = Record<string, string>>(path: string) => T[];
-  /** Fetch any raw dictionary value (object, array or string). */
+/** Fetch any raw dictionary value (object, array or string). Falls back to
+ *  the English dictionary. */
   tRaw: <T = unknown>(path: string) => T | undefined;
 }
 
 const I18nContext = createContext<I18nValue | null>(null);
-
-function lookup(obj: unknown, path: string): unknown {
-  return path.split(".").reduce<unknown>((acc, key) => {
-    if (acc && typeof acc === "object" && key in (acc as Record<string, unknown>)) {
-      return (acc as Record<string, unknown>)[key];
-    }
-    return undefined;
-  }, obj);
-}
 
 function interpolate(template: string, vars?: Vars): string {
   if (!vars) return template;
@@ -110,7 +105,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       const local = lookup(dictionaries[locale], path);
       const value =
         typeof local === "string" ? local : (lookup(en, path) as unknown);
-      if (typeof value !== "string") return path;
+      if (typeof value !== "string") return humanizeKey(path);
       return interpolate(value, vars);
     },
     [locale]

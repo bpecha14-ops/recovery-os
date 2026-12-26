@@ -78,7 +78,7 @@ const siteDict = {
       title: "How it works",
       steps: [
         {
-          title: "Answer 8 questions — no name, no email, no ID.",
+          title: "Answer a few quick questions — no name, no email, no ID.",
           body: "The wizard asks only what the rules need: country, household, rough bands. Nothing identifying, nothing stored.",
         },
         {
